@@ -3,10 +3,11 @@
 /**
  * pricing-plotted — plans in columns, each headed by a mark that grows denser
  * with the plan, plotted as the section arrives. The recommended plan is
- * framed by a pen that goes round it twice, and the prices count up.
+ * framed by a pen that goes round it twice (an ink-frame, rounded), and the
+ * prices count up.
  *
  * Built on svg-scroll-draw (MIT): https://github.com/DhruvilChauahan0210/scrollfx
- * Needs: react, svg-scroll-draw, and lib/plotter (installed with it).
+ * Needs: react, svg-scroll-draw, lib/plotter and the ink-frame component (installed with it).
  * Styling: Tailwind CSS with shadcn/ui tokens. The heading takes one emphasised
  * word between asterisks, set in `font-serif`.
  *
@@ -14,10 +15,11 @@
  * Reduced motion shows the final prices, the marks and the frame drawn.
  */
 
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { ScrollCounter, ScrollDraw } from 'svg-scroll-draw/react';
 import 'svg-scroll-draw/no-flash.css';
-import { scrollWindow, sketchRect, staggerFor, type Stroke } from '@/lib/plotter';
+import { scrollWindow, staggerFor } from '@/lib/plotter';
+import { InkFrame } from '@/components/scrollfx/ink-frame';
 
 export interface Plan {
   name: string;
@@ -60,37 +62,6 @@ function Mark({ rings, accent }: { rings: number; accent?: string }) {
   );
 }
 
-/** The pen's frame round the recommended plan, measured to fit it. */
-function Frame({ accent }: { accent: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [frame, setFrame] = useState<{ w: number; h: number; strokes: Stroke[] } | null>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const measure = () => {
-      const w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight);
-      setFrame((f) => (f && f.w === w && f.h === h ? f : { w, h, strokes: sketchRect({ w, h, seed: 3 }) }));
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-  return (
-    <div ref={ref} className="pointer-events-none absolute inset-0">
-      {frame && (
-        // The second pass follows the first, both round as the card reaches
-        // the middle of the screen.
-        <ScrollDraw key={`${frame.w}x${frame.h}`} stagger={0.5} easing="linear" trigger={scrollWindow(0.5)} className="size-full" aria-hidden>
-          <svg width={frame.w} height={frame.h} viewBox={`0 0 ${frame.w} ${frame.h}`} className="block overflow-visible" fill="none" strokeWidth="1.3" strokeLinecap="round">
-            {frame.strokes.map((s, i) => <path key={i} d={s.d} stroke={s.pen ? accent : 'currentColor'} />)}
-          </svg>
-        </ScrollDraw>
-      )}
-    </div>
-  );
-}
-
 export function PricingPlotted({
   eyebrow = 'Pricing',
   heading = 'Simple, *honest* pricing.',
@@ -125,9 +96,8 @@ export function PricingPlotted({
       <div className="mt-16 grid gap-6 lg:grid-cols-3 lg:gap-0">
         {plans.map((plan, i) => {
           const price = yearly ? plan.yearly : plan.monthly;
-          return (
-            <article key={plan.name} className={`relative flex flex-col p-8 sm:p-10 ${plan.featured ? 'bg-card' : i > 0 ? 'border-t lg:border-l lg:border-t-0' : ''} ${plan.featured ? 'rounded-[20px]' : ''}`}>
-              {plan.featured && <Frame accent={accent} />}
+          const card = (
+            <article key={plan.name} className={`relative flex flex-col p-8 sm:p-10 ${plan.featured ? 'h-full rounded-[20px] bg-card' : i > 0 ? 'border-t lg:border-l lg:border-t-0' : ''}`}>
               <Mark rings={2 + i * 3} accent={plan.featured ? accent : undefined} />
               <h3 className="mt-8 font-serif text-3xl tracking-[-0.02em]">{plan.name}</h3>
               <p className="mt-2 text-muted-foreground">{plan.description}</p>
@@ -155,6 +125,15 @@ export function PricingPlotted({
                 ))}
               </ul>
             </article>
+          );
+          // The recommended plan: the pen goes round it twice, ink then accent,
+          // both round as the card reaches the middle of the screen.
+          return plan.featured ? (
+            <InkFrame key={plan.name} variant="rounded" seed={3} strokeWidth={1.3} accent={accent}>
+              {card}
+            </InkFrame>
+          ) : (
+            card
           );
         })}
       </div>

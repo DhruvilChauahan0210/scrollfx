@@ -28,8 +28,8 @@
     stacked?: boolean;
     /** How the pen joins the points. */
     curve?: Curve;
-    /** The plot's height in pixels; it takes the full width. */
-    height?: number;
+    /** The plot's height: in px, or any CSS length (`clamp(11rem, 24vw, 20rem)`) to scale with the page. It takes the full width. */
+    height?: number | string;
     /** How numbers on the axis are written (Intl.NumberFormat options). */
     format?: Intl.NumberFormatOptions;
     /** Show the key. By default, when there is more than one series. */
@@ -126,7 +126,7 @@
   <div aria-hidden="true">
     <div class="flex">
       {@render YLabels(ticks.map((t) => ({ label: fmt(t), at: (t - lo) / (hi - lo) })))}
-      <div use:sized={(s) => (size = s)} data-slot="plot" class="relative min-w-0 flex-1" style:height="{height}px">
+      <div use:sized={(s) => (size = s)} data-slot="plot" class="relative min-w-0 flex-1" style:height={typeof height === 'number' ? `${height}px` : height}>
         {#if size && pens}{@render Pens(size, pens, trigger, duration)}{/if}
       </div>
     </div>

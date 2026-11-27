@@ -5,8 +5,11 @@
    * band in the accent colour out to the figure's share of the dial, and a
    * needle pointing at it.
    *
+   * Each gauge is an ink-progress, variant="gauge", drawn as an ornament: the
+   * figure under it is the one read out.
+   *
    * Built on svg-scroll-draw (MIT): https://github.com/DhruvilChauahan0210/scrollfx
-   * Needs: svelte 5, svg-scroll-draw, and $lib/plotter (installed with it).
+   * Needs: svelte 5, svg-scroll-draw, $lib/plotter and the ink-progress component (installed with it).
    * Styling: Tailwind CSS with shadcn-svelte tokens. The heading takes one
    * emphasised word between asterisks, set in `font-serif`.
    *
@@ -35,16 +38,12 @@
     accent?: string;
     className?: string;
   }
-
-  // The ticks draw one after another over this many trigger ranges (see scrollWindow).
-  const SPREAD = 0.8;
 </script>
 
 <script lang="ts">
-  import { onMount } from 'svelte';
-  import { scrollCounterAction, scrollDraw } from 'svg-scroll-draw/svelte';
-  import 'svg-scroll-draw/no-flash.css';
-  import { gauge, scrollWindow, seedOf, staggerFor, type Stroke } from '$lib/plotter';
+  import { scrollCounterAction } from 'svg-scroll-draw/svelte';
+  import { scrollWindow, seedOf } from '$lib/plotter';
+  import InkProgress from './InkProgress.svelte';
 
   let {
     eyebrow = 'In numbers',
@@ -62,10 +61,6 @@
   }: StatsPlottedProps = $props();
 
   const parts = $derived(heading.split(/(\*[^*]+\*)/).map((p) => ({ em: p.startsWith('*'), text: p.startsWith('*') ? p.slice(1, -1) : p })));
-  let gauges = $state<Stroke[][] | null>(null);
-  onMount(() => {
-    gauges = figures.map((s) => gauge({ seed: seedOf(s.label), share: s.share ?? 0.7 }));
-  });
 </script>
 
 <section class="mx-auto max-w-7xl px-6 py-28 sm:px-10 {className}">
@@ -78,16 +73,11 @@
   </div>
 
   <ul class="mt-16 grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
-    {#each figures as s, i (s.label)}
+    {#each figures as s (s.label)}
       <li class="border-t pt-8">
-        <div class="relative size-28">
-          {#if gauges}
-            <div data-scroll-draw-pending="" use:scrollDraw={{ stagger: staggerFor(gauges[i].length, SPREAD), easing: 'linear', trigger: scrollWindow(SPREAD) }} class="absolute inset-0" aria-hidden="true">
-              <svg viewBox="0 0 100 100" class="size-full" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round">
-                {#each gauges[i] as g, k (k)}{#if g.pen}<path d={g.d} stroke={accent} stroke-width="1.3" />{:else}<path d={g.d} />{/if}{/each}
-              </svg>
-            </div>
-          {/if}
+        <!-- Ticked clockwise as the figure arrives, then the band out to its share and the needle; seeded from its label. -->
+        <div class="size-28">
+          <InkProgress variant="gauge" value={s.share ?? 0.7} max={1} showValue={false} size={112} strokeWidth={1} seed={seedOf(s.label)} {accent} decorative />
         </div>
         <p class="mt-8 font-serif text-6xl tracking-[-0.03em] tabular-nums">
           {s.prefix ?? ''}<span use:scrollCounterAction={{ to: s.value, decimals: s.decimals ?? 0, trigger: scrollWindow() }}>{s.value.toFixed(s.decimals ?? 0)}</span>{s.suffix ?? ''}

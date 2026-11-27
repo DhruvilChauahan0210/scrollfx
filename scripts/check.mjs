@@ -83,7 +83,9 @@ for (const slug of slugs) {
 // middle of the screen: still drawing when its centre is at 65% of the screen
 // (finished earlier, it played before the reader got there), and done by the
 // time its centre is at 45% (later, it is still drawing up by the header). The
-// hero plots on arrival, not on scroll, and is left out. Desktop and phone.
+// hero plots on arrival, not on scroll, and is left out. Pens layered in one
+// box (a chart's axes, hatching and lines) are one drawing, measured together
+// as the reader sees them. Desktop and phone.
 for (const [width, height] of [[1440, 900], [390, 844]]) {
   const page = await browser.newPage({ viewport: { width, height } });
   await page.goto(base + '/', { waitUntil: 'networkidle' });
@@ -93,9 +95,15 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
   let checked = 0;
   for (let i = 0; i < count; i++) {
     const r = await page.evaluate(async (i) => {
-      const svg = document.querySelectorAll('section svg')[i];
+      const all = [...document.querySelectorAll('section svg')];
+      const svg = all[i];
       if (svg.closest('section').querySelector('h1') || svg.getClientRects().length === 0) return null;
-      const paths = [...svg.querySelectorAll('path, circle')].filter((p) => getComputedStyle(p).strokeDasharray !== 'none');
+      const drawn = (s) => [...s.querySelectorAll('path, circle')].filter((p) => getComputedStyle(p).strokeDasharray !== 'none');
+      const boxOf = (s) => { const b = s.getBoundingClientRect(); return [b.left, b.top + scrollY, b.width, b.height].map(Math.round).join(); };
+      // The svgs in this one's box: measured once, with the first of them.
+      const layers = all.filter((s) => s.getClientRects().length && drawn(s).length && boxOf(s) === boxOf(svg));
+      if (layers[0] !== svg) return null;
+      const paths = layers.flatMap(drawn);
       if (!paths.length) return null;
       const undrawn = () => Math.max(...paths.map((p) => { const cs = getComputedStyle(p); return Math.abs(parseFloat(cs.strokeDashoffset)) / parseFloat(cs.strokeDasharray); }));
       const box = svg.getBoundingClientRect();
