@@ -2,10 +2,11 @@
   /**
    * pricing-plotted — plans in columns, each headed by a mark that grows denser
    * with the plan, plotted as the section arrives. The recommended plan is
-   * framed by a pen that goes round it twice, and the prices count up.
+   * framed by a pen that goes round it twice (an ink-frame, rounded), and the
+   * prices count up.
    *
    * Built on svg-scroll-draw (MIT): https://github.com/DhruvilChauahan0210/scrollfx
-   * Needs: svelte 5, svg-scroll-draw, and $lib/plotter (installed with it).
+   * Needs: svelte 5, svg-scroll-draw, $lib/plotter and the ink-frame component (installed with it).
    * Styling: Tailwind CSS with shadcn-svelte tokens. The heading takes one
    * emphasised word between asterisks, set in `font-serif`.
    *
@@ -37,10 +38,10 @@
 </script>
 
 <script lang="ts">
-  import { onMount } from 'svelte';
   import { scrollCounterAction, scrollDraw } from 'svg-scroll-draw/svelte';
   import 'svg-scroll-draw/no-flash.css';
-  import { scrollWindow, sketchRect, staggerFor, type Stroke } from '$lib/plotter';
+  import { scrollWindow, staggerFor } from '$lib/plotter';
+  import InkFrame from './InkFrame.svelte';
 
   let {
     eyebrow = 'Pricing',
@@ -58,23 +59,6 @@
 
   let yearly = $state(true);
   const parts = $derived(heading.split(/(\*[^*]+\*)/).map((p) => ({ em: p.startsWith('*'), text: p.startsWith('*') ? p.slice(1, -1) : p })));
-
-  // The pen's frame round the recommended plan, measured to fit it.
-  let featured: HTMLElement | undefined = $state();
-  let frame = $state<{ w: number; h: number; strokes: Stroke[] } | null>(null);
-  onMount(() => {
-    if (!featured) return;
-    const el = featured;
-    const measure = () => {
-      const w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight);
-      if (frame && frame.w === w && frame.h === h) return;
-      frame = { w, h, strokes: sketchRect({ w, h, seed: 3 }) };
-    };
-    measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => ro.disconnect();
-  });
 </script>
 
 <section class="mx-auto max-w-7xl px-6 py-28 sm:px-10 {className}">
@@ -99,21 +83,12 @@
     {#each plans as plan, i (plan.name)}
       {@const price = yearly ? plan.yearly : plan.monthly}
       {#if plan.featured}
-        <article bind:this={featured} class="relative flex flex-col rounded-[20px] bg-card p-8 sm:p-10">
-          <div class="pointer-events-none absolute inset-0">
-            {#if frame}
-              {#key `${frame.w}x${frame.h}`}
-                <!-- The second pass follows the first, both round as the card reaches the middle of the screen. -->
-                <div data-scroll-draw-pending="" use:scrollDraw={{ stagger: 0.5, easing: 'linear', trigger: scrollWindow(0.5) }} class="size-full" aria-hidden="true">
-                  <svg width={frame.w} height={frame.h} viewBox="0 0 {frame.w} {frame.h}" class="block overflow-visible" fill="none" stroke-width="1.3" stroke-linecap="round">
-                    {#each frame.strokes as s, k (k)}<path d={s.d} stroke={s.pen ? accent : 'currentColor'} />{/each}
-                  </svg>
-                </div>
-              {/key}
-            {/if}
-          </div>
-          {@render body(plan, i, price)}
-        </article>
+        <!-- The pen goes round it twice, ink then accent, both round as the card reaches the middle of the screen. -->
+        <InkFrame variant="rounded" seed={3} strokeWidth={1.3} {accent}>
+          <article class="relative flex h-full flex-col rounded-[20px] bg-card p-8 sm:p-10">
+            {@render body(plan, i, price)}
+          </article>
+        </InkFrame>
       {:else}
         <article class="relative flex flex-col p-8 sm:p-10 {i > 0 ? 'border-t lg:border-l lg:border-t-0' : ''}">
           {@render body(plan, i, price)}

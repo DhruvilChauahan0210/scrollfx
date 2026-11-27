@@ -34,8 +34,8 @@ export interface ChartAreaProps {
   stacked?: boolean;
   /** How the pen joins the points. */
   curve?: Curve;
-  /** The plot's height in pixels; it takes the full width. */
-  height?: number;
+  /** The plot's height: in px, or any CSS length (`clamp(11rem, 24vw, 20rem)`) to scale with the page. It takes the full width. */
+  height?: number | string;
   /** How numbers on the axis are written (Intl.NumberFormat options). */
   format?: Intl.NumberFormatOptions;
   /** Show the key. By default, when there is more than one series. */

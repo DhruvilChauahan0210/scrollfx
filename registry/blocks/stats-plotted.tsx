@@ -6,8 +6,11 @@
  * band in the accent colour out to the figure's share of the dial, and a
  * needle pointing at it.
  *
+ * Each gauge is an ink-progress, variant="gauge", drawn as an ornament: the
+ * figure under it is the one read out.
+ *
  * Built on svg-scroll-draw (MIT): https://github.com/DhruvilChauahan0210/scrollfx
- * Needs: react, svg-scroll-draw, and lib/plotter (installed with it).
+ * Needs: react, svg-scroll-draw, lib/plotter and the ink-progress component (installed with it).
  * Styling: Tailwind CSS with shadcn/ui tokens. The heading takes one emphasised
  * word between asterisks, set in `font-serif`.
  *
@@ -18,10 +21,9 @@
  * gauges drawn.
  */
 
-import { useEffect, useState } from 'react';
-import { ScrollCounter, ScrollDraw } from 'svg-scroll-draw/react';
-import 'svg-scroll-draw/no-flash.css';
-import { gauge, scrollWindow, seedOf, staggerFor, type Stroke } from '@/lib/plotter';
+import { ScrollCounter } from 'svg-scroll-draw/react';
+import { scrollWindow, seedOf } from '@/lib/plotter';
+import { InkProgress } from '@/components/scrollfx/ink-progress';
 
 export interface Figure {
   value: number;
@@ -50,24 +52,8 @@ const SAMPLES: Figure[] = [
   { value: 36, suffix: ' h', label: 'Sample figure: hours saved a month', share: 0.45 },
 ];
 
-// The ticks draw one after another over this many trigger ranges (see scrollWindow).
-const SPREAD = 0.8;
-
 function Heading({ text }: { text: string }) {
   return <>{text.split(/(\*[^*]+\*)/).map((p, i) => (p.startsWith('*') ? <em key={i} className="italic">{p.slice(1, -1)}</em> : <span key={i}>{p}</span>))}</>;
-}
-
-function Gauge({ label, share, accent }: { label: string; share: number; accent: string }) {
-  const [strokes, setStrokes] = useState<Stroke[] | null>(null);
-  useEffect(() => setStrokes(gauge({ seed: seedOf(label), share })), [label, share]);
-  if (!strokes) return null;
-  return (
-    <ScrollDraw stagger={staggerFor(strokes.length, SPREAD)} easing="linear" trigger={scrollWindow(SPREAD)} className="absolute inset-0" aria-hidden>
-      <svg viewBox="0 0 100 100" className="size-full" fill="none" stroke="currentColor" strokeWidth="0.9" strokeLinecap="round">
-        {strokes.map((s, i) => (s.pen ? <path key={i} d={s.d} stroke={accent} strokeWidth="1.3" /> : <path key={i} d={s.d} />))}
-      </svg>
-    </ScrollDraw>
-  );
 }
 
 export function StatsPlotted({
@@ -92,8 +78,9 @@ export function StatsPlotted({
       <ul className="mt-16 grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
         {figures.map((s) => (
           <li key={s.label} className="border-t pt-8">
-            <div className="relative size-28">
-              <Gauge label={s.label} share={s.share ?? 0.7} accent={accent} />
+            {/* Ticked clockwise as the figure arrives, then the band out to its share and the needle; seeded from its label. */}
+            <div className="size-28">
+              <InkProgress variant="gauge" value={s.share ?? 0.7} max={1} showValue={false} size={112} strokeWidth={1} seed={seedOf(s.label)} accent={accent} decorative />
             </div>
             <p className="mt-8 font-serif text-6xl tracking-[-0.03em] tabular-nums">
               {s.prefix}

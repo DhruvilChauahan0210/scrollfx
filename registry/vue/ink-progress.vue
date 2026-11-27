@@ -10,8 +10,9 @@
  * Styling: Tailwind CSS with shadcn-vue tokens; figures in `font-serif`.
  *
  * The label and the value are in the server HTML (role="progressbar", with
- * aria-valuenow); the drawing is made in the browser and goes as far as the
- * value. Reduced motion shows it drawn.
+ * aria-valuenow; with `decorative`, beside a figure shown elsewhere, neither);
+ * the drawing is made in the browser and goes as far as the value. Reduced
+ * motion shows it drawn.
  */
 import { computed, onMounted, ref, shallowRef } from 'vue';
 import { ScrollCounter } from 'svg-scroll-draw/vue';
@@ -47,6 +48,8 @@ export interface InkProgressProps {
   trigger?: 'scroll' | 'view';
   /** With `view`, the drawing's length in ms. */
   duration?: number;
+  /** An ornament beside a figure the page already shows: no progressbar role, and hidden from screen readers. */
+  decorative?: boolean;
   className?: string;
 }
 
@@ -78,16 +81,18 @@ const mounted = ref(false);
 onMounted(() => (mounted.value = true));
 const round = computed(() => (mounted.value && props.variant !== 'bar' ? roundStrokes(props.variant, s.value, share.value) : null));
 const roundWidth = computed(() => props.strokeWidth * (100 / props.size));
+/** Read out as a progress bar; or, as an ornament, not at all. */
+const aria = computed(() =>
+  props.decorative
+    ? { 'aria-hidden': 'true' as const }
+    : { role: 'progressbar', 'aria-valuenow': props.value, 'aria-valuemin': 0, 'aria-valuemax': props.max, 'aria-label': props.label },
+);
 </script>
 
 <template>
   <div
     v-if="variant === 'bar'"
-    role="progressbar"
-    :aria-valuenow="value"
-    aria-valuemin="0"
-    :aria-valuemax="max"
-    :aria-label="label"
+    v-bind="aria"
     :class="`w-full ${className}`"
   >
     <div v-if="label || showValue" class="mb-3 flex items-baseline justify-between gap-4">
@@ -121,11 +126,7 @@ const roundWidth = computed(() => props.strokeWidth * (100 / props.size));
 
   <div
     v-else
-    role="progressbar"
-    :aria-valuenow="value"
-    aria-valuemin="0"
-    :aria-valuemax="max"
-    :aria-label="label"
+    v-bind="aria"
     :class="`inline-flex flex-col items-center ${className}`"
   >
     <div class="relative" :style="{ width: `${size}px`, height: `${size}px` }">

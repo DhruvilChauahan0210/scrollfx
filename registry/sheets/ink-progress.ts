@@ -26,4 +26,7 @@ export const sheet: SheetSpec = {
       callouts: [{ prop: 'variant', note: 'gauge', in: '[role=progressbar] .relative', at: [0.5, 0.05], side: 'left' }],
     },
   ],
+  notes: [
+    'Beside a figure the page already shows (the stats-plotted block sets its own number under each gauge), pass `decorative` with `showValue={false}`: the drawing stays, the progressbar role and its value go, and it is hidden from screen readers so the figure is read once.',
+  ],
 };

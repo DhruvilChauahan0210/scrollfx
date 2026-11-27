@@ -5,8 +5,10 @@
  * arrives: rings, a hatched disc, nested triangles, waves, a ruled square, a
  * burst of rays.
  *
+ * The rules are ink-dividers, sketchy: ruled in ink, then again in the accent.
+ *
  * Built on svg-scroll-draw (MIT): https://github.com/DhruvilChauahan0210/scrollfx
- * Needs: vue 3, svg-scroll-draw, and lib/plotter (installed with it).
+ * Needs: vue 3, svg-scroll-draw, lib/plotter and the ink-divider component (installed with it).
  * Styling: Tailwind CSS with shadcn-vue tokens. The heading takes one emphasised
  * word between asterisks, set in `font-serif`.
  *
@@ -18,7 +20,8 @@
 import { computed, onMounted, ref } from 'vue';
 import { ScrollDraw } from 'svg-scroll-draw/vue';
 import 'svg-scroll-draw/no-flash.css';
-import { logoMark, scrollWindow, seedOf, sketchLine, staggerFor, type MarkKind, type Stroke } from '@/lib/plotter';
+import { logoMark, scrollWindow, seedOf, staggerFor, type MarkKind, type Stroke } from '@/lib/plotter';
+import InkDivider from './InkDivider.vue';
 
 export interface Logo {
   name: string;
@@ -57,12 +60,9 @@ const MARKS: MarkKind[] = ['rings', 'disc', 'delta', 'grid', 'wave', 'burst'];
 const SPREAD = 0.6;
 
 const parts = computed(() => props.heading.split(/(\*[^*]+\*)/).map((p) => ({ em: p.startsWith('*'), text: p.startsWith('*') ? p.slice(1, -1) : p })));
-const drawn = ref<{ rules: Stroke[][]; marks: Stroke[][] } | null>(null);
+const drawn = ref<{ marks: Stroke[][] } | null>(null);
 onMounted(() => {
-  drawn.value = {
-    rules: [sketchLine({ w: 1000, h: 12, seed: 11 }), sketchLine({ w: 1000, h: 12, seed: 29 })],
-    marks: props.logos.map((l, i) => logoMark(l.mark ?? MARKS[i % MARKS.length], 40, seedOf(l.name))),
-  };
+  drawn.value = { marks: props.logos.map((l, i) => logoMark(l.mark ?? MARKS[i % MARKS.length], 40, seedOf(l.name))) };
 });
 </script>
 
@@ -79,30 +79,23 @@ onMounted(() => {
     </div>
 
     <div class="mt-12">
-      <template v-for="r in [0, 1]" :key="r">
-        <!-- A rule across the section, ink then accent, left to right. -->
-        <div class="relative h-3 w-full">
-          <ScrollDraw v-if="drawn" :stagger="0.5" easing="linear" :trigger="scrollWindow(0.5)" class="absolute inset-0" aria-hidden="true">
-            <svg viewBox="0 0 1000 12" preserveAspectRatio="none" class="block size-full" fill="none" stroke-width="1" stroke-linecap="round">
-              <path v-for="(s, k) in drawn.rules[r]" :key="k" :d="s.d" :stroke="s.pen ? accent : 'currentColor'" />
-            </svg>
-          </ScrollDraw>
-        </div>
-        <ul v-if="r === 0" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
-          <li v-for="(l, i) in logos" :key="l.name" class="flex items-center justify-center py-10">
-            <component :is="l.href ? 'a' : 'span'" :href="l.href" :class="['flex items-center gap-3 opacity-80', l.href ? 'transition-opacity hover:opacity-100' : '']">
-              <span class="relative size-9 shrink-0">
-                <ScrollDraw v-if="drawn" :stagger="staggerFor(drawn.marks[i].length, SPREAD)" easing="linear" :trigger="scrollWindow(SPREAD)" class="absolute inset-0" aria-hidden="true">
-                  <svg viewBox="0 0 40 40" class="size-full" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
-                    <path v-for="(s, k) in drawn.marks[i]" :key="k" :d="s.d" />
-                  </svg>
-                </ScrollDraw>
-              </span>
-              <span class="font-serif text-xl tracking-[-0.015em]">{{ l.name }}</span>
-            </component>
-          </li>
-        </ul>
-      </template>
+      <!-- A rule across the section, ink then accent, left to right. -->
+      <InkDivider variant="sketchy" :seed="11" :stroke-width="1" :accent="accent" />
+      <ul class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
+        <li v-for="(l, i) in logos" :key="l.name" class="flex items-center justify-center py-10">
+          <component :is="l.href ? 'a' : 'span'" :href="l.href" :class="['flex items-center gap-3 opacity-80', l.href ? 'transition-opacity hover:opacity-100' : '']">
+            <span class="relative size-9 shrink-0">
+              <ScrollDraw v-if="drawn" :stagger="staggerFor(drawn.marks[i].length, SPREAD)" easing="linear" :trigger="scrollWindow(SPREAD)" class="absolute inset-0" aria-hidden="true">
+                <svg viewBox="0 0 40 40" class="size-full" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+                  <path v-for="(s, k) in drawn.marks[i]" :key="k" :d="s.d" />
+                </svg>
+              </ScrollDraw>
+            </span>
+            <span class="font-serif text-xl tracking-[-0.015em]">{{ l.name }}</span>
+          </component>
+        </li>
+      </ul>
+      <InkDivider variant="sketchy" :seed="29" :stroke-width="1" :accent="accent" />
     </div>
   </section>
 </template>

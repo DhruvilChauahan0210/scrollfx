@@ -20,7 +20,7 @@
  *     registry/svelte/lib/chart-parts.svelte), installed beside it.
  * A library with neither for a framework is left out of it. Every block and
  * component depends on its framework's plotter item, and on its framework's
- * version of each other library its React item depends on
+ * version of each other library and component its React item depends on
  * (registryDependencies in registry.json).
  *
  *   npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/<name>.json
@@ -29,7 +29,9 @@
  * shadcn-svelte wants `content`, `type` and `target` on every file and rejects
  * `path`. Its targets are relative to the alias folder for the file's type, so
  * a library file targets its own name (landing at $lib/<file>, where the
- * components import it) and a block or component `scrollfx/<Name>.svelte`.
+ * components import it) and a block or component `scrollfx/<Name>.svelte`
+ * (a block imports the components it is built from as ./<Name>.svelte, from
+ * beside itself; in Vue, ./<Name>.vue).
  *
  * Run by `npm run registry`; `--check` fails if the committed files are stale.
  */
@@ -77,7 +79,9 @@ let stale = 0;
 for (const fw of FRAMEWORKS) {
   const OUT = join(ROOT, 'public/r', fw.dir);
   const libs = new Set(registry.items.filter((i) => i.type === 'registry:lib' && libFiles(i.name, fw).length).map((i) => i.name));
-  const libDeps = (item) => (item.registryDependencies ?? []).map(depName).filter((d) => libs.has(d)).map((d) => `${SITE}/r/${fw.dir}/${d}.json`);
+  // A component a block is built from, when this framework has it: the block imports it from beside itself.
+  const hasFile = (name) => registry.items.some((i) => i.name === name && i.type === 'registry:ui') && existsSync(join(ROOT, 'registry', fw.dir, `${name}${fw.ext}`));
+  const libDeps = (item) => (item.registryDependencies ?? []).map(depName).filter((d) => libs.has(d) || hasFile(d)).map((d) => `${SITE}/r/${fw.dir}/${d}.json`);
   const items = [];
   for (const item of registry.items) {
     const base = { $schema: `${fw.schema}/schema/registry-item.json`, name: item.name, type: item.type, title: item.title, description: item.description };
