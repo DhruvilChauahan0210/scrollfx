@@ -11,8 +11,9 @@
  * of drawings, every sheet's drawing and its callouts are tied to the scroll
  * and must finish as they reach the middle of the screen; each sheet is
  * reported on its own. A drawing may be several pens layered in one box (a
- * chart's axes, hatching and lines, each its own engine): they are measured
- * together, as the reader sees them. The details (the variants, drawn small)
+ * chart's axes, hatching and lines, each its own engine), or several svgs in
+ * one element marked `data-ink-group` (an annotation's lines and its pointer):
+ * they are measured together, by that box, as the reader sees them. The details (the variants, drawn small)
  * are shown finished and left out. On a sheet's own page, /components/<slug>,
  * the drawing plots on arrival: the page must load clean, every engine must
  * finish, and so must the re-plot when a detail is clicked.
@@ -165,7 +166,7 @@ async function midScreen(page) {
     for (const svg of document.querySelectorAll('main svg')) {
       if (svg.dataset.ink === 'view' || svg.closest('.still')) continue;
       if (!svg.getClientRects().length || ![...svg.querySelectorAll('path, circle')].some((p) => getComputedStyle(p).strokeDasharray !== 'none')) continue;
-      const r = svg.getBoundingClientRect();
+      const r = (svg.closest('[data-ink-group]') ?? svg).getBoundingClientRect();
       groups.add([r.left, r.top + scrollY, r.width, r.height].map(Math.round).join());
     }
     return groups.size;
@@ -180,7 +181,7 @@ async function midScreen(page) {
         if (!svg.getClientRects().length || svg.dataset.ink === 'view' || svg.closest('.still')) continue;
         const paths = [...svg.querySelectorAll('path, circle')].filter((p) => getComputedStyle(p).strokeDasharray !== 'none');
         if (!paths.length) continue;
-        const r = svg.getBoundingClientRect();
+        const r = (svg.closest('[data-ink-group]') ?? svg).getBoundingClientRect();
         const key = [r.left, r.top + scrollY, r.width, r.height].map(Math.round).join();
         groups.set(key, [...(groups.get(key) ?? []), ...paths]);
       }

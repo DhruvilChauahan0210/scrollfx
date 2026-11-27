@@ -13,6 +13,7 @@ import { sheet as inkProgress } from './ink-progress';
 import { sheet as inkStamp } from './ink-stamp';
 import { sheet as inkSignature } from './ink-signature';
 import { sheet as inkArrow } from './ink-arrow';
+import { sheet as inkAnnotation } from './ink-annotation';
 
 export type { SheetSpec } from './types';
 
@@ -32,4 +33,5 @@ export const SHEETS: Record<string, SheetSpec> = {
   'ink-stamp': inkStamp,
   'ink-signature': inkSignature,
   'ink-arrow': inkArrow,
+  'ink-annotation': inkAnnotation,
 };

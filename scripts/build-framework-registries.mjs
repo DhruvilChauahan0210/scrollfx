@@ -101,7 +101,8 @@ for (const fw of FRAMEWORKS) {
     if (!existsSync(join(ROOT, src))) continue;
     items.push({
       ...base,
-      dependencies: ['svg-scroll-draw@^2.29.0'],
+      // The release it needs, as registry.json gives it (ink-annotation needs 2.31's svg-scroll-draw/write).
+      dependencies: item.dependencies ?? ['svg-scroll-draw@^2.29.0'],
       registryDependencies: [...new Set([`${SITE}/r/${fw.dir}/plotter.json`, ...libDeps(item)])],
       files: [fw.file(item.name, read(src))],
     });

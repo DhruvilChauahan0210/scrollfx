@@ -27,7 +27,8 @@
  * `props` are passed as they are (camelCase, as in React); `text`, if given,
  * is the default slot (Vue) or `children` (Svelte). Pens in one box (a
  * chart's axes, hatching and lines, in a component or in a block built from
- * one) are measured together, as the reader sees them; a variant with `"trigger": "view"` plays on arrival and
+ * one), or svgs in one element marked `data-ink-group` (an annotation's lines
+ * and pointer), are measured together, as the reader sees them; a variant with `"trigger": "view"` plays on arrival and
  * is only checked for finishing. A component with no examples file is mounted
  * once with its defaults.
  *
@@ -199,9 +200,10 @@ async function run({ label: name, arrival }, file, js, page, errors) {
         if (!svg.getClientRects().length || svg.dataset.ink === 'view') continue;
         const paths = [...svg.querySelectorAll('path, circle')].filter((p) => getComputedStyle(p).strokeDasharray !== 'none');
         if (!paths.length) continue;
-        const r = svg.getBoundingClientRect();
+        const box = svg.closest('[data-ink-group]') ?? svg;
+        const r = box.getBoundingClientRect();
         const key = [r.left, r.top + scrollY, r.width, r.height].map(Math.round).join();
-        pictures.set(key, { svg, paths: [...(pictures.get(key)?.paths ?? []), ...paths] });
+        pictures.set(key, { svg: box, paths: [...(pictures.get(key)?.paths ?? []), ...paths] });
       }
       const out = [];
       for (const { svg, paths } of pictures.values()) {

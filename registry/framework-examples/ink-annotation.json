@@ -1,0 +1,10 @@
+{
+  "variants": [
+    {"name": "default", "props": {"text": "billed yearly; $22 monthly", "width": 200}, "text": "$18 a month"},
+    {"name": "bracket", "props": {"side": "left", "pointer": "bracket", "text": "new since last draft", "width": 180, "seed": 3}, "text": "Either party may end this agreement with thirty days' notice in writing."},
+    {"name": "circle", "props": {"side": "above", "pointer": "circle", "text": "or Monday?", "seed": 4}, "text": "Friday"},
+    {"name": "underline", "props": {"side": "below", "pointer": "underline", "font": "roman", "size": 34, "width": 540, "text": "the day before, at the latest", "seed": 2}, "text": "before the renewal date"},
+    {"name": "alone", "props": {"pointer": "none", "font": "italic", "size": 44, "width": 420, "text": "P.S. the pen is the animation."}},
+    {"name": "view", "props": {"trigger": "view", "text": "billed yearly"}, "text": "$18 a month"}
+  ]
+}
