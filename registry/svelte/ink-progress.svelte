@@ -10,8 +10,9 @@
    * Styling: Tailwind CSS with shadcn-svelte tokens; figures in `font-serif`.
    *
    * The label and the value are in the server HTML (role="progressbar", with
-   * aria-valuenow); the drawing is made in the browser and goes as far as the
-   * value. Reduced motion shows it drawn.
+   * aria-valuenow; with `decorative`, beside a figure shown elsewhere, neither);
+   * the drawing is made in the browser and goes as far as the value. Reduced
+   * motion shows it drawn.
    */
   export interface InkProgressProps {
     value: number;
@@ -40,6 +41,8 @@
     trigger?: 'scroll' | 'view';
     /** With `view`, the drawing's length in ms. */
     duration?: number;
+    /** An ornament beside a figure the page already shows: no progressbar role, and hidden from screen readers. */
+    decorative?: boolean;
     className?: string;
   }
 </script>
@@ -67,6 +70,7 @@
     seed,
     trigger = 'scroll',
     duration = 1600,
+    decorative = false,
     className = '',
   }: InkProgressProps = $props();
 
@@ -85,6 +89,12 @@
     if (variant !== 'bar') round = roundStrokes(variant, s, share);
   });
   const roundWidth = $derived(strokeWidth * (100 / size));
+  /** Read out as a progress bar; or, as an ornament, not at all. */
+  const aria = $derived(
+    decorative
+      ? { 'aria-hidden': true as const }
+      : { role: 'progressbar' as const, 'aria-valuenow': value, 'aria-valuemin': 0, 'aria-valuemax': max, 'aria-label': label },
+  );
 </script>
 
 {#snippet figureText(className: string, style?: string)}
@@ -115,7 +125,7 @@
 {/snippet}
 
 {#if variant === 'bar'}
-  <div role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={max} aria-label={label} class="w-full {className}">
+  <div {...aria} class="w-full {className}">
     {#if label || showValue}
       <div class="mb-3 flex items-baseline justify-between gap-4">
         {#if label}<span class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">{label}</span>{/if}
@@ -129,7 +139,7 @@
     </div>
   </div>
 {:else}
-  <div role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={max} aria-label={label} class="inline-flex flex-col items-center {className}">
+  <div {...aria} class="inline-flex flex-col items-center {className}">
     <div class="relative" style:width="{size}px" style:height="{size}px">
       <!-- A ring drawn once in ink, then the band; a gauge's ticks clockwise, then the band and the needle. -->
       {#if round}{@render drawing(round, size, size, '0 0 100 100', variant === 'gauge' ? 0.8 : 0.6, roundWidth)}{/if}

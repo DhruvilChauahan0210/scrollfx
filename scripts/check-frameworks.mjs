@@ -25,9 +25,10 @@
  *                   { "name": "words", "props": {}, "text": "Children, as plain text" } ] }
  *
  * `props` are passed as they are (camelCase, as in React); `text`, if given,
- * is the default slot (Vue) or `children` (Svelte). A component's pens in one
- * box (a chart's axes, hatching and lines) are measured together, as the
- * reader sees them; a variant with `"trigger": "view"` plays on arrival and
+ * is the default slot (Vue) or `children` (Svelte). Pens in one box (a
+ * chart's axes, hatching and lines, in a component or in a block built from
+ * one), or svgs in one element marked `data-ink-group` (an annotation's lines
+ * and pointer), are measured together, as the reader sees them; a variant with `"trigger": "view"` plays on arrival and
  * is only checked for finishing. A component with no examples file is mounted
  * once with its defaults.
  *
@@ -55,6 +56,10 @@ const { build } = require('esbuild');
 const { compile } = await import('@tailwindcss/node');
 const registry = JSON.parse(readFileSync(join(ROOT, 'registry.json'), 'utf8'));
 const components = new Set(registry.items.filter((i) => i.type === 'registry:ui').map((i) => i.name));
+// InkFrame.vue → ink-frame.vue
+const kebab = (file) => file.replace(/^[A-Z]/, (c) => c.toLowerCase()).replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
+/** The component files a file imports from beside itself (./InkFrame.vue), as their names here. */
+const imported = (path) => [...readFileSync(path, 'utf8').matchAll(/from '\.\/([A-Z][A-Za-z0-9]*\.(?:vue|svelte))'/g)].map((m) => join(DIR, kebab(m[1])));
 
 // ONLY=pricing node scripts/check-frameworks.mjs svelte checks the files whose names start with it.
 const files = readdirSync(DIR).filter((f) => f.endsWith(EXT) && f.startsWith(process.env.ONLY ?? '')).sort();
@@ -64,10 +69,10 @@ const ON_ARRIVAL = new Set(['hero-flow-field', 'footer-plotted']);
 
 /** What to mount for a file: a block once with its defaults; a component once per variant. */
 function runsOf(name) {
-  if (!components.has(name)) return [{ label: name, props: {}, arrival: ON_ARRIVAL.has(name), grouped: false }];
+  if (!components.has(name)) return [{ label: name, props: {}, arrival: ON_ARRIVAL.has(name) }];
   const path = join(EXAMPLES, `${name}.json`);
   const variants = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')).variants : [{ name: 'default', props: {} }];
-  return variants.map((v) => ({ label: `${name} · ${v.name}`, props: v.props ?? {}, text: v.text, arrival: v.props?.trigger === 'view', grouped: true }));
+  return variants.map((v) => ({ label: `${name} · ${v.name}`, props: v.props ?? {}, text: v.text, arrival: v.props?.trigger === 'view' }));
 }
 
 /**
@@ -83,6 +88,9 @@ const plugin = {
       for (const p of [join(LIB, rel), join(LIB, rel + '.ts')]) if (existsSync(p)) return { path: p };
       return { path: join(ROOT, 'lib', rel.endsWith('.ts') ? rel : rel + '.ts') };
     });
+    // A block imports the components it is built from as they are installed,
+    // beside it: ./InkFrame.vue is registry/vue/ink-frame.vue here.
+    b.onResolve({ filter: /^\.\/[A-Z][A-Za-z0-9]*\.(vue|svelte)$/ }, (args) => ({ path: join(DIR, kebab(args.path.slice(2))) }));
     b.onLoad({ filter: /\.vue$/ }, (args) => {
       const { parse, compileScript } = require('@vue/compiler-sfc');
       const { descriptor, errors } = parse(readFileSync(args.path, 'utf8'), { filename: args.path });
@@ -128,12 +136,13 @@ async function bundle(file, run) {
 
 /**
  * Tailwind 4 CSS for the classes the file uses, with the site's theme tokens:
- * the file's own, its shared libraries' (lib/ and registry/<framework>/lib/),
+ * the file's own, the components it is built from, its shared libraries'
+ * (lib/ and registry/<framework>/lib/),
  * and those its examples pass in.
  */
 async function css(file) {
   const name = file.slice(0, -EXT.length);
-  const sources = [join(DIR, file), ...readdirSync(join(ROOT, 'lib')).map((f) => join(ROOT, 'lib', f))];
+  const sources = [join(DIR, file), ...imported(join(DIR, file)), ...readdirSync(join(ROOT, 'lib')).map((f) => join(ROOT, 'lib', f))];
   if (existsSync(LIB)) sources.push(...readdirSync(LIB).map((f) => join(LIB, f)));
   if (existsSync(join(EXAMPLES, `${name}.json`))) sources.push(join(EXAMPLES, `${name}.json`));
   const src = sources.map((p) => readFileSync(p, 'utf8')).join('\n');
@@ -175,25 +184,26 @@ for (const file of files) {
   }
 }
 
-async function run({ label: name, arrival, grouped }, file, js, page, errors) {
+async function run({ label: name, arrival }, file, js, page, errors) {
   await page.goto(origin);
   await page.addStyleTag({ content: await css(file) });
   await page.addScriptTag({ content: js });
   await page.waitForFunction(() => window.__ready === true, null, { timeout: 5000 }).catch(() => check(false, `${name}: never mounted`));
   await page.waitForTimeout(400);
 
-  // Each scroll-drawn picture: still drawing at centre 65%, done by 45%. A
-  // component's pens in one box are one picture.
+  // Each scroll-drawn picture: still drawing at centre 65%, done by 45%. Pens
+  // in one box (a chart's layers) are one picture.
   if (!arrival) {
-    const bands = await page.evaluate(async (grouped) => {
+    const bands = await page.evaluate(async () => {
       const pictures = new Map();
       for (const svg of document.querySelectorAll('#app svg')) {
         if (!svg.getClientRects().length || svg.dataset.ink === 'view') continue;
         const paths = [...svg.querySelectorAll('path, circle')].filter((p) => getComputedStyle(p).strokeDasharray !== 'none');
         if (!paths.length) continue;
-        const r = svg.getBoundingClientRect();
-        const key = grouped ? [r.left, r.top + scrollY, r.width, r.height].map(Math.round).join() : pictures.size;
-        pictures.set(key, { svg, paths: [...(pictures.get(key)?.paths ?? []), ...paths] });
+        const box = svg.closest('[data-ink-group]') ?? svg;
+        const r = box.getBoundingClientRect();
+        const key = [r.left, r.top + scrollY, r.width, r.height].map(Math.round).join();
+        pictures.set(key, { svg: box, paths: [...(pictures.get(key)?.paths ?? []), ...paths] });
       }
       const out = [];
       for (const { svg, paths } of pictures.values()) {
@@ -212,7 +222,7 @@ async function run({ label: name, arrival, grouped }, file, js, page, errors) {
         await new Promise((r) => setTimeout(r, 50));
       }
       return out;
-    }, grouped);
+    });
     check(bands.length > 0, `${name}: no scroll-drawn picture found`);
     bands.forEach((b, i) => {
       check(b.early > 0.02, `${name}: drawing ${i + 1} already finished with its centre at 65% of the screen`);

@@ -27,4 +27,7 @@ export const sheet: SheetSpec = {
       ],
     },
   ],
+  notes: [
+    '`height` takes px or any CSS length: `height="clamp(11rem, 24vw, 19.5rem)"` (as in the plotted-chart block) keeps the plot in proportion from a phone to a wide screen. The chart measures its plot and draws to the size it finds.',
+  ],
 };

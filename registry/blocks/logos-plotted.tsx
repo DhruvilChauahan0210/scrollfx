@@ -4,10 +4,11 @@
  * logos-plotted — a logo cloud between two rules a pen draws across the page,
  * each name set beside a simple mark the pen plots line by line as the row
  * arrives: rings, a hatched disc, nested triangles, waves, a ruled square, a
- * burst of rays.
+ * burst of rays. The rules are ink-dividers, sketchy: ruled in ink, then
+ * again in the accent.
  *
  * Built on svg-scroll-draw (MIT): https://github.com/DhruvilChauahan0210/scrollfx
- * Needs: react, svg-scroll-draw, and lib/plotter (installed with it).
+ * Needs: react, svg-scroll-draw, lib/plotter and the ink-divider component (installed with it).
  * Styling: Tailwind CSS with shadcn/ui tokens. The heading takes one emphasised
  * word between asterisks, set in `font-serif`.
  *
@@ -20,7 +21,8 @@
 import { useEffect, useState } from 'react';
 import { ScrollDraw } from 'svg-scroll-draw/react';
 import 'svg-scroll-draw/no-flash.css';
-import { logoMark, scrollWindow, seedOf, sketchLine, staggerFor, type MarkKind, type Stroke } from '@/lib/plotter';
+import { logoMark, scrollWindow, seedOf, staggerFor, type MarkKind, type Stroke } from '@/lib/plotter';
+import { InkDivider } from '@/components/scrollfx/ink-divider';
 
 export interface Logo {
   name: string;
@@ -54,23 +56,6 @@ const SPREAD = 0.6;
 
 function Heading({ text }: { text: string }) {
   return <>{text.split(/(\*[^*]+\*)/).map((p, i) => (p.startsWith('*') ? <em key={i} className="italic">{p.slice(1, -1)}</em> : <span key={i}>{p}</span>))}</>;
-}
-
-/** A rule across the section, ink then accent, left to right. */
-function Rule({ seed, accent }: { seed: number; accent: string }) {
-  const [strokes, setStrokes] = useState<Stroke[] | null>(null);
-  useEffect(() => setStrokes(sketchLine({ w: 1000, h: 12, seed })), [seed]);
-  return (
-    <div className="relative h-3 w-full">
-      {strokes && (
-        <ScrollDraw stagger={0.5} easing="linear" trigger={scrollWindow(0.5)} className="absolute inset-0" aria-hidden>
-          <svg viewBox="0 0 1000 12" preserveAspectRatio="none" className="block size-full" fill="none" strokeWidth="1" strokeLinecap="round">
-            {strokes.map((s, i) => <path key={i} d={s.d} stroke={s.pen ? accent : 'currentColor'} />)}
-          </svg>
-        </ScrollDraw>
-      )}
-    </div>
-  );
 }
 
 function Mark({ kind, name }: { kind: MarkKind; name: string }) {
@@ -110,7 +95,8 @@ export function LogosPlotted({
       </div>
 
       <div className="mt-12">
-        <Rule seed={11} accent={accent} />
+        {/* A rule across the section, ink then accent, left to right. */}
+        <InkDivider variant="sketchy" seed={11} strokeWidth={1} accent={accent} />
         <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
           {logos.map((l, i) => {
             const body = (
@@ -130,7 +116,7 @@ export function LogosPlotted({
             );
           })}
         </ul>
-        <Rule seed={29} accent={accent} />
+        <InkDivider variant="sketchy" seed={29} strokeWidth={1} accent={accent} />
       </div>
     </section>
   );

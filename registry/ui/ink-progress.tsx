@@ -11,8 +11,9 @@
  * Styling: Tailwind CSS with shadcn/ui tokens; figures in `font-serif`.
  *
  * The label and the value are in the server HTML (role="progressbar", with
- * aria-valuenow); the drawing is made in the browser and goes as far as the
- * value. Reduced motion shows it drawn.
+ * aria-valuenow; with `decorative`, beside a figure shown elsewhere, neither);
+ * the drawing is made in the browser and goes as far as the value. Reduced
+ * motion shows it drawn.
  */
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
@@ -51,6 +52,8 @@ export interface InkProgressProps {
   trigger?: InkTrigger;
   /** With `view`, the drawing's length in ms. */
   duration?: number;
+  /** An ornament beside a figure the page already shows: no progressbar role, and hidden from screen readers. */
+  decorative?: boolean;
   className?: string;
 }
 
@@ -95,13 +98,14 @@ export function InkProgress({
   seed,
   trigger = 'scroll',
   duration = 1600,
+  decorative = false,
   className = '',
 }: InkProgressProps) {
   const share = Math.max(0, Math.min(1, value / max));
   const s = seed ?? seedOf(label ?? `${variant}`);
   const pen = { color, accent, strokeWidth, trigger, duration };
   const figure = { value, max, display, prefix, suffix, decimals, trigger };
-  const aria = { role: 'progressbar', 'aria-valuenow': value, 'aria-valuemin': 0, 'aria-valuemax': max, 'aria-label': label } as const;
+  const aria = decorative ? ({ 'aria-hidden': true } as const) : ({ role: 'progressbar', 'aria-valuenow': value, 'aria-valuemin': 0, 'aria-valuemax': max, 'aria-label': label } as const);
 
   const bar = useRef<HTMLDivElement>(null);
   const barSize = useSize(bar);

@@ -3,21 +3,22 @@
 /**
  * plotted-chart — figures beside a chart a pen plots as you scroll: the area
  * under the curve is hatched in, stroke by stroke from left to right, the
- * curve is drawn over it in the accent colour, and the figures count up.
+ * curve is drawn over it in the accent colour, and the figures count up. The
+ * chart is a chart-area: its axes ruled first, then the hatching, then the curve.
  *
  * Built on svg-scroll-draw (MIT): https://github.com/DhruvilChauahan0210/scrollfx
- * Needs: react, svg-scroll-draw, and lib/plotter (installed with it).
+ * Needs: react, svg-scroll-draw, lib/plotter and the chart-area component (installed with it).
  * Styling: Tailwind CSS with shadcn/ui tokens. The heading takes one emphasised
  * word between asterisks, set in `font-serif`.
  *
- * The figures and the axis labels are in the server HTML. The drawing is made
- * in the browser from `data`. Reduced motion shows everything drawn.
+ * The figures, the axis labels and a table of the series (for screen readers)
+ * are in the server HTML. The drawing is made in the browser from `data`.
+ * Reduced motion shows everything drawn.
  */
 
-import { useEffect, useState } from 'react';
-import { ScrollCounter, ScrollDraw } from 'svg-scroll-draw/react';
-import 'svg-scroll-draw/no-flash.css';
-import { curveY, scrollWindow, smooth, staggerFor } from '@/lib/plotter';
+import { ScrollCounter } from 'svg-scroll-draw/react';
+import { scrollWindow } from '@/lib/plotter';
+import { ChartArea } from '@/components/scrollfx/chart-area';
 
 export interface Stat {
   value: number;
@@ -55,8 +56,6 @@ function Heading({ text }: { text: string }) {
   return <>{text.split(/(\*[^*]+\*)/).map((p, i) => (p.startsWith('*') ? <em key={i} className="italic">{p.slice(1, -1)}</em> : <span key={i}>{p}</span>))}</>;
 }
 
-const W = 1000, H = 420, TOP = 40, BASE = 400, X0 = 10, X1 = 990;
-
 export function PlottedChart({
   eyebrow = 'A year in numbers',
   heading = 'Growth, *plotted*.',
@@ -67,20 +66,6 @@ export function PlottedChart({
   accent = '#e0482a',
   className = '',
 }: PlottedChartProps) {
-  const [drawing, setDrawing] = useState<{ curve: string; hatch: string[] } | null>(null);
-
-  useEffect(() => {
-    const max = Math.max(...data.map((d) => d.value)) * 1.08;
-    const pts = data.map((d, i): [number, number] => [X0 + (i / (data.length - 1)) * (X1 - X0), BASE - (d.value / max) * (BASE - TOP)]);
-    const hatch: string[] = [];
-    for (let x = X0 + 3; x < X1; x += 7) hatch.push(`M${x.toFixed(1)} ${BASE}L${x.toFixed(1)} ${(curveY(pts, x) + 6).toFixed(1)}`);
-    setDrawing({ curve: smooth(pts), hatch });
-  }, [data]);
-
-  // The hatching sweeps left to right and the curve keeps pace with it; both
-  // finish as the chart reaches the middle of the screen.
-  const SPREAD = 1.2;
-
   return (
     <section className={`mx-auto max-w-7xl px-6 py-28 sm:px-10 ${className}`}>
       <div className="grid gap-16 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-20">
@@ -105,26 +90,10 @@ export function PlottedChart({
         </div>
 
         <figure className="self-end">
-          <div className="relative aspect-[1000/420] w-full">
-            {drawing ? (
-              <>
-                <ScrollDraw stagger={staggerFor(drawing.hatch.length, SPREAD)} easing="linear" trigger={scrollWindow(SPREAD)} className="absolute inset-0" aria-hidden>
-                  <svg viewBox={`0 0 ${W} ${H}`} className="size-full" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" opacity={0.75}>
-                    {drawing.hatch.map((d, i) => <path key={i} d={d} />)}
-                  </svg>
-                </ScrollDraw>
-                <ScrollDraw easing="linear" trigger={scrollWindow()} className="absolute inset-0" aria-hidden>
-                  <svg viewBox={`0 0 ${W} ${H}`} className="size-full overflow-visible" fill="none" stroke={accent} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                    <path d={drawing.curve} />
-                  </svg>
-                </ScrollDraw>
-              </>
-            ) : null}
-            <div className="absolute inset-x-0 bottom-[4.5%] border-t border-foreground/60" />
-          </div>
-          <div className="mt-3 flex justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-            {data.map((d, i) => <span key={d.label} className={i % 2 ? 'hidden sm:inline' : ''}>{d.label}</span>)}
-          </div>
+          {/* Ruled, hatched in from left to right, then the curve over it in the
+              accent, done as the chart reaches the middle of the screen. It
+              scales with the page. */}
+          <ChartArea data={data} index="label" accent={accent} label={caption} height="clamp(11rem, 24vw, 19.5rem)" />
           <figcaption className="mt-6 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">{caption}</figcaption>
         </figure>
       </div>

@@ -15,7 +15,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -44,17 +44,18 @@ jobs:
       # every page loads clean, and every drawing on the home page and on each
       # component's page finishes as it reaches the middle of the screen, at
       # desktop and phone sizes.
+      # 20 minutes: the 15 components and 16 blocks, each at two widths, outgrew 10 (26 Nov).
       - name: Every block and component, in a real browser
-        timeout-minutes: 10
+        timeout-minutes: 20
         run: npm run check
 
       # The Vue and Svelte versions: each component compiled and run in
       # Chromium, with the same rules (no errors, every engine finishes, every
       # drawing at mid-screen).
       - name: Every Vue block, in a real browser
-        timeout-minutes: 10
+        timeout-minutes: 20
         run: npm run check:vue
 
       - name: Every Svelte block, in a real browser
-        timeout-minutes: 10
+        timeout-minutes: 20
         run: npm run check:svelte

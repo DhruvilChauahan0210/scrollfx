@@ -11,8 +11,9 @@
  * of drawings, every sheet's drawing and its callouts are tied to the scroll
  * and must finish as they reach the middle of the screen; each sheet is
  * reported on its own. A drawing may be several pens layered in one box (a
- * chart's axes, hatching and lines, each its own engine): they are measured
- * together, as the reader sees them. The details (the variants, drawn small)
+ * chart's axes, hatching and lines, each its own engine), or several svgs in
+ * one element marked `data-ink-group` (an annotation's lines and its pointer):
+ * they are measured together, by that box, as the reader sees them. The details (the variants, drawn small)
  * are shown finished and left out. On a sheet's own page, /components/<slug>,
  * the drawing plots on arrival: the page must load clean, every engine must
  * finish, and so must the re-plot when a detail is clicked.
@@ -83,7 +84,9 @@ for (const slug of slugs) {
 // middle of the screen: still drawing when its centre is at 65% of the screen
 // (finished earlier, it played before the reader got there), and done by the
 // time its centre is at 45% (later, it is still drawing up by the header). The
-// hero plots on arrival, not on scroll, and is left out. Desktop and phone.
+// hero plots on arrival, not on scroll, and is left out. Pens layered in one
+// box (a chart's axes, hatching and lines) are one drawing, measured together
+// as the reader sees them. Desktop and phone.
 for (const [width, height] of [[1440, 900], [390, 844]]) {
   const page = await browser.newPage({ viewport: { width, height } });
   await page.goto(base + '/', { waitUntil: 'networkidle' });
@@ -93,9 +96,15 @@ for (const [width, height] of [[1440, 900], [390, 844]]) {
   let checked = 0;
   for (let i = 0; i < count; i++) {
     const r = await page.evaluate(async (i) => {
-      const svg = document.querySelectorAll('section svg')[i];
+      const all = [...document.querySelectorAll('section svg')];
+      const svg = all[i];
       if (svg.closest('section').querySelector('h1') || svg.getClientRects().length === 0) return null;
-      const paths = [...svg.querySelectorAll('path, circle')].filter((p) => getComputedStyle(p).strokeDasharray !== 'none');
+      const drawn = (s) => [...s.querySelectorAll('path, circle')].filter((p) => getComputedStyle(p).strokeDasharray !== 'none');
+      const boxOf = (s) => { const b = s.getBoundingClientRect(); return [b.left, b.top + scrollY, b.width, b.height].map(Math.round).join(); };
+      // The svgs in this one's box: measured once, with the first of them.
+      const layers = all.filter((s) => s.getClientRects().length && drawn(s).length && boxOf(s) === boxOf(svg));
+      if (layers[0] !== svg) return null;
+      const paths = layers.flatMap(drawn);
       if (!paths.length) return null;
       const undrawn = () => Math.max(...paths.map((p) => { const cs = getComputedStyle(p); return Math.abs(parseFloat(cs.strokeDashoffset)) / parseFloat(cs.strokeDasharray); }));
       const box = svg.getBoundingClientRect();
@@ -157,7 +166,7 @@ async function midScreen(page) {
     for (const svg of document.querySelectorAll('main svg')) {
       if (svg.dataset.ink === 'view' || svg.closest('.still')) continue;
       if (!svg.getClientRects().length || ![...svg.querySelectorAll('path, circle')].some((p) => getComputedStyle(p).strokeDasharray !== 'none')) continue;
-      const r = svg.getBoundingClientRect();
+      const r = (svg.closest('[data-ink-group]') ?? svg).getBoundingClientRect();
       groups.add([r.left, r.top + scrollY, r.width, r.height].map(Math.round).join());
     }
     return groups.size;
@@ -172,7 +181,7 @@ async function midScreen(page) {
         if (!svg.getClientRects().length || svg.dataset.ink === 'view' || svg.closest('.still')) continue;
         const paths = [...svg.querySelectorAll('path, circle')].filter((p) => getComputedStyle(p).strokeDasharray !== 'none');
         if (!paths.length) continue;
-        const r = svg.getBoundingClientRect();
+        const r = (svg.closest('[data-ink-group]') ?? svg).getBoundingClientRect();
         const key = [r.left, r.top + scrollY, r.width, r.height].map(Math.round).join();
         groups.set(key, [...(groups.get(key) ?? []), ...paths]);
       }

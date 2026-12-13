@@ -65,7 +65,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json"
+        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/vue/ink-divider.json"
       ],
       "files": [
         {
@@ -84,7 +85,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json"
+        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/vue/ink-highlight.json"
       ],
       "files": [
         {
@@ -103,7 +105,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json"
+        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/vue/chart-area.json"
       ],
       "files": [
         {
@@ -179,7 +182,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json"
+        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/vue/ink-progress.json"
       ],
       "files": [
         {
@@ -217,7 +221,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json"
+        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/vue/ink-frame.json"
       ],
       "files": [
         {
@@ -640,6 +645,46 @@
           "path": "registry/vue/ink-arrow.vue",
           "type": "registry:component",
           "target": "components/scrollfx/InkArrow.vue"
+        }
+      ]
+    },
+    {
+      "name": "annotation",
+      "type": "registry:lib",
+      "title": "Annotation",
+      "description": "ink-annotation's pen, the same file in React, Vue and Svelte: a note laid out beside what it is about, written a line at a time by svg-scroll-draw/write's scrollWrite in a Hershey single-stroke font, then its pointer (an arrow, a brace, a loop or an underline), all timed as one drawing by annotate(). Needs svg-scroll-draw 2.31 or later.",
+      "dependencies": [
+        "svg-scroll-draw@^2.31.0"
+      ],
+      "registryDependencies": [
+        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/vue/ink.json"
+      ],
+      "files": [
+        {
+          "path": "lib/annotation-core.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "ink-annotation",
+      "type": "registry:ui",
+      "title": "Ink annotation",
+      "description": "A handwritten note in the margin, written stroke by stroke in a Hershey single-stroke font as the page scrolls, then an arrow, bracket, circle or underline to what it is about.",
+      "dependencies": [
+        "svg-scroll-draw@^2.31.0"
+      ],
+      "registryDependencies": [
+        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/vue/ink.json",
+        "https://scrollfx-ui.vercel.app/r/vue/annotation.json"
+      ],
+      "files": [
+        {
+          "path": "registry/vue/ink-annotation.vue",
+          "type": "registry:component",
+          "target": "components/scrollfx/InkAnnotation.vue"
         }
       ]
     }

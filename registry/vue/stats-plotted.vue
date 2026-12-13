@@ -5,8 +5,11 @@
  * band in the accent colour out to the figure's share of the dial, and a
  * needle pointing at it.
  *
+ * Each gauge is an ink-progress, variant="gauge", drawn as an ornament: the
+ * figure under it is the one read out.
+ *
  * Built on svg-scroll-draw (MIT): https://github.com/DhruvilChauahan0210/scrollfx
- * Needs: vue 3, svg-scroll-draw, and lib/plotter (installed with it).
+ * Needs: vue 3, svg-scroll-draw, lib/plotter and the ink-progress component (installed with it).
  * Styling: Tailwind CSS with shadcn-vue tokens. The heading takes one emphasised
  * word between asterisks, set in `font-serif`.
  *
@@ -16,10 +19,10 @@
  * is seeded from its label. Reduced motion shows the final figures and the
  * gauges drawn.
  */
-import { computed, onMounted, ref } from 'vue';
-import { ScrollCounter, ScrollDraw } from 'svg-scroll-draw/vue';
-import 'svg-scroll-draw/no-flash.css';
-import { gauge, scrollWindow, seedOf, staggerFor, type Stroke } from '@/lib/plotter';
+import { computed } from 'vue';
+import { ScrollCounter } from 'svg-scroll-draw/vue';
+import { scrollWindow, seedOf } from '@/lib/plotter';
+import InkProgress from './InkProgress.vue';
 
 export interface Figure {
   value: number;
@@ -56,14 +59,7 @@ const props = withDefaults(defineProps<StatsPlottedProps>(), {
   className: '',
 });
 
-// The ticks draw one after another over this many trigger ranges (see scrollWindow).
-const SPREAD = 0.8;
-
 const parts = computed(() => props.heading.split(/(\*[^*]+\*)/).map((p) => ({ em: p.startsWith('*'), text: p.startsWith('*') ? p.slice(1, -1) : p })));
-const gauges = ref<Stroke[][] | null>(null);
-onMounted(() => {
-  gauges.value = props.figures.map((s) => gauge({ seed: seedOf(s.label), share: s.share ?? 0.7 }));
-});
 </script>
 
 <template>
@@ -77,16 +73,10 @@ onMounted(() => {
     </div>
 
     <ul class="mt-16 grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
-      <li v-for="(s, i) in figures" :key="s.label" class="border-t pt-8">
-        <div class="relative size-28">
-          <ScrollDraw v-if="gauges" :stagger="staggerFor(gauges[i].length, SPREAD)" easing="linear" :trigger="scrollWindow(SPREAD)" class="absolute inset-0" aria-hidden="true">
-            <svg viewBox="0 0 100 100" class="size-full" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round">
-              <template v-for="(g, k) in gauges[i]" :key="k">
-                <path v-if="g.pen" :d="g.d" :stroke="accent" stroke-width="1.3" />
-                <path v-else :d="g.d" />
-              </template>
-            </svg>
-          </ScrollDraw>
+      <li v-for="s in figures" :key="s.label" class="border-t pt-8">
+        <!-- Ticked clockwise as the figure arrives, then the band out to its share and the needle; seeded from its label. -->
+        <div class="size-28">
+          <InkProgress variant="gauge" :value="s.share ?? 0.7" :max="1" :show-value="false" :size="112" :stroke-width="1" :seed="seedOf(s.label)" :accent="accent" decorative />
         </div>
         <p class="mt-8 font-serif text-6xl tracking-[-0.03em] tabular-nums">
           {{ s.prefix }}<ScrollCounter :to="s.value" :decimals="s.decimals ?? 0" :trigger="scrollWindow()" />{{ s.suffix }}

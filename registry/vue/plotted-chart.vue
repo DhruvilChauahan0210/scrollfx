@@ -2,20 +2,22 @@
 /**
  * plotted-chart — figures beside a chart a pen plots as you scroll: the area
  * under the curve is hatched in, stroke by stroke from left to right, the
- * curve is drawn over it in the accent colour, and the figures count up.
+ * curve is drawn over it in the accent colour, and the figures count up. The
+ * chart is a chart-area: its axes ruled first, then the hatching, then the curve.
  *
  * Built on svg-scroll-draw (MIT): https://github.com/DhruvilChauahan0210/scrollfx
- * Needs: vue 3, svg-scroll-draw, and lib/plotter (installed with it).
+ * Needs: vue 3, svg-scroll-draw, lib/plotter and the chart-area component (installed with it).
  * Styling: Tailwind CSS with shadcn-vue tokens. The heading takes one emphasised
  * word between asterisks, set in `font-serif`.
  *
- * The figures and the axis labels are in the server HTML. The drawing is made
- * in the browser from `data`. Reduced motion shows everything drawn.
+ * The figures, the axis labels and a table of the series (for screen readers)
+ * are in the server HTML. The drawing is made in the browser from `data`.
+ * Reduced motion shows everything drawn.
  */
-import { computed, onMounted, ref } from 'vue';
-import { ScrollCounter, ScrollDraw } from 'svg-scroll-draw/vue';
-import 'svg-scroll-draw/no-flash.css';
-import { curveY, scrollWindow, smooth, staggerFor } from '@/lib/plotter';
+import { computed } from 'vue';
+import { ScrollCounter } from 'svg-scroll-draw/vue';
+import { scrollWindow } from '@/lib/plotter';
+import ChartArea from './ChartArea.vue';
 
 export interface Stat {
   value: number;
@@ -56,20 +58,7 @@ const props = withDefaults(defineProps<PlottedChartProps>(), {
   className: '',
 });
 
-const W = 1000, H = 420, TOP = 40, BASE = 400, X0 = 10, X1 = 990;
-// The hatching sweeps left to right and the curve keeps pace with it; both
-// finish as the chart reaches the middle of the screen.
-const SPREAD = 1.2;
 const parts = computed(() => props.heading.split(/(\*[^*]+\*)/).map((p) => ({ em: p.startsWith('*'), text: p.startsWith('*') ? p.slice(1, -1) : p })));
-
-const drawing = ref<{ curve: string; hatch: string[] } | null>(null);
-onMounted(() => {
-  const max = Math.max(...props.data.map((d) => d.value)) * 1.08;
-  const pts = props.data.map((d, i): [number, number] => [X0 + (i / (props.data.length - 1)) * (X1 - X0), BASE - (d.value / max) * (BASE - TOP)]);
-  const hatch: string[] = [];
-  for (let x = X0 + 3; x < X1; x += 7) hatch.push(`M${x.toFixed(1)} ${BASE}L${x.toFixed(1)} ${(curveY(pts, x) + 6).toFixed(1)}`);
-  drawing.value = { curve: smooth(pts), hatch };
-});
 </script>
 
 <template>
@@ -92,24 +81,8 @@ onMounted(() => {
       </div>
 
       <figure class="self-end">
-        <div class="relative aspect-[1000/420] w-full">
-          <template v-if="drawing">
-            <ScrollDraw :stagger="staggerFor(drawing.hatch.length, SPREAD)" easing="linear" :trigger="scrollWindow(SPREAD)" class="absolute inset-0" aria-hidden="true">
-              <svg :viewBox="`0 0 ${W} ${H}`" class="size-full" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.75">
-                <path v-for="(d, i) in drawing.hatch" :key="i" :d="d" />
-              </svg>
-            </ScrollDraw>
-            <ScrollDraw easing="linear" :trigger="scrollWindow()" class="absolute inset-0" aria-hidden="true">
-              <svg :viewBox="`0 0 ${W} ${H}`" class="size-full overflow-visible" fill="none" :stroke="accent" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                <path :d="drawing.curve" />
-              </svg>
-            </ScrollDraw>
-          </template>
-          <div class="absolute inset-x-0 bottom-[4.5%] border-t border-foreground/60" />
-        </div>
-        <div class="mt-3 flex justify-between font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-          <span v-for="(d, i) in data" :key="d.label" :class="i % 2 ? 'hidden sm:inline' : ''">{{ d.label }}</span>
-        </div>
+        <!-- Ruled, hatched in from left to right, then the curve over it in the accent, done as the chart reaches the middle of the screen. It scales with the page. -->
+        <ChartArea :data="data" index="label" :accent="accent" :label="caption" height="clamp(11rem, 24vw, 19.5rem)" />
         <figcaption class="mt-6 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">{{ caption }}</figcaption>
       </figure>
     </div>

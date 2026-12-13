@@ -51,6 +51,7 @@ export async function SheetFor({ slug, heading, initial, source }: { slug: strin
     c.description,
     FAMILY_NOTE[c.family] ?? FAMILY_NOTE.Ink,
     'Tied to the scroll by default: the last stroke lands as the drawing reaches the middle of the screen. With `trigger="view"` it plays once as it comes into view instead. Reduced motion shows it drawn.',
+    ...(spec.notes ?? []),
   ];
   const notes = (
     <ol className="mt-3 max-w-[70ch] space-y-2 text-[13.5px] leading-relaxed text-foreground/85">
