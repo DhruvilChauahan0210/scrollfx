@@ -734,6 +734,47 @@
           "target": "components/scrollfx/ink-annotation.tsx"
         }
       ]
+    },
+    {
+      "name": "route",
+      "type": "registry:lib",
+      "title": "Route",
+      "description": "ink-route's pen, the same file in React, Vue and Svelte: a wandering route and its map sheet made from a seed, three markers, and plotRoute(), which rides a marker along the route with svg-scroll-draw/follow's scrollFollow and writes each stop's name beside it with scrollWrite as the marker passes. Needs svg-scroll-draw 2.32 or later.",
+      "dependencies": [
+        "svg-scroll-draw@^2.32.0"
+      ],
+      "registryDependencies": [
+        "https://scrollfx-ui.vercel.app/r/plotter.json"
+      ],
+      "files": [
+        {
+          "path": "lib/route-core.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "ink-route",
+      "type": "registry:ui",
+      "title": "Ink route",
+      "meta": {
+        "family": "Ink"
+      },
+      "description": "A route plotted on a small map sheet as you scroll: a pen, plane or pin travels the line, turned to its direction, and each stop's name is written beside it as the marker passes.",
+      "dependencies": [
+        "svg-scroll-draw@^2.32.0"
+      ],
+      "registryDependencies": [
+        "https://scrollfx-ui.vercel.app/r/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/route.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/ink-route.tsx",
+          "type": "registry:ui",
+          "target": "components/scrollfx/ink-route.tsx"
+        }
+      ]
     }
   ]
 }
