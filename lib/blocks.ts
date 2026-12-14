@@ -15,8 +15,8 @@ export const BLOCKS: Block[] = registry.items.filter((i) => i.type === 'registry
   slug: i.name,
   name: i.title,
   description: i.description,
-  motion: i.meta!.motion,
-  tall: i.meta!.tall,
+  motion: (i.meta as { motion: string }).motion,
+  tall: (i.meta as { tall?: boolean }).tall,
 }));
 
 export const getBlock = (slug: string) => BLOCKS.find((b) => b.slug === slug);

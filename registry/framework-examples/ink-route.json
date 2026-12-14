@@ -1,0 +1,8 @@
+{
+  "variants": [
+    {"name": "default", "props": {"stops": [{"label": "Lisbon"}, {"label": "Madrid"}, {"label": "Lyon"}, {"label": "Vienna"}]}},
+    {"name": "plane", "props": {"marker": "plane", "pen": "ink", "seed": 4, "stops": [{"label": "Dubai", "at": 0}, {"label": "Muscat", "at": 0.34}, {"label": "Mumbai", "at": 1}]}},
+    {"name": "pin", "props": {"marker": "pin", "seed": 7, "stops": [{"label": "Depot"}, {"label": "Stop 12"}, {"label": "Home"}]}},
+    {"name": "view", "props": {"trigger": "view", "seed": 2}}
+  ]
+}

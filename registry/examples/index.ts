@@ -14,6 +14,7 @@ import { examples as inkStamp } from './ink-stamp';
 import { examples as inkSignature } from './ink-signature';
 import { examples as inkArrow } from './ink-arrow';
 import { examples as inkAnnotation } from './ink-annotation';
+import { examples as inkRoute } from './ink-route';
 
 export type { Example } from './types';
 
@@ -34,4 +35,5 @@ export const EXAMPLES: Record<string, Example[]> = {
   'ink-signature': inkSignature,
   'ink-arrow': inkArrow,
   'ink-annotation': inkAnnotation,
+  'ink-route': inkRoute,
 };
