@@ -13,7 +13,9 @@
  * reported on its own. A drawing may be several pens layered in one box (a
  * chart's axes, hatching and lines, each its own engine), or several svgs in
  * one element marked `data-ink-group` (an annotation's lines and its pointer):
- * they are measured together, by that box, as the reader sees them. The details (the variants, drawn small)
+ * they are measured together, by that box, as the reader sees them. A morphing
+ * icon (`data-ink-morph`) has no dashes: it is measured by its engine's
+ * progress. The details (the variants, drawn small)
  * are shown finished and left out. On a sheet's own page, /components/<slug>,
  * the drawing plots on arrival: the page must load clean, every engine must
  * finish, and so must the re-plot when a detail is clicked.
@@ -165,7 +167,7 @@ async function midScreen(page) {
     const groups = new Set();
     for (const svg of document.querySelectorAll('main svg')) {
       if (svg.dataset.ink === 'view' || svg.closest('.still')) continue;
-      if (!svg.getClientRects().length || ![...svg.querySelectorAll('path, circle')].some((p) => getComputedStyle(p).strokeDasharray !== 'none')) continue;
+      if (!svg.getClientRects().length || !(svg.hasAttribute('data-ink-morph') || [...svg.querySelectorAll('path, circle')].some((p) => getComputedStyle(p).strokeDasharray !== 'none'))) continue;
       const r = (svg.closest('[data-ink-group]') ?? svg).getBoundingClientRect();
       groups.add([r.left, r.top + scrollY, r.width, r.height].map(Math.round).join());
     }
@@ -179,7 +181,8 @@ async function midScreen(page) {
       const groups = new Map();
       for (const svg of document.querySelectorAll('main svg')) {
         if (!svg.getClientRects().length || svg.dataset.ink === 'view' || svg.closest('.still')) continue;
-        const paths = [...svg.querySelectorAll('path, circle')].filter((p) => getComputedStyle(p).strokeDasharray !== 'none');
+        // A morphing icon has no dashes: it is measured by its engine's progress (see `left`).
+        const paths = svg.hasAttribute('data-ink-morph') ? [svg.querySelector('path')] : [...svg.querySelectorAll('path, circle')].filter((p) => getComputedStyle(p).strokeDasharray !== 'none');
         if (!paths.length) continue;
         const r = (svg.closest('[data-ink-group]') ?? svg).getBoundingClientRect();
         const key = [r.left, r.top + scrollY, r.width, r.height].map(Math.round).join();
@@ -191,7 +194,9 @@ async function midScreen(page) {
       const sheet = paths[0].closest('[data-sheet]')?.getAttribute('data-sheet') ?? '?';
       const what = paths[0].closest('[data-example]') ? `${paths[0].closest('[data-example]').getAttribute('data-example')} drawing` : 'callouts';
       if (centre < innerHeight * 0.65) return { sheet, arrival: true };
-      const undrawn = () => Math.max(...paths.map((p) => { const cs = getComputedStyle(p); return Math.abs(parseFloat(cs.strokeDashoffset)) / parseFloat(cs.strokeDasharray); }));
+      const engines = globalThis[Symbol.for('svg-scroll-draw.registry')];
+      const left = (p) => { if (p.closest('svg').hasAttribute('data-ink-morph')) return 1 - (engines?.get(p)?.getProgress() ?? 0); const cs = getComputedStyle(p); return Math.abs(parseFloat(cs.strokeDashoffset)) / parseFloat(cs.strokeDasharray); };
+      const undrawn = () => Math.max(...paths.map(left));
       const settle = async (at) => {
         const target = centre - innerHeight * at;
         for (let y = Math.max(0, target - innerHeight); y < target; y += 60) {

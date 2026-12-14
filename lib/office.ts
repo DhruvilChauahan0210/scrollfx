@@ -45,6 +45,9 @@ const FILE_NOTE: Record<string, string> = {
   'ink.ts': 'The draw and size hooks, in React',
   'ink-vue.ts': 'The draw and size directives, in Vue',
   'annotation-core.ts': 'The note’s layout, its pointers and the pen that writes them (svg-scroll-draw/write), shared by React, Vue and Svelte',
+  'route-core.ts': 'The route, its map sheet, the markers and the pen that rides and writes them (svg-scroll-draw/follow and write), shared by React, Vue and Svelte',
+  'morph-core.ts': 'The icon’s plotted wobble and the morph that carries it from one shape to the next (svg-scroll-draw/morph), shared by React, Vue and Svelte',
+  'icon-paths.ts': 'The icons, as pen strokes on a 24 grid, and the pairs that morph well',
 };
 const noteFor = (lib: string, path: string) => FILE_NOTE[path.replace(/^.*\//, '')] ?? LIB_NOTE[lib] ?? 'Shared library';
 
