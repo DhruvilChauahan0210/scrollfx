@@ -15,6 +15,7 @@ import { sheet as inkSignature } from './ink-signature';
 import { sheet as inkArrow } from './ink-arrow';
 import { sheet as inkAnnotation } from './ink-annotation';
 import { sheet as inkRoute } from './ink-route';
+import { sheet as inkMorph } from './ink-morph';
 
 export type { SheetSpec } from './types';
 
@@ -36,4 +37,5 @@ export const SHEETS: Record<string, SheetSpec> = {
   'ink-arrow': inkArrow,
   'ink-annotation': inkAnnotation,
   'ink-route': inkRoute,
+  'ink-morph': inkMorph,
 };

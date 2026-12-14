@@ -1,0 +1,11 @@
+{
+  "variants": [
+    {"name": "default", "props": {"from": "menu→close", "size": 160}},
+    {"name": "play", "props": {"from": "play→pause", "pen": "accent", "size": 160}},
+    {"name": "check", "props": {"from": "circle", "to": "check", "size": 160}},
+    {"name": "sun", "props": {"from": "sun→moon", "size": 160, "seed": 3}},
+    {"name": "chain", "props": {"from": "menu", "to": ["close", "plus", "minus"], "size": 160}},
+    {"name": "letter", "props": {"from": "M12 4V20M5 8L19 16M19 8L5 16", "to": "M5 20L12 4L19 20M8 14H16", "label": "An asterisk becoming the letter A", "size": 160}},
+    {"name": "view", "props": {"from": "plus→minus", "size": 160, "trigger": "view"}}
+  ]
+}

@@ -198,7 +198,8 @@ async function run({ label: name, arrival }, file, js, page, errors) {
       const pictures = new Map();
       for (const svg of document.querySelectorAll('#app svg')) {
         if (!svg.getClientRects().length || svg.dataset.ink === 'view') continue;
-        const paths = [...svg.querySelectorAll('path, circle')].filter((p) => getComputedStyle(p).strokeDasharray !== 'none');
+        // A morphing icon has no dashes: it is measured by its engine's progress (see `left`).
+        const paths = svg.hasAttribute('data-ink-morph') ? [svg.querySelector('path')] : [...svg.querySelectorAll('path, circle')].filter((p) => getComputedStyle(p).strokeDasharray !== 'none');
         if (!paths.length) continue;
         const box = svg.closest('[data-ink-group]') ?? svg;
         const r = box.getBoundingClientRect();
@@ -207,7 +208,9 @@ async function run({ label: name, arrival }, file, js, page, errors) {
       }
       const out = [];
       for (const { svg, paths } of pictures.values()) {
-        const undrawn = () => Math.max(...paths.map((p) => { const c = getComputedStyle(p); return Math.abs(parseFloat(c.strokeDashoffset)) / parseFloat(c.strokeDasharray); }));
+        const engines = globalThis[Symbol.for('svg-scroll-draw.registry')];
+        const left = (p) => { if (p.closest('svg').hasAttribute('data-ink-morph')) return 1 - (engines?.get(p)?.getProgress() ?? 0); const c = getComputedStyle(p); return Math.abs(parseFloat(c.strokeDashoffset)) / parseFloat(c.strokeDasharray); };
+        const undrawn = () => Math.max(...paths.map(left));
         const box = svg.getBoundingClientRect();
         const centre = box.top + scrollY + box.height / 2;
         const at = async (f) => {

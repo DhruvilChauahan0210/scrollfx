@@ -11,12 +11,15 @@ export interface Block {
   tall?: boolean;
 }
 
-export const BLOCKS: Block[] = registry.items.filter((i) => i.type === 'registry:block').map((i) => ({
+export const BLOCKS: Block[] = registry.items.filter((i) => i.type === 'registry:block').map((item) => {
+  const i = item as typeof item & { meta: { motion: string; tall?: boolean } };
+  return {
   slug: i.name,
   name: i.title,
   description: i.description,
-  motion: (i.meta as { motion: string }).motion,
-  tall: (i.meta as { tall?: boolean }).tall,
-}));
+  motion: i.meta.motion,
+  tall: i.meta.tall,
+};
+});
 
 export const getBlock = (slug: string) => BLOCKS.find((b) => b.slug === slug);
