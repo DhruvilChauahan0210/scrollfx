@@ -69,7 +69,8 @@ const FRAMEWORKS = [
 
 /** A library's files for a framework, as [installed name, source path]: its framework-free core, then the framework's helpers. */
 function libFiles(lib, fw) {
-  const core = lib === 'plotter' ? 'lib/plotter.ts' : `lib/${lib}-core.ts`;
+  // A library with no <lib>-core.ts is a file of its own: lib/<lib>.ts (the plotter, icon-paths).
+  const core = existsSync(join(ROOT, `lib/${lib}-core.ts`)) ? `lib/${lib}-core.ts` : `lib/${lib}.ts`;
   const helpers = join(ROOT, 'registry', fw.dir, 'lib');
   const own = existsSync(helpers) ? readdirSync(helpers).filter((f) => f.startsWith(`${lib}-`) || f.startsWith(`${lib}.`)).sort() : [];
   return [...(existsSync(join(ROOT, core)) ? [[core.slice('lib/'.length), core]] : []), ...own.map((f) => [f, `registry/${fw.dir}/lib/${f}`])];
