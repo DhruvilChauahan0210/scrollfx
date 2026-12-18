@@ -2,7 +2,10 @@
 /**
  * Every block, served from the production build and scrolled in Chromium. A
  * block passes when its page logs no error or warning (hydration included)
- * and every svg-scroll-draw engine in it ran to the end. The home page and each
+ * and every svg-scroll-draw engine in it ran to the end. A hand-drawn
+ * annotation (svg-scroll-draw/annotate's `svg.rough-annotation`, beside its
+ * words) draws through its own scroll window, not a registered engine: each
+ * counts as one, as far drawn as its least-drawn stroke. The home page and each
  * block's docs page must load clean too, and every scroll-drawn picture on the
  * home page must finish as it reaches the middle of the screen, not before.
  *
@@ -70,7 +73,12 @@ for (const slug of slugs) {
     const m = globalThis[Symbol.for('svg-scroll-draw.registry')];
     // An element hidden at this width (a phone-only rail on a desktop) has
     // nothing to scroll through, so its engine is not expected to move.
-    return m ? [...m.entries()].filter(([el]) => el.getClientRects().length > 0).map(([, e]) => ({ type: e.type, p: e.getProgress() })) : [];
+    const own = m ? [...m.entries()].filter(([el]) => el.getClientRects().length > 0).map(([, e]) => ({ type: e.type, p: e.getProgress() })) : [];
+    // Each annotation mark, as far drawn as its least-drawn stroke (no dashes: shown whole).
+    const left = (p) => { const cs = getComputedStyle(p); return cs.strokeDasharray === 'none' ? 0 : Math.abs(parseFloat(cs.strokeDashoffset)) / parseFloat(cs.strokeDasharray); };
+    const marks = [...document.querySelectorAll('svg.rough-annotation')].filter((s) => s.getClientRects().length > 0 && s.querySelector('path'))
+      .map((s) => ({ type: 'annotate', p: 1 - Math.max(...[...s.querySelectorAll('path')].map(left)) }));
+    return [...own, ...marks];
   });
   await page.close();
   const problems = [...errors];

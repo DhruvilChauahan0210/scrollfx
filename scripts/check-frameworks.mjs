@@ -12,8 +12,11 @@
  * mounted, and scrolled through. It passes when it logs no error, every
  * engine in a visible element runs to the end, and each scroll-drawn picture
  * finishes as it reaches the middle of the screen: still drawing with its
- * centre at 65% of the screen, done by 45% (the hero and the footer play on
- * arrival and are only checked for finishing).
+ * centre at 65% of the screen, done by 45% (the hero, the navbar and the
+ * footer play on arrival and are only checked for finishing). A hand-drawn
+ * annotation (svg-scroll-draw/annotate's `svg.rough-annotation`) draws through
+ * its own scroll window rather than a registered engine: it is measured as a
+ * picture like the rest, and counts as an engine that must finish.
  *
  * A block is mounted once, with its default props. A component (a
  * registry:ui item) is mounted once per variant, from
@@ -36,7 +39,7 @@
  *   npm run check:svelte   (node scripts/check-frameworks.mjs svelte)
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import http from 'node:http';
 import { createRequire } from 'node:module';
 import { chromium } from 'playwright';
@@ -65,7 +68,7 @@ const imported = (path) => [...readFileSync(path, 'utf8').matchAll(/from '\.\/([
 const files = readdirSync(DIR).filter((f) => f.endsWith(EXT) && f.startsWith(process.env.ONLY ?? '')).sort();
 // A run that has not finished in this long fails, rather than hanging the check.
 const RUN_MS = 120_000;
-const ON_ARRIVAL = new Set(['hero-flow-field', 'footer-plotted']);
+const ON_ARRIVAL = new Set(['hero-flow-field', 'navbar-morph', 'footer-plotted']);
 
 /** What to mount for a file: a block once with its defaults; a component once per variant. */
 function runsOf(name) {
@@ -89,8 +92,10 @@ const plugin = {
       return { path: join(ROOT, 'lib', rel.endsWith('.ts') ? rel : rel + '.ts') };
     });
     // A block imports the components it is built from as they are installed,
-    // beside it: ./InkFrame.vue is registry/vue/ink-frame.vue here.
-    b.onResolve({ filter: /^\.\/[A-Z][A-Za-z0-9]*\.(vue|svelte)$/ }, (args) => ({ path: join(DIR, kebab(args.path.slice(2))) }));
+    // beside it: ./InkFrame.vue is registry/vue/ink-frame.vue here. Only from
+    // registry/<framework>/: a package's own ./Icon.svelte is its own file.
+    b.onResolve({ filter: /^\.\/[A-Z][A-Za-z0-9]*\.(vue|svelte)$/ }, (args) =>
+      resolve(dirname(args.importer)) === resolve(DIR) ? { path: join(DIR, kebab(args.path.slice(2))) } : undefined);
     b.onLoad({ filter: /\.vue$/ }, (args) => {
       const { parse, compileScript } = require('@vue/compiler-sfc');
       const { descriptor, errors } = parse(readFileSync(args.path, 'utf8'), { filename: args.path });
@@ -246,7 +251,12 @@ async function run({ label: name, arrival }, file, js, page, errors) {
   }
   const engines = await page.evaluate(() => {
     const m = globalThis[Symbol.for('svg-scroll-draw.registry')];
-    return m ? [...m.entries()].filter(([el]) => el.getClientRects().length > 0).map(([, e]) => e.getProgress()) : [];
+    const own = m ? [...m.entries()].filter(([el]) => el.getClientRects().length > 0).map(([, e]) => e.getProgress()) : [];
+    // Each annotation mark, as far drawn as its least-drawn stroke (no dashes: shown whole).
+    const left = (p) => { const cs = getComputedStyle(p); return cs.strokeDasharray === 'none' ? 0 : Math.abs(parseFloat(cs.strokeDashoffset)) / parseFloat(cs.strokeDasharray); };
+    const marks = [...document.querySelectorAll('svg.rough-annotation')].filter((s) => s.getClientRects().length > 0 && s.querySelector('path'))
+      .map((s) => 1 - Math.max(...[...s.querySelectorAll('path')].map(left)));
+    return [...own, ...marks];
   });
   check(engines.length > 0, `${name}: no svg-scroll-draw engine registered`);
   const short = engines.filter((p) => p < 0.99);
