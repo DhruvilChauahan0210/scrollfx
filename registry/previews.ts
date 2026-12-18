@@ -15,6 +15,8 @@ import { NewsletterPlotted } from './blocks/newsletter-plotted';
 import { LogosPlotted } from './blocks/logos-plotted';
 import { BentoPlotted } from './blocks/bento-plotted';
 import { StatsPlotted } from './blocks/stats-plotted';
+import { FeaturesAnnotated } from './blocks/features-annotated';
+import { NavbarMorph } from './blocks/navbar-morph';
 
 /** Each block with its default props, as the previews render it. */
 export const PREVIEWS: Record<string, ComponentType> = {
@@ -34,4 +36,6 @@ export const PREVIEWS: Record<string, ComponentType> = {
   'logos-plotted': LogosPlotted,
   'bento-plotted': BentoPlotted,
   'stats-plotted': StatsPlotted,
+  'features-annotated': FeaturesAnnotated,
+  'navbar-morph': NavbarMorph,
 };

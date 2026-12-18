@@ -56,10 +56,18 @@ for (const theme of ['light', 'dark']) {
 for (const slug of slugs) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce', colorScheme: 'light' });
   await page.goto(`${BASE}/preview/${slug}?theme=light`, { waitUntil: 'networkidle' });
+  // A navbar is a bar and little else: open its first dropdown, so the plate
+  // shows what it does, and take the bar with what opened under it.
+  const menu = page.locator('main > header button[aria-expanded="false"]:visible').first();
+  if (await menu.count()) await menu.click();
   await page.waitForTimeout(1200);
   const clip = await page.evaluate(() => {
-    const r = document.querySelector('section, footer').getBoundingClientRect();
-    return { x: 0, y: r.top + scrollY, width: innerWidth, height: Math.min(r.height, 900) };
+    const block = document.querySelector('section, header, footer');
+    const r = block.getBoundingClientRect();
+    const open = block.querySelector('[aria-expanded="true"]');
+    const panel = open && document.getElementById(open.getAttribute('aria-controls'));
+    const bottom = panel ? Math.max(r.bottom, panel.getBoundingClientRect().bottom + 48) : r.bottom;
+    return { x: 0, y: r.top + scrollY, width: innerWidth, height: Math.min(bottom - r.top, 900) };
   });
   await page.screenshot({ path: join(OUT, 'plates', `${slug}.jpg`), type: 'jpeg', quality: 84, clip, fullPage: true });
   await page.close();

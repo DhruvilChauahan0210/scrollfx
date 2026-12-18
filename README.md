@@ -26,6 +26,8 @@ npx shadcn@latest add https://scrollfx-ui.vercel.app/r/hero-flow-field.json
 
 The drawing runs on [svg-scroll-draw](https://github.com/DhruvilChauahan0210/ink-scroll), a scroll animation
 library with no dependencies. The CLI installs it, and `lib/plotter.ts`, the generators every block draws with.
+The navbar's morphing icons are [svg-scroll-draw-icons](https://www.npmjs.com/package/svg-scroll-draw-icons), Lucide's
+icons on the same library; the CLI installs that too for the blocks that use it.
 
 **Vue 3 and Svelte 5 too.** Every section has a Vue and a Svelte version, installed with the shadcn-vue and
 shadcn-svelte CLIs:
@@ -110,8 +112,18 @@ npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/hero-flow-f
   </tr>
   <tr>
     <td width="50%" valign="top">
+      <a href="https://scrollfx-ui.vercel.app/blocks/features-annotated"><img src="docs/plates/features-annotated.jpg" alt="Annotated features" /></a>
+      <br /><sub><b>Pl. XVI · Annotated features</b></sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://scrollfx-ui.vercel.app/blocks/navbar-morph"><img src="docs/plates/navbar-morph.jpg" alt="Navbar with morphing icons" /></a>
+      <br /><sub><b>Pl. XVII · Navbar with morphing icons</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
       <a href="https://scrollfx-ui.vercel.app/blocks/footer-plotted"><img src="docs/plates/footer-plotted.jpg" alt="Plotted footer" /></a>
-      <br /><sub><b>Pl. XVI · Plotted footer</b></sub>
+      <br /><sub><b>Pl. XVIII · Plotted footer</b></sub>
     </td>
   </tr>
 </table>
@@ -133,7 +145,9 @@ npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/hero-flow-f
 | XIII | **[Plotted FAQ](https://scrollfx-ui.vercel.app/blocks/faq-plotted)** | Questions that open in place, beside a Lissajous knot the pen traces four times over. | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/faq-plotted.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/faq-plotted.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/faq-plotted.json` |
 | XIV | **[Starburst sign-up](https://scrollfx-ui.vercel.app/blocks/newsletter-plotted)** | A plain HTML sign-up form beside a starburst the pen sweeps round clockwise, ray by ray. | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/newsletter-plotted.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/newsletter-plotted.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/newsletter-plotted.json` |
 | XV | **[Harmonograph call to action](https://scrollfx-ui.vercel.app/blocks/cta-harmonograph)** | One unbroken line, the trace of two pendulums, spiralling in beside the closing call to action. | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/cta-harmonograph.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/cta-harmonograph.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/cta-harmonograph.json` |
-| XVI | **[Plotted footer](https://scrollfx-ui.vercel.app/blocks/footer-plotted)** | A horizon of ridgelines plotted back to front, hidden lines removed, above the link columns. | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/footer-plotted.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/footer-plotted.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/footer-plotted.json` |
+| XVI | **[Annotated features](https://scrollfx-ui.vercel.app/blocks/features-annotated)** | Hand-drawn marks on the words that matter, each inked as it reaches the middle of the screen: an underline, a circle, a box, a highlight, a strike-through, a cross and a bracket ([svg-scroll-draw/annotate](https://www.npmjs.com/package/svg-scroll-draw), 2.34+). | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/features-annotated.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/features-annotated.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/features-annotated.json` |
+| XVII | **[Navbar with morphing icons](https://scrollfx-ui.vercel.app/blocks/navbar-morph)** | A mark beside the name and a rule under the bar, plotted on arrival; menu ↔ x, sun ↔ moon and chevron-down ↔ chevron-up morph as the menu, the theme and the dropdown change ([svg-scroll-draw-icons](https://www.npmjs.com/package/svg-scroll-draw-icons), 0.2+). | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/navbar-morph.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/navbar-morph.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/navbar-morph.json` |
+| XVIII | **[Plotted footer](https://scrollfx-ui.vercel.app/blocks/footer-plotted)** | A horizon of ridgelines plotted back to front, hidden lines removed, above the link columns. | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/footer-plotted.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/footer-plotted.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/footer-plotted.json` |
 
 ## Components — charts
 
