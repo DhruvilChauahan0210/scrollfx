@@ -1,0 +1,20 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "pen-play",
+  "type": "registry:lib",
+  "title": "Pen player",
+  "description": "play() runs a pen-drawn effect on a canvas, as a loop or by the scroll, and rests while it is off screen.",
+  "dependencies": [
+    "svg-scroll-draw@^2.29.0"
+  ],
+  "registryDependencies": [
+    "https://scrollfx.pages.dev/r/vue/pen.json"
+  ],
+  "files": [
+    {
+      "path": "lib/pen-play.ts",
+      "content": "/**\n * pen-play — plays a pen-drawn effect on a canvas: as a loop, or turned by the\n * reader's scroll. It rests while off screen, redraws when the size or the\n * theme changes, and shows one still moment to readers who ask for less motion.\n * The React, Vue and Svelte <PenEffect> are this in a component each.\n *\n * Part of scrollfx (MIT): https://github.com/DhruvilChauahan0210/scrollfx\n */\nimport { scrollProgress } from 'svg-scroll-draw/progress';\nimport { drawAt, type Effect } from './pen';\n\nexport interface PlayOptions {\n  /** `loop`: plays by itself. `scroll`: one loop as it crosses the screen. */\n  trigger?: 'loop' | 'scroll';\n  /** Hold one moment instead, 0 to 1. */\n  at?: number;\n  /** The second pen's colour. The first takes the text colour. */\n  accent?: string;\n  /** 2 is twice as fast. */\n  speed?: number;\n  /** Called with every moment drawn, 0 to 1. */\n  onTime?: (t: number) => void;\n}\n\n/** Start playing. Call what it returns to stop. */\nexport function play(canvas: HTMLCanvasElement, effect: Effect, { trigger = 'loop', at, accent, speed = 1, onTime }: PlayOptions = {}): () => void {\n  let t = at ?? effect.still, frame = 0, last = 0;\n  const show = () => { drawAt(canvas, effect, t, { accent }); onTime?.(t); };\n  const still = at !== undefined || matchMedia('(prefers-reduced-motion: reduce)').matches;\n  const tick = (now: number) => {\n    t = (t + (last ? Math.min(now - last, 100) / 1000 / effect.seconds : 0) * speed) % 1;\n    last = now;\n    show();\n    frame = requestAnimationFrame(tick);\n  };\n  const size = new ResizeObserver(show);\n  size.observe(canvas);\n  // A change of theme changes the ink.\n  const theme = new MutationObserver(show);\n  theme.observe(document.documentElement, { attributeFilter: ['class', 'data-theme'] });\n  const seen = new IntersectionObserver((entries) => {\n    cancelAnimationFrame(frame);\n    last = 0;\n    if (entries[entries.length - 1].isIntersecting && !still && trigger === 'loop') frame = requestAnimationFrame(tick);\n  });\n  seen.observe(canvas);\n  const scroll = !still && trigger === 'scroll' ? scrollProgress(canvas, { onProgress: (raw) => { t = Math.min(0.9999, Math.max(0, raw)); show(); } }) : null;\n  return () => {\n    cancelAnimationFrame(frame);\n    size.disconnect();\n    theme.disconnect();\n    seen.disconnect();\n    scroll?.destroy();\n  };\n}\n",
+      "type": "registry:lib"
+    }
+  ]
+}

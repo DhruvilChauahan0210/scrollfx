@@ -1,0 +1,21 @@
+{
+  "$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+  "name": "pen-effect",
+  "type": "registry:component",
+  "title": "Pen effect",
+  "description": "Plays a pen-drawn effect as a loop, or turned by the scroll. No background, the text colour for its ink, one accent pen.",
+  "dependencies": [
+    "svg-scroll-draw@^2.29.0"
+  ],
+  "registryDependencies": [
+    "https://scrollfx.pages.dev/r/svelte/pen.json",
+    "https://scrollfx.pages.dev/r/svelte/pen-play.json"
+  ],
+  "files": [
+    {
+      "content": "<script lang=\"ts\" module>\n  /**\n   * pen-effect — a pen-drawn effect, playing as a loop or turned by the reader's\n   * scroll. It has no background, takes the text colour for its ink, and stops\n   * while it is off screen. Reduced motion shows one still moment.\n   *\n   * Built on svg-scroll-draw (MIT): https://github.com/DhruvilChauahan0210/scrollfx\n   * Needs: svelte 5, svg-scroll-draw, $lib/pen and $lib/pen-play (installed with it).\n   *\n   *   <PenEffect effect={koi} className=\"max-w-md\" />\n   *   <PenEffect effect={gears} trigger=\"scroll\" />\n   */\n  import type { Effect } from '$LIB$/pen.js';\n  import { play, type PlayOptions } from '$LIB$/pen-play.js';\n\n  export interface PenEffectProps extends PlayOptions {\n    effect: Effect;\n    /** What it shows, for people who cannot see it. Empty when it is decoration. */\n    label?: string;\n    className?: string;\n  }\n</script>\n\n<script lang=\"ts\">\n  // Renamed: beside a variable called effect, $effect would mean its store.\n  let { effect: drawing, trigger, at, accent, speed, onTime, label = drawing.title, className = '' }: PenEffectProps = $props();\n  let canvas: HTMLCanvasElement;\n  $effect(() => play(canvas, drawing, { trigger, at, accent, speed, onTime }));\n</script>\n\n<canvas\n  bind:this={canvas}\n  role={label ? 'img' : undefined}\n  aria-label={label || undefined}\n  aria-hidden={label ? undefined : 'true'}\n  class=\"block w-full {className}\"\n  style:aspect-ratio={drawing.size.join(' / ')}\n></canvas>\n",
+      "type": "registry:component",
+      "target": "scrollfx/PenEffect.svelte"
+    }
+  ]
+}

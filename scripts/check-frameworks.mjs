@@ -66,7 +66,9 @@ const kebab = (file) => file.replace(/^[A-Z]/, (c) => c.toLowerCase()).replace(/
 const imported = (path) => [...readFileSync(path, 'utf8').matchAll(/from '\.\/([A-Z][A-Za-z0-9]*\.(?:vue|svelte))'/g)].map((m) => join(DIR, kebab(m[1])));
 
 // ONLY=pricing node scripts/check-frameworks.mjs svelte checks the files whose names start with it.
-const files = readdirSync(DIR).filter((f) => f.endsWith(EXT) && f.startsWith(process.env.ONLY ?? '')).sort();
+const files = readdirSync(DIR).filter((f) => f.endsWith(EXT) && f.startsWith(process.env.ONLY ?? '')
+  // The effects' player draws on a canvas, with nothing to finish: scripts/check-effects.mjs checks it.
+  && f !== `pen-effect${EXT}`).sort();
 // A run that has not finished in this long fails, rather than hanging the check.
 const RUN_MS = 120_000;
 const ON_ARRIVAL = new Set(['hero-flow-field', 'navbar-morph', 'footer-plotted']);

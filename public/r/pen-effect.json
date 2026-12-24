@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pen-effect",
+  "title": "Pen effect",
+  "description": "Plays a pen-drawn effect as a loop, or turned by the scroll. No background, the text colour for its ink, one accent pen.",
+  "dependencies": [
+    "svg-scroll-draw@^2.29.0"
+  ],
+  "registryDependencies": [
+    "https://scrollfx.pages.dev/r/pen.json",
+    "https://scrollfx.pages.dev/r/pen-play.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/pen-effect.tsx",
+      "content": "'use client';\n\n/**\n * pen-effect — a pen-drawn effect, playing as a loop or turned by the reader's\n * scroll. It has no background, takes the text colour for its ink, and stops\n * while it is off screen. Reduced motion shows one still moment.\n *\n * Built on svg-scroll-draw (MIT): https://github.com/DhruvilChauahan0210/scrollfx\n * Needs: react, svg-scroll-draw, lib/pen and lib/pen-play (installed with it).\n *\n *   <PenEffect effect={koi} className=\"max-w-md\" />\n *   <PenEffect effect={gears} trigger=\"scroll\" />\n */\n\nimport { useEffect, useRef } from 'react';\nimport type { Effect } from '@/lib/pen';\nimport { play, type PlayOptions } from '@/lib/pen-play';\n\nexport interface PenEffectProps extends PlayOptions {\n  effect: Effect;\n  /** What it shows, for people who cannot see it. Empty when it is decoration. */\n  label?: string;\n  className?: string;\n}\n\nexport function PenEffect({ effect, trigger, at, accent, speed, onTime, label = effect.title, className = '' }: PenEffectProps) {\n  const ref = useRef<HTMLCanvasElement>(null);\n  const told = useRef(onTime);\n  useEffect(() => { told.current = onTime; });\n  useEffect(() => (ref.current ? play(ref.current, effect, { trigger, at, accent, speed, onTime: (t) => told.current?.(t) }) : undefined), [effect, trigger, at, accent, speed]);\n\n  return <canvas ref={ref} {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })} className={`block w-full ${className}`} style={{ aspectRatio: effect.size.join(' / ') }} />;\n}\n",
+      "type": "registry:component",
+      "target": "components/scrollfx/pen-effect.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

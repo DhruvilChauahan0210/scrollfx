@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fx-jellyfish",
+  "title": "Jellyfish",
+  "description": "The bell squeezes, the arms follow late. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "registryDependencies": [
+    "https://scrollfx.pages.dev/r/pen-effect.json"
+  ],
+  "files": [
+    {
+      "path": "registry/fx/jellyfish.ts",
+      "content": "import { along, oval, TAU, type Effect, type Pt } from '@/lib/pen';\n\n/** One slow pulse after another. */\nexport const jellyfish: Effect = {\n  id: 'jellyfish', title: 'Jellyfish', family: 'Water', note: 'The bell squeezes, the arms follow late.',\n  seconds: 8, size: [400, 300], still: 0.2,\n  draw(p, t) {\n    const beat = (lag: number) => { const k = (t * 3 - lag + 9) % 1; return k < 0.32 ? Math.sin((k / 0.32) * (Math.PI / 2)) : Math.cos(((k - 0.32) / 0.68) * (Math.PI / 2)) ** 1.4; };\n    const s = beat(0), cx = 200 + Math.sin(t * TAU) * 10, cy = 104 - Math.sin(t * TAU * 3 - 1.2) * 7;\n    const W = 74 - s * 17, H = 62 + s * 9;\n    const rimAt = (a: number): Pt => [cx + Math.cos(a) * W, cy + Math.sin(a) * (11 + s * 3)];\n    const strand = (x0: number, y0: number, len: number, amp: number, lag: number) => along(40, (k): Pt => [\n      x0 + (x0 - cx) * k * (0.12 - beat(k * 0.5) * 0.3) + Math.sin(t * TAU * 3 - k * 6.5 + lag) * amp * k ** 0.8 + Math.sin(t * TAU + lag * 2) * 8 * k,\n      y0 + k * len * (1 - beat(k * 0.45) * 0.09),\n    ]);\n    for (let i = 0; i < 9; i++) {\n      const k = (t * (1 + (i % 2)) + i * 0.37) % 1, x = 40 + ((i * 97) % 320);\n      p.line(oval(x + Math.sin(k * 9 + i) * 4, 312 - k * 330, 1.5 + (i % 3) * 1.3), { w: 0.9 });\n    }\n    // Far tentacles, the ruffled arms, then the near ones.\n    for (let i = 0; i < 9; i++) { const [x, y] = rimAt(Math.PI + ((i + 0.5) / 9) * Math.PI); p.line(strand(x, y, 104 + ((i * 37) % 46), 7, i * 1.7), { w: 0.7 }); }\n    for (let a = 0; a < 4; a++) {\n      const mid = strand(cx + (a - 1.5) * 15, cy + 2, 112 + (a % 2) * 26, 11, a * 1.3);\n      const frill = (v: number) => mid.map(([x, y], i): Pt => { const k = i / 40; return [x + v * (8 * (1 - k) ** 0.7 + 1) * (1 + 0.45 * Math.sin(k * 44 + v * a + t * TAU * 3)), y]; });\n      p.line([...frill(-1), ...frill(1).reverse()], { solid: true, w: 0.01 });\n      for (const v of [-1, -0.35, 0.35, 1]) p.line(frill(v), { pen: 1, w: Math.abs(v) === 1 ? 1.2 : 0.8 });\n    }\n    const dome = along(48, (k): Pt => { const a = Math.PI + k * Math.PI; return [cx + Math.cos(a) * W * (1 + 0.05 * Math.sin(k * Math.PI)), cy + Math.sin(a) * H]; });\n    const lip = along(96, (k): Pt => { const a = k * Math.PI, [x, y] = rimAt(a); return [x, y + Math.abs(Math.sin(k * Math.PI * 9)) * 5]; });\n    const bell = [...dome, ...lip];\n    p.line(bell, { solid: true, closed: true, w: 1.6 });\n    p.inside(bell, () => {\n      for (let i = 1; i < 18; i++) {\n        const u = Math.cos(Math.PI * (i / 18));\n        p.line(along(24, (k): Pt => [cx + u * W * Math.sin((k * Math.PI) / 2), cy - H * Math.cos((k * Math.PI) / 2) + k * k * 11 * Math.sqrt(1 - u * u)]), { w: 0.75, from: i % 2 ? 0.3 : 0.08 });\n      }\n      for (const k of [-1, 1]) for (const v of [0, 1]) p.line(oval(cx + k * (13 + v * 20), cy - 27 + v * 5, 8 - v, 6.4 - v), { pen: 1, w: 1.2 });\n    });\n    p.line(along(60, (k) => rimAt(Math.PI + k * Math.PI)), { w: 0.8 });\n    for (let i = 0; i < 8; i++) { const [x, y] = rimAt(((i + 0.5) / 8) * Math.PI); p.line(strand(x, y + 4, 128 + ((i * 53) % 54), 8, i * 2.1 + 1), { w: 0.9 }); }\n  },\n};\n",
+      "type": "registry:component",
+      "target": "components/scrollfx/fx/jellyfish.ts"
+    }
+  ],
+  "type": "registry:component"
+}

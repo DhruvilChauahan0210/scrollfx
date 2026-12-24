@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fx-butterfly",
+  "title": "Butterfly",
+  "description": "A few quick beats, then a glide. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "registryDependencies": [
+    "https://scrollfx.pages.dev/r/pen-effect.json"
+  ],
+  "files": [
+    {
+      "path": "registry/fx/butterfly.ts",
+      "content": "import { along, curve, move, oval, TAU, type Effect, type Pt } from '@/lib/pen';\n\nexport const butterfly: Effect = {\n  id: 'butterfly', title: 'Butterfly', family: 'Nature', note: 'A few quick beats, then a glide.',\n  seconds: 6, size: [400, 300], still: 0.62,\n  draw(p, t) {\n    // Two bursts of beats, wings held open between them.\n    const burst = Math.sin(t * TAU) ** 2, phase = t * TAU * 8;\n    const open = 0.94 - burst * (0.42 - 0.42 * Math.cos(phase));\n    const cx = 200 + Math.sin(t * TAU) * 26, cy = 156 + Math.sin(t * TAU * 2) * 12 + burst * Math.sin(phase) * 5, tilt = -0.22 + Math.cos(t * TAU) * 0.1;\n    const put = (pts: Pt[]) => move(pts, cx, cy, tilt, 1.12);\n    const upper: Pt[] = [[2, -10], [26, -54], [68, -92], [104, -88], [106, -58], [88, -24], [48, -2], [10, 0]];\n    const lower: Pt[] = [[4, 2], [42, 2], [76, 16], [84, 46], [66, 66], [58, 92], [46, 72], [24, 58], [10, 28]];\n    for (const s of [-1, 1]) {\n      const fold = (pts: Pt[]) => put(pts.map(([x, y]): Pt => [s * x * open, y - (1 - open) * x * 0.16]));\n      for (const [shape, root, n] of [[lower, [4, 6], 7], [upper, [4, -6], 8]] as const) {\n        const size = (k: number) => shape.map(([x, y]): Pt => [root[0] + (x - root[0]) * k, root[1] + (y - root[1]) * k]);\n        const edge = curve([...shape], true), inner = curve(size(0.82), true);\n        p.line(fold(edge), { solid: true, closed: true, w: 1.7 });\n        p.inside(fold(edge), () => {\n          p.hatch(fold(edge), { gap: 2.7, angle: s * 62, w: 0.9 });\n          // Pale spots along the dark border.\n          for (let i = 1; i < 15; i++) { const [x, y] = curve(size(0.915), true)[Math.floor(((i + 0.5) / 16) * shape.length * 10)]; if (x > 34) p.line(fold(oval(x, y, 3.3)), { solid: true, closed: true, w: 0.8 }); }\n        });\n        p.line(fold(inner), { solid: true, closed: true, w: 1.3 });\n        p.inside(fold(inner), () => {\n          p.hatch(fold(inner), { pen: 1, gap: 3.6, angle: -s * 38, w: 0.95 });\n          for (let i = 1; i <= n; i++) { const [x, y] = inner[Math.floor((i / (n + 1)) * inner.length)]; p.line(fold(curve([[root[0], root[1]], [x * 0.5, y * 0.55 + 2], [x, y]])), { w: 1.1 }); }\n        });\n      }\n    }\n    for (const s of [-1, 1]) {\n      const tip: Pt = [s * (20 + Math.sin(t * TAU * 3) * 1.5), -66];\n      p.line(put(curve([[s * 2, -24], [s * 9, -46], tip])), { w: 1.1 });\n      p.dot(...put([tip])[0], 2.1);\n    }\n    p.line(put(oval(0, 22, 4.6, 32)), { solid: true, closed: true, w: 1.5 });\n    for (const y of along(8, (k) => -2 + k * 50)) p.line(put(curve([[-4, y], [0, y + 2], [4, y]])), { w: 0.9 });\n    p.line(put(oval(0, -10, 6.4, 13)), { solid: true, closed: true, w: 1.5 });\n    p.hatch(put(oval(0, -10, 6.4, 13)), { gap: 2.4, angle: 20 });\n    p.line(put(oval(0, -25, 4.8, 4.6)), { solid: true, closed: true, w: 1.5 });\n  },\n};\n",
+      "type": "registry:component",
+      "target": "components/scrollfx/fx/butterfly.ts"
+    }
+  ],
+  "type": "registry:component"
+}

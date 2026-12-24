@@ -1,0 +1,17 @@
+{
+  "$schema": "https://shadcn-svelte.com/schema/registry-item.json",
+  "name": "fx-saturn",
+  "type": "registry:component",
+  "title": "Saturn",
+  "description": "The moon goes behind, and comes back in front. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "registryDependencies": [
+    "https://scrollfx.pages.dev/r/svelte/pen-effect.json"
+  ],
+  "files": [
+    {
+      "content": "import { along, move, oval, random, TAU, type Effect, type Pt } from '$LIB$/pen.js';\n\nconst stars = (() => { const r = random(5); return Array.from({ length: 34 }, () => ({ x: r() * 400, y: r() * 300, s: r(), big: r() > 0.72 })); })();\nexport const saturn: Effect = {\n  id: 'saturn', title: 'Saturn', family: 'Sky', note: 'The moon goes behind, and comes back in front.',\n  seconds: 10, size: [400, 300], still: 0.08,\n  draw(p, t) {\n    const R = 66, tilt = -0.32, flat = 0.27, cx = 200, cy = 150;\n    for (const s of stars) {\n      const v = 1.2 + Math.sin((t * 2 + s.s) * TAU) * 1;\n      if (s.big) { p.line([[s.x - v * 2.2, s.y], [s.x + v * 2.2, s.y]], { w: 0.8 }); p.line([[s.x, s.y - v * 2.2], [s.x, s.y + v * 2.2]], { w: 0.8 }); }\n      else p.dot(s.x, s.y, 0.8);\n    }\n    const ring = (r: number, a: number, b: number) => oval(cx, cy, r, r * flat, a, b, tilt);\n    const rings = [88, 92, 95, 98, 101, 104, 107, 116, 119.5, 123, 126.5, 130, 133.5, 137];\n    const half = (a: number, b: number) => {\n      p.erase([...ring(86, a, b), ...ring(139, a, b).reverse()]);\n      rings.forEach((r, i) => p.line(ring(r, a, b), { w: i === 0 || i === 6 || i === 7 || i === 13 ? 1.5 : 0.8 }));\n    };\n    const m = t * TAU + 0.6, orbit = 172, mx = cx + Math.cos(m) * orbit, my = cy + Math.sin(m) * orbit * 0.3, back = Math.sin(m) < 0;\n    const moon = () => {\n      const o = move(oval(0, 0, 12 + Math.sin(m) * 2.4), cx + (mx - cx) * Math.cos(tilt * 0.6) - (my - cy) * Math.sin(tilt * 0.6), cy + (mx - cx) * Math.sin(tilt * 0.6) + (my - cy) * Math.cos(tilt * 0.6));\n      p.line(o, { solid: true, closed: true, pen: 1, w: 1.6 });\n      p.hatch(o, { pen: 1, gap: 2.8, angle: 58 });\n    };\n    if (back) moon();\n    half(Math.PI, TAU);\n    const ball = oval(cx, cy, R);\n    p.line(ball, { solid: true, closed: true, w: 1.6 });\n    p.inside(ball, () => {\n      // Bands of cloud, and storms that ride on them.\n      for (let i = -14; i <= 14; i++) {\n        const v = i / 14.6, r = Math.sqrt(1 - v * v) * R, y = v * R * 0.96;\n        const band = along(50, (k): Pt => { const a = k * Math.PI; return [-Math.cos(a) * r, y + Math.sin(a) * r * 0.2 + Math.sin(a * 5 - t * TAU * (1 + (Math.abs(i) % 2)) + i * 1.4) * (i % 4 === 0 ? 1.4 : 0.5)]; });\n        p.line(move(band, cx, cy, tilt), { w: i % 4 === 0 ? 1.3 : 0.7 });\n      }\n      const shade = [...oval(cx, cy, R + 2, R + 2, -0.75, 1.75), ...oval(cx - 17, cy - 15, R + 2, R + 2, -0.55, 1.6).reverse()];\n      p.hatch(shade, { gap: 3, angle: -48, w: 0.8 });\n    });\n    half(0, Math.PI);\n    if (!back) moon();\n  },\n};\n",
+      "type": "registry:component",
+      "target": "scrollfx/fx/saturn.ts"
+    }
+  ]
+}

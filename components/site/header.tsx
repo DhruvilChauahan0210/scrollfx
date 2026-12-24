@@ -3,10 +3,10 @@ import { REPO, LIB } from '@/lib/site';
 import { ThemeToggle } from './theme-toggle';
 import { FooterPlotted } from '@/registry/blocks/footer-plotted';
 
-export function Header() {
+export function Header({ wide = false }: { wide?: boolean }) {
   return (
     <header className="sticky top-0 z-40 bg-background/80 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-7xl items-center gap-8 px-6 font-mono text-[12px] sm:px-10">
+      <div className={`mx-auto flex h-14 ${wide ? 'max-w-[1560px]' : 'max-w-7xl'} items-center gap-8 px-6 font-mono text-[12px] sm:px-10`}>
         <Link href="/" className="flex items-center gap-2 tracking-tight">
           {/* scrollfx's mark: three plotted rings (the wave is svg-scroll-draw's). */}
           <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
@@ -19,6 +19,7 @@ export function Header() {
         <nav className="hidden items-center gap-7 uppercase tracking-[0.16em] text-muted-foreground sm:flex">
           <Link href="/#plates" className="hover:text-foreground">Plates</Link>
           <Link href="/components" className="hover:text-foreground">Components</Link>
+          <Link href="/effects" className="hover:text-foreground">Effects</Link>
           <a href={`${LIB}/docs`} className="hover:text-foreground">Library</a>
         </nav>
         <div className="ml-auto flex items-center gap-1">

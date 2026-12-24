@@ -9,8 +9,9 @@
     "build": "npm run registry && next build",
     "build:static": "npm run registry && node scripts/build-static.mjs",
     "start": "next start -p 4400",
-    "registry": "shadcn build && node scripts/build-framework-registries.mjs",
+    "registry": "node scripts/sync-effects.mjs && shadcn build && node scripts/build-framework-registries.mjs",
     "check": "node scripts/check.mjs",
+    "check:effects": "node scripts/check-effects.mjs",
     "readme:images": "node scripts/readme-images.mjs",
     "check:vue": "node scripts/check-frameworks.mjs vue",
     "check:svelte": "node scripts/check-frameworks.mjs svelte"

@@ -32,10 +32,10 @@ jobs:
       - name: Build the registry and the site
         run: npm run build
 
-      # The CLI installs from the committed public/r files (the site serves them
+      # The CLI installs from the committed public/r files, and the skill from skills/ (the site serves them
       # as built, but a pull request is reviewed as committed).
       - name: The committed registry matches the blocks
-        run: git diff --exit-code -- public/r || (echo "::error::public/r is stale; run npm run registry and commit it" && exit 1)
+        run: git diff --exit-code -- public/r registry.json skills || (echo "::error::public/r, registry.json or skills/ is stale; run npm run registry and commit it" && exit 1)
 
       - name: Chromium
         run: npx playwright install --with-deps chromium
@@ -48,6 +48,12 @@ jobs:
       - name: Every block and component, in a real browser
         timeout-minutes: 20
         run: npm run check
+
+      # Every pen-drawn effect round its whole loop, and <PenEffect> in the
+      # three frameworks: under a minute.
+      - name: Every effect, in a real browser
+        timeout-minutes: 5
+        run: npm run check:effects
 
       # The Vue and Svelte versions: each component compiled and run in
       # Chromium, with the same rules (no errors, every engine finishes, every

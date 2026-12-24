@@ -1,0 +1,22 @@
+{
+  "$schema": "https://shadcn-vue.com/schema/registry-item.json",
+  "name": "pen-effect",
+  "type": "registry:component",
+  "title": "Pen effect",
+  "description": "Plays a pen-drawn effect as a loop, or turned by the scroll. No background, the text colour for its ink, one accent pen.",
+  "dependencies": [
+    "svg-scroll-draw@^2.29.0"
+  ],
+  "registryDependencies": [
+    "https://scrollfx.pages.dev/r/vue/pen.json",
+    "https://scrollfx.pages.dev/r/vue/pen-play.json"
+  ],
+  "files": [
+    {
+      "path": "registry/vue/pen-effect.vue",
+      "content": "<script setup lang=\"ts\">\n/**\n * pen-effect — a pen-drawn effect, playing as a loop or turned by the reader's\n * scroll. It has no background, takes the text colour for its ink, and stops\n * while it is off screen. Reduced motion shows one still moment.\n *\n * Built on svg-scroll-draw (MIT): https://github.com/DhruvilChauahan0210/scrollfx\n * Needs: vue 3, svg-scroll-draw, lib/pen and lib/pen-play (installed with it).\n *\n *   <PenEffect :effect=\"koi\" class=\"max-w-md\" />\n *   <PenEffect :effect=\"gears\" trigger=\"scroll\" />\n */\nimport { onBeforeUnmount, onMounted, ref, watch } from 'vue';\nimport type { Effect } from '@/lib/pen';\nimport { play } from '@/lib/pen-play';\n\nexport interface PenEffectProps {\n  effect: Effect;\n  /** `loop`: plays by itself. `scroll`: one loop as it crosses the screen. */\n  trigger?: 'loop' | 'scroll';\n  /** Hold one moment instead, 0 to 1. */\n  at?: number;\n  /** The second pen's colour. The first takes the text colour. */\n  accent?: string;\n  /** 2 is twice as fast. */\n  speed?: number;\n  /** What it shows, for people who cannot see it. Empty when it is decoration. */\n  label?: string;\n}\n\nconst props = defineProps<PenEffectProps>();\n/** Every moment drawn, 0 to 1. */\nconst emit = defineEmits<{ time: [t: number] }>();\n\nconst canvas = ref<HTMLCanvasElement | null>(null);\nlet stop: (() => void) | undefined;\nconst start = () => {\n  stop?.();\n  const { effect, trigger, at, accent, speed } = props;\n  if (canvas.value) stop = play(canvas.value, effect, { trigger, at, accent, speed, onTime: (t) => emit('time', t) });\n};\nonMounted(start);\nwatch(() => [props.effect, props.trigger, props.at, props.accent, props.speed], start, { flush: 'post' });\nonBeforeUnmount(() => stop?.());\n</script>\n\n<template>\n  <canvas\n    ref=\"canvas\"\n    :role=\"label === '' ? undefined : 'img'\"\n    :aria-label=\"label === '' ? undefined : (label ?? effect.title)\"\n    :aria-hidden=\"label === '' ? true : undefined\"\n    class=\"block w-full\"\n    :style=\"{ aspectRatio: effect.size.join(' / ') }\"\n  />\n</template>\n",
+      "type": "registry:component",
+      "target": "components/scrollfx/PenEffect.vue"
+    }
+  ]
+}

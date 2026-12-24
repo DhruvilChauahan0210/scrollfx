@@ -37,6 +37,39 @@ npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/hero-flow-field.json
 npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/hero-flow-field.json
 ```
 
+## Effects
+
+<a href="https://scrollfx.pages.dev/effects"><img src="docs/effects.webp" width="100%" alt="Five moving pen drawings: a steam train crossing a viaduct, two koi circling, an owl looking about, three gears turning and a jellyfish swimming." /></a>
+
+37 small drawings that move, made of nothing but lines: a whale, a gear train, a candle in a draught.
+[See them all](https://scrollfx.pages.dev/effects). Each is one file of 20 to 120 lines, drawn on a canvas: no video, no
+background, sharp at any size, in your page's own text colour and one accent.
+
+```bash
+npx shadcn@latest add https://scrollfx.pages.dev/r/fx-koi.json
+```
+
+```tsx
+import { PenEffect } from '@/components/scrollfx/pen-effect';
+import { koi } from '@/components/scrollfx/fx/koi';
+
+<PenEffect effect={koi} />                    // loops, and rests while it is off screen
+<PenEffect effect={koi} trigger="scroll" />   // the reader turns it
+```
+
+Vue and Svelte: `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/fx-koi.json`,
+`npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/fx-koi.json`.
+
+**Want one that isn't there?** The `pen-draw` skill teaches Claude, or another coding agent, to draw with the same pen.
+It draws, looks at the picture, fixes it, and checks that the loop joins. It needs Node 22.13 and the Chrome or Edge you
+already have.
+
+```bash
+npx skills add DhruvilChauahan0210/scrollfx --skill pen-draw
+```
+
+Then ask: `/pen-draw a sewing machine, stitching`. [The whole skill](skills/pen-draw/SKILL.md) is one page.
+
 ## Plates
 
 <table>
@@ -261,10 +294,15 @@ npm run dev     # http://localhost:4400
 npm run build   # the shadcn registry (public/r) and the site
 npm run build:static  # the same site as plain files in out/, for Cloudflare Pages
 npm run check   # every block and every component sheet, scrolled in Chromium
+npm run check:effects # every pen-drawn effect round its loop, and its player in the three frameworks
 npm run check:vue     # every Vue block and component (each variant), compiled and scrolled in Chromium
 npm run check:svelte  # every Svelte block and component, the same way
 npm run readme:images  # the README's screenshots and GIF, from the live site (needs ffmpeg)
 ```
+
+An effect is one file, `registry/fx/<id>.ts`, named in `registry/fx/index.ts` in the order the drawings hang on
+`/effects`. `npm run registry` writes the rest: its `fx-<id>` item in `registry.json`, the three frameworks' install files,
+and the copies of `lib/pen.ts` and four drawings in `skills/pen-draw/`. The skill is how to draw one.
 
 A block is a file in `registry/blocks/`, an entry in `registry.json`, and a line in `registry/previews.ts`; its Vue and
 Svelte versions are `registry/vue/<name>.vue` and `registry/svelte/<name>.svelte`, published to `public/r/vue/` and

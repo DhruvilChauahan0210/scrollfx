@@ -9,7 +9,8 @@
  *
  * What is published, and in what order, follows registry.json: every
  * registry:block and registry:ui item that has a Vue (or Svelte) file, and
- * every registry:lib item that has files for that framework. Titles and
+ * every registry:lib item that has files for that framework, and the effects
+ * (registry:component: their player, and each drawing). Titles and
  * descriptions come from there too, so every version is described once.
  *
  * A shared library `<lib>` is, for each framework:
@@ -75,6 +76,12 @@ const FRAMEWORKS = [
   },
 ];
 
+/** A framework-free file (an effect's drawing), the same in all three, where the framework's CLI wants it. */
+const plain = (fw, { target }, content) =>
+  fw.dir === 'svelte'
+    ? { content: aliased(content.replaceAll("'@/lib/", "'$lib/")), type: 'registry:component', target: target.replace('components/', '') }
+    : { path: target, content, type: 'registry:component', target };
+
 /** A library's files for a framework, as [installed name, source path]: its framework-free core, then the framework's helpers. */
 function libFiles(lib, fw) {
   // A library with no <lib>-core.ts is a file of its own: lib/<lib>.ts (the plotter, icon-paths).
@@ -89,7 +96,7 @@ for (const fw of FRAMEWORKS) {
   const OUT = join(ROOT, 'public/r', fw.dir);
   const libs = new Set(registry.items.filter((i) => i.type === 'registry:lib' && libFiles(i.name, fw).length).map((i) => i.name));
   // A component a block is built from, when this framework has it: the block imports it from beside itself.
-  const hasFile = (name) => registry.items.some((i) => i.name === name && i.type === 'registry:ui') && existsSync(join(ROOT, 'registry', fw.dir, `${name}${fw.ext}`));
+  const hasFile = (name) => registry.items.some((i) => i.name === name && (i.type === 'registry:ui' || i.type === 'registry:component')) && existsSync(join(ROOT, 'registry', fw.dir, `${name}${fw.ext}`));
   const libDeps = (item) => (item.registryDependencies ?? []).map(depName).filter((d) => libs.has(d) || hasFile(d)).map((d) => `${SITE}/r/${fw.dir}/${d}.json`);
   const items = [];
   for (const item of registry.items) {
@@ -105,8 +112,19 @@ for (const fw of FRAMEWORKS) {
       });
       continue;
     }
-    if (item.type !== 'registry:block' && item.type !== 'registry:ui') continue;
     const src = `registry/${fw.dir}/${item.name}${fw.ext}`;
+    // The effects: their player is a component of the framework's own, a drawing is one plain file for all.
+    if (item.type === 'registry:component') {
+      const drawing = item.files[0].path.endsWith('.ts');
+      items.push({
+        ...base,
+        ...(item.dependencies ? { dependencies: item.dependencies } : {}),
+        registryDependencies: libDeps(item),
+        files: [drawing ? plain(fw, item.files[0], read(item.files[0].path)) : fw.file(item.name, read(src))],
+      });
+      continue;
+    }
+    if (item.type !== 'registry:block' && item.type !== 'registry:ui') continue;
     if (!existsSync(join(ROOT, src))) continue;
     items.push({
       ...base,
@@ -132,6 +150,6 @@ for (const fw of FRAMEWORKS) {
     } else writeFileSync(path, text);
   }
   const count = (type) => items.filter((i) => i.type === type).length;
-  console.log(`${check ? '✓ up to date:' : '✓ wrote'} public/r/${fw.dir}: ${count('registry:block')} blocks, ${count('registry:ui')} components, and the ${[...libs].join(' and ')} libraries`);
+  console.log(`${check ? '✓ up to date:' : '✓ wrote'} public/r/${fw.dir}: ${count('registry:block')} blocks, ${count('registry:ui')} components, ${items.filter((i) => i.name.startsWith('fx-')).length} effects, and the ${[...libs].join(' and ')} libraries`);
 }
 if (check && stale) process.exit(1);
