@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "fx-crane",
+  "title": "Paper cranes",
+  "description": "A thousand is the custom. This is a start. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "registryDependencies": [
+    "https://scrollfx.pages.dev/r/pen-effect.json"
+  ],
+  "files": [
+    {
+      "path": "registry/fx/crane.ts",
+      "content": "import { TAU, type Effect, type Pen, type Pt } from '@/lib/pen';\n\ntype V = [number, number, number];\n\nfunction bird(p: Pen, t: number, beats: number, lag: number) {\n  const beat = t * TAU * beats + lag, lift = Math.sin(beat - 1.3) * 5, roll = Math.sin(t * TAU + lag) * 0.1;\n  // x runs along the body, y up, z out to the side; seen from the front and a little above.\n  const [yaw, pitch] = [0.62 + roll, 0.52], see = ([x, y, z]: V): Pt => { const x1 = x * Math.cos(yaw) - z * Math.sin(yaw), z1 = x * Math.sin(yaw) + z * Math.cos(yaw); return [x1, -(y * Math.cos(pitch) - z1 * Math.sin(pitch)) - lift]; };\n  const face = (pts: V[], shade?: { gap: number; angle: number; pen?: 0 | 1; w?: number }) => { const s = pts.map(see); p.line(s, { solid: true, closed: true, w: 1.5 }); if (shade) p.hatch(s, shade); };\n  const fold = (...pts: V[]) => p.line(pts.map(see), { w: 0.75 });\n  const wing = (s: 1 | -1) => {\n    // The tip comes after the elbow.\n    const a = 0.28 + Math.sin(beat) * 0.52, b = 0.2 + Math.sin(beat - 0.85) * 0.75, [L, M] = [58, 60];\n    const elbow = (x: number): V => [x, 8 + Math.sin(a) * L, s * (8 + Math.cos(a) * L)], tip: V = [-16, 8 + Math.sin(a) * L + Math.sin(b) * M, s * (8 + Math.cos(a) * L + Math.cos(b) * M)];\n    face([[-30, 6, s * 6], [30, 6, s * 6], elbow(17), elbow(-25)], { gap: 4.4, angle: s > 0 ? 38 : 80, pen: 1, w: 0.9 });\n    face([elbow(17), tip, elbow(-25)], { gap: 3.2, angle: s > 0 ? 62 : 100, pen: 1, w: 0.9 });\n    fold([0, 6, s * 6], elbow(-3), tip);\n  };\n  wing(-1);\n  const nod = Math.sin(beat - 2) * 3;\n  face([[-22, 4, 0], [-8, -20, 0], [-104, 58 - nod, 0]]); fold([-17, -6, 0], [-104, 58 - nod, 0]);\n  face([[22, 4, 0], [8, -20, 0], [84, 66 + nod, 0], [80, 74 + nod, 0]]); fold([16, -6, 0], [81, 70 + nod, 0]);\n  face([[80, 74 + nod, 0], [84, 64 + nod, 0], [112, 52 + nod, 0]], { gap: 2.4, angle: 20 });\n  face([[-34, 6, 0], [0, 30, 0], [34, 6, 0], [0, -26, 0]], { gap: 3.4, angle: 90, w: 0.7 }); fold([0, 30, 0], [0, -26, 0]);\n  wing(1);\n}\n\nexport const crane: Effect = {\n  id: 'crane', title: 'Paper cranes', family: 'Things', note: 'A thousand is the custom. This is a start.',\n  seconds: 8, size: [400, 300], still: 0.17,\n  draw(p, t) {\n    const drift = (n: number, by: number) => Math.sin(t * TAU + n) * by;\n    p.at(322 + drift(1, 8), 58 + drift(2.4, 5), () => bird(p, t, 5, 1.1), 0.36);\n    p.at(66 + drift(3, 6), 66 + drift(0.4, 5), () => bird(p, t, 5, 3.4), 0.42);\n    p.at(204 + drift(0, 5), 184 + drift(1.6, 6), () => bird(p, t, 4, 0), 1.2);\n  },\n};\n",
+      "type": "registry:component",
+      "target": "components/scrollfx/fx/crane.ts"
+    }
+  ],
+  "type": "registry:component"
+}

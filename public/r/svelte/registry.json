@@ -874,6 +874,21 @@
       ]
     },
     {
+      "name": "fx-cat",
+      "type": "registry:component",
+      "title": "Cat",
+      "description": "The front half is watching the moth. The tail is somewhere else. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "registryDependencies": [
+        "https://scrollfx.pages.dev/r/svelte/pen-effect.json"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "target": "scrollfx/fx/cat.ts"
+        }
+      ]
+    },
+    {
       "name": "fx-torus",
       "type": "registry:component",
       "title": "Torus",
@@ -915,6 +930,21 @@
         {
           "type": "registry:component",
           "target": "scrollfx/fx/eye.ts"
+        }
+      ]
+    },
+    {
+      "name": "fx-octopus",
+      "type": "registry:component",
+      "title": "Octopus",
+      "description": "Eight arms, and no two of them agree. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "registryDependencies": [
+        "https://scrollfx.pages.dev/r/svelte/pen-effect.json"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "target": "scrollfx/fx/octopus.ts"
         }
       ]
     },
@@ -979,6 +1009,21 @@
       ]
     },
     {
+      "name": "fx-slinky",
+      "type": "registry:component",
+      "title": "Slinky",
+      "description": "Still going down. There is no bottom. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "registryDependencies": [
+        "https://scrollfx.pages.dev/r/svelte/pen-effect.json"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "target": "scrollfx/fx/slinky.ts"
+        }
+      ]
+    },
+    {
       "name": "fx-whale",
       "type": "registry:component",
       "title": "Whale",
@@ -1035,6 +1080,21 @@
         {
           "type": "registry:component",
           "target": "scrollfx/fx/piston.ts"
+        }
+      ]
+    },
+    {
+      "name": "fx-eclipse",
+      "type": "registry:component",
+      "title": "Total eclipse",
+      "description": "Lunchtime, with a short night in the middle. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "registryDependencies": [
+        "https://scrollfx.pages.dev/r/svelte/pen-effect.json"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "target": "scrollfx/fx/eclipse.ts"
         }
       ]
     },
@@ -1129,6 +1189,21 @@
       ]
     },
     {
+      "name": "fx-ferris",
+      "type": "registry:component",
+      "title": "Ferris wheel",
+      "description": "The best view is always one cabin further up. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "registryDependencies": [
+        "https://scrollfx.pages.dev/r/svelte/pen-effect.json"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "target": "scrollfx/fx/ferris.ts"
+        }
+      ]
+    },
+    {
       "name": "fx-dna",
       "type": "registry:component",
       "title": "Double helix",
@@ -1170,6 +1245,21 @@
         {
           "type": "registry:component",
           "target": "scrollfx/fx/record.ts"
+        }
+      ]
+    },
+    {
+      "name": "fx-seasons",
+      "type": "registry:component",
+      "title": "Four seasons",
+      "description": "A year in sixteen seconds. It feels like that. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "registryDependencies": [
+        "https://scrollfx.pages.dev/r/svelte/pen-effect.json"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "target": "scrollfx/fx/seasons.ts"
         }
       ]
     },
@@ -1219,6 +1309,21 @@
       ]
     },
     {
+      "name": "fx-tesseract",
+      "type": "registry:component",
+      "title": "Tesseract",
+      "description": "The small cube and the big one are the same size. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "registryDependencies": [
+        "https://scrollfx.pages.dev/r/svelte/pen-effect.json"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "target": "scrollfx/fx/tesseract.ts"
+        }
+      ]
+    },
+    {
       "name": "fx-murmuration",
       "type": "registry:component",
       "title": "Starlings",
@@ -1260,6 +1365,21 @@
         {
           "type": "registry:component",
           "target": "scrollfx/fx/windmill.ts"
+        }
+      ]
+    },
+    {
+      "name": "fx-turtle",
+      "type": "registry:component",
+      "title": "Sea turtle",
+      "description": "Two strokes, then a long think. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "registryDependencies": [
+        "https://scrollfx.pages.dev/r/svelte/pen-effect.json"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "target": "scrollfx/fx/turtle.ts"
         }
       ]
     },
@@ -1309,6 +1429,21 @@
       ]
     },
     {
+      "name": "fx-volcano",
+      "type": "registry:component",
+      "title": "Volcano",
+      "description": "Sea views on all sides. Priced to go. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "registryDependencies": [
+        "https://scrollfx.pages.dev/r/svelte/pen-effect.json"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "target": "scrollfx/fx/volcano.ts"
+        }
+      ]
+    },
+    {
       "name": "fx-snowglobe",
       "type": "registry:component",
       "title": "Snow globe",
@@ -1339,6 +1474,21 @@
       ]
     },
     {
+      "name": "fx-crane",
+      "type": "registry:component",
+      "title": "Paper cranes",
+      "description": "A thousand is the custom. This is a start. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "registryDependencies": [
+        "https://scrollfx.pages.dev/r/svelte/pen-effect.json"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "target": "scrollfx/fx/crane.ts"
+        }
+      ]
+    },
+    {
       "name": "fx-rocket",
       "type": "registry:component",
       "title": "Rocket",
@@ -1354,6 +1504,21 @@
       ]
     },
     {
+      "name": "fx-escapement",
+      "type": "registry:component",
+      "title": "Escapement",
+      "description": "This is what the tick is, and the other one is the tock. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "registryDependencies": [
+        "https://scrollfx.pages.dev/r/svelte/pen-effect.json"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "target": "scrollfx/fx/escapement.ts"
+        }
+      ]
+    },
+    {
       "name": "fx-storm",
       "type": "registry:component",
       "title": "Thunderstorm",
@@ -1365,6 +1530,21 @@
         {
           "type": "registry:component",
           "target": "scrollfx/fx/storm.ts"
+        }
+      ]
+    },
+    {
+      "name": "fx-mobius",
+      "type": "registry:component",
+      "title": "Möbius strip",
+      "description": "Five ants, two sides, and no edge to cross. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "registryDependencies": [
+        "https://scrollfx.pages.dev/r/svelte/pen-effect.json"
+      ],
+      "files": [
+        {
+          "type": "registry:component",
+          "target": "scrollfx/fx/mobius.ts"
         }
       ]
     },

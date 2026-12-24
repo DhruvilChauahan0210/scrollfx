@@ -917,6 +917,22 @@
       ]
     },
     {
+      "name": "fx-cat",
+      "type": "registry:component",
+      "title": "Cat",
+      "description": "The front half is watching the moth. The tail is somewhere else. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "registryDependencies": [
+        "https://scrollfx.pages.dev/r/vue/pen-effect.json"
+      ],
+      "files": [
+        {
+          "path": "components/scrollfx/fx/cat.ts",
+          "type": "registry:component",
+          "target": "components/scrollfx/fx/cat.ts"
+        }
+      ]
+    },
+    {
       "name": "fx-torus",
       "type": "registry:component",
       "title": "Torus",
@@ -961,6 +977,22 @@
           "path": "components/scrollfx/fx/eye.ts",
           "type": "registry:component",
           "target": "components/scrollfx/fx/eye.ts"
+        }
+      ]
+    },
+    {
+      "name": "fx-octopus",
+      "type": "registry:component",
+      "title": "Octopus",
+      "description": "Eight arms, and no two of them agree. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "registryDependencies": [
+        "https://scrollfx.pages.dev/r/vue/pen-effect.json"
+      ],
+      "files": [
+        {
+          "path": "components/scrollfx/fx/octopus.ts",
+          "type": "registry:component",
+          "target": "components/scrollfx/fx/octopus.ts"
         }
       ]
     },
@@ -1029,6 +1061,22 @@
       ]
     },
     {
+      "name": "fx-slinky",
+      "type": "registry:component",
+      "title": "Slinky",
+      "description": "Still going down. There is no bottom. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "registryDependencies": [
+        "https://scrollfx.pages.dev/r/vue/pen-effect.json"
+      ],
+      "files": [
+        {
+          "path": "components/scrollfx/fx/slinky.ts",
+          "type": "registry:component",
+          "target": "components/scrollfx/fx/slinky.ts"
+        }
+      ]
+    },
+    {
       "name": "fx-whale",
       "type": "registry:component",
       "title": "Whale",
@@ -1089,6 +1137,22 @@
           "path": "components/scrollfx/fx/piston.ts",
           "type": "registry:component",
           "target": "components/scrollfx/fx/piston.ts"
+        }
+      ]
+    },
+    {
+      "name": "fx-eclipse",
+      "type": "registry:component",
+      "title": "Total eclipse",
+      "description": "Lunchtime, with a short night in the middle. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "registryDependencies": [
+        "https://scrollfx.pages.dev/r/vue/pen-effect.json"
+      ],
+      "files": [
+        {
+          "path": "components/scrollfx/fx/eclipse.ts",
+          "type": "registry:component",
+          "target": "components/scrollfx/fx/eclipse.ts"
         }
       ]
     },
@@ -1189,6 +1253,22 @@
       ]
     },
     {
+      "name": "fx-ferris",
+      "type": "registry:component",
+      "title": "Ferris wheel",
+      "description": "The best view is always one cabin further up. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "registryDependencies": [
+        "https://scrollfx.pages.dev/r/vue/pen-effect.json"
+      ],
+      "files": [
+        {
+          "path": "components/scrollfx/fx/ferris.ts",
+          "type": "registry:component",
+          "target": "components/scrollfx/fx/ferris.ts"
+        }
+      ]
+    },
+    {
       "name": "fx-dna",
       "type": "registry:component",
       "title": "Double helix",
@@ -1233,6 +1313,22 @@
           "path": "components/scrollfx/fx/record.ts",
           "type": "registry:component",
           "target": "components/scrollfx/fx/record.ts"
+        }
+      ]
+    },
+    {
+      "name": "fx-seasons",
+      "type": "registry:component",
+      "title": "Four seasons",
+      "description": "A year in sixteen seconds. It feels like that. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "registryDependencies": [
+        "https://scrollfx.pages.dev/r/vue/pen-effect.json"
+      ],
+      "files": [
+        {
+          "path": "components/scrollfx/fx/seasons.ts",
+          "type": "registry:component",
+          "target": "components/scrollfx/fx/seasons.ts"
         }
       ]
     },
@@ -1285,6 +1381,22 @@
       ]
     },
     {
+      "name": "fx-tesseract",
+      "type": "registry:component",
+      "title": "Tesseract",
+      "description": "The small cube and the big one are the same size. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "registryDependencies": [
+        "https://scrollfx.pages.dev/r/vue/pen-effect.json"
+      ],
+      "files": [
+        {
+          "path": "components/scrollfx/fx/tesseract.ts",
+          "type": "registry:component",
+          "target": "components/scrollfx/fx/tesseract.ts"
+        }
+      ]
+    },
+    {
       "name": "fx-murmuration",
       "type": "registry:component",
       "title": "Starlings",
@@ -1329,6 +1441,22 @@
           "path": "components/scrollfx/fx/windmill.ts",
           "type": "registry:component",
           "target": "components/scrollfx/fx/windmill.ts"
+        }
+      ]
+    },
+    {
+      "name": "fx-turtle",
+      "type": "registry:component",
+      "title": "Sea turtle",
+      "description": "Two strokes, then a long think. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "registryDependencies": [
+        "https://scrollfx.pages.dev/r/vue/pen-effect.json"
+      ],
+      "files": [
+        {
+          "path": "components/scrollfx/fx/turtle.ts",
+          "type": "registry:component",
+          "target": "components/scrollfx/fx/turtle.ts"
         }
       ]
     },
@@ -1381,6 +1509,22 @@
       ]
     },
     {
+      "name": "fx-volcano",
+      "type": "registry:component",
+      "title": "Volcano",
+      "description": "Sea views on all sides. Priced to go. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "registryDependencies": [
+        "https://scrollfx.pages.dev/r/vue/pen-effect.json"
+      ],
+      "files": [
+        {
+          "path": "components/scrollfx/fx/volcano.ts",
+          "type": "registry:component",
+          "target": "components/scrollfx/fx/volcano.ts"
+        }
+      ]
+    },
+    {
       "name": "fx-snowglobe",
       "type": "registry:component",
       "title": "Snow globe",
@@ -1413,6 +1557,22 @@
       ]
     },
     {
+      "name": "fx-crane",
+      "type": "registry:component",
+      "title": "Paper cranes",
+      "description": "A thousand is the custom. This is a start. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "registryDependencies": [
+        "https://scrollfx.pages.dev/r/vue/pen-effect.json"
+      ],
+      "files": [
+        {
+          "path": "components/scrollfx/fx/crane.ts",
+          "type": "registry:component",
+          "target": "components/scrollfx/fx/crane.ts"
+        }
+      ]
+    },
+    {
       "name": "fx-rocket",
       "type": "registry:component",
       "title": "Rocket",
@@ -1429,6 +1589,22 @@
       ]
     },
     {
+      "name": "fx-escapement",
+      "type": "registry:component",
+      "title": "Escapement",
+      "description": "This is what the tick is, and the other one is the tock. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "registryDependencies": [
+        "https://scrollfx.pages.dev/r/vue/pen-effect.json"
+      ],
+      "files": [
+        {
+          "path": "components/scrollfx/fx/escapement.ts",
+          "type": "registry:component",
+          "target": "components/scrollfx/fx/escapement.ts"
+        }
+      ]
+    },
+    {
       "name": "fx-storm",
       "type": "registry:component",
       "title": "Thunderstorm",
@@ -1441,6 +1617,22 @@
           "path": "components/scrollfx/fx/storm.ts",
           "type": "registry:component",
           "target": "components/scrollfx/fx/storm.ts"
+        }
+      ]
+    },
+    {
+      "name": "fx-mobius",
+      "type": "registry:component",
+      "title": "Möbius strip",
+      "description": "Five ants, two sides, and no edge to cross. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "registryDependencies": [
+        "https://scrollfx.pages.dev/r/vue/pen-effect.json"
+      ],
+      "files": [
+        {
+          "path": "components/scrollfx/fx/mobius.ts",
+          "type": "registry:component",
+          "target": "components/scrollfx/fx/mobius.ts"
         }
       ]
     },

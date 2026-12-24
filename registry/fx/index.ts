@@ -35,7 +35,19 @@ import { snowglobe } from './snowglobe';
 import { cradle } from './cradle';
 import { rocket } from './rocket';
 import { storm } from './storm';
+import { tesseract } from './tesseract';
+import { mobius } from './mobius';
+import { slinky } from './slinky';
+import { crane } from './crane';
+import { escapement } from './escapement';
+import { eclipse } from './eclipse';
+import { octopus } from './octopus';
+import { turtle } from './turtle';
+import { cat } from './cat';
+import { seasons } from './seasons';
+import { ferris } from './ferris';
+import { volcano } from './volcano';
 import { bicycle } from './bicycle';
 
 /** In the order they hang on the page. */
-export const EFFECTS: Effect[] = [waves, koi, rain, torus, owl, eye, train, hourglass, butterfly, gears, whale, globe, campfire, piston, jellyfish, saturn, ridges, tornado, candle, knot, dna, dandelion, record, balloon, lighthouse, spider, murmuration, coffee, windmill, sprout, orrery, bulb, snowglobe, cradle, rocket, storm, bicycle];
+export const EFFECTS: Effect[] = [waves, koi, rain, cat, torus, owl, eye, octopus, train, hourglass, butterfly, gears, slinky, whale, globe, campfire, piston, eclipse, jellyfish, saturn, ridges, tornado, candle, knot, ferris, dna, dandelion, record, seasons, balloon, lighthouse, spider, tesseract, murmuration, coffee, windmill, turtle, sprout, orrery, bulb, volcano, snowglobe, cradle, crane, rocket, escapement, storm, mobius, bicycle];

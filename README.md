@@ -41,7 +41,7 @@ npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/hero-flow-field
 
 <a href="https://scrollfx.pages.dev/effects"><img src="docs/effects.webp" width="100%" alt="Five moving pen drawings: a steam train crossing a viaduct, two koi circling, an owl looking about, three gears turning and a jellyfish swimming." /></a>
 
-37 small drawings that move, made of nothing but lines: a whale, a gear train, a candle in a draught.
+49 small drawings that move, made of nothing but lines: a whale, a gear train, a candle in a draught.
 [See them all](https://scrollfx.pages.dev/effects). Each is one file of 20 to 120 lines, drawn on a canvas: no video, no
 background, sharp at any size, in your page's own text colour and one accent.
 

@@ -5,11 +5,11 @@ import { Check, ChevronLeft, ChevronRight, Copy, X } from 'lucide-react';
 import { setFramework, useFramework } from '@/components/office/framework';
 import { FRAMEWORKS, FRAMEWORK_LABEL, type Framework } from '@/lib/frameworks';
 import type { Effect } from '@/lib/pen';
-import { installCommands, SKILL_COMMAND } from '@/lib/site';
+import { installCommands, REPO, SKILL_COMMAND } from '@/lib/site';
 import { EFFECTS } from '@/registry/fx';
 import { PenEffect } from '@/registry/ui/pen-effect';
 
-type Code = Record<string, { text: string; html: string; lines: number }>;
+type Code = { id: string; text: string; html: string };
 
 const PENS = [
   ['Vermilion', '#e0482a'],
@@ -29,7 +29,7 @@ const usage = (id: string): Record<Framework, string> => ({
 const FAMILIES = [...new Set(EFFECTS.map((e) => e.family))];
 const wide = (e: Effect) => e.size[0] > 500;
 
-export function Gallery({ code }: { code: Code }) {
+export function Gallery({ lines }: { lines: Record<string, number> }) {
   const [accent, setAccent] = useState<string>(PENS[0][1]);
   const [open, setOpen] = useState<number | null>(null);
   const [family, setFamily] = useState<string | null>(null);
@@ -106,7 +106,7 @@ export function Gallery({ code }: { code: Code }) {
 
       <ByScroll accent={accent} />
       <AskForOne />
-      {open !== null && <Plate index={open} accent={accent} code={code} go={go} />}
+      {open !== null && <Plate index={open} accent={accent} lines={lines[EFFECTS[open].id]} go={go} />}
     </main>
   );
 }
@@ -158,7 +158,20 @@ function AskForOne() {
   );
 }
 
-function Plate({ index, accent, code, go }: { index: number; accent: string; code: Code; go: (i: number | null) => void }) {
+function Plate({ index, accent, lines, go }: { index: number; accent: string; lines: number; go: (i: number | null) => void }) {
+  const [code, setCode] = useState<Code | null>(null);
+  const [failed, setFailed] = useState(false);
+  const id = EFFECTS[index].id;
+  useEffect(() => {
+    const stop = new AbortController();
+    setFailed(false);
+    fetch(`/effects/code/${id}.json`, { signal: stop.signal })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((c) => setCode({ id, ...c }))
+      .catch(() => { if (!stop.signal.aborted) setFailed(true); });
+    return () => stop.abort();
+  }, [id]);
+  const mine = code?.id === id ? code : null;
   const ref = useRef<HTMLDialogElement>(null);
   const [at, setAt] = useState<number | undefined>();
   const [copied, setCopied] = useState(false);
@@ -217,16 +230,19 @@ function Plate({ index, accent, code, go }: { index: number; accent: string; cod
             <pre className="mt-3 overflow-x-auto font-mono text-[12px] leading-[1.65] text-muted-foreground">{usage(e.id)[fw]}</pre>
           </div>
           <div className="flex items-center border-t py-1 pl-6 pr-3 text-[13px] text-muted-foreground">
-            <span className="mr-auto">The drawing, {code[e.id].lines} lines</span>
+            <span className="mr-auto">The drawing, {lines} lines</span>
             <button
               type="button"
-              onClick={() => navigator.clipboard.writeText(code[e.id].text).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800); })}
+              disabled={!mine}
+              onClick={() => mine && navigator.clipboard.writeText(mine.text).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800); })}
               className="inline-flex h-10 items-center gap-2 px-3 text-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
             >
               {copied ? <Check className="size-4" /> : <Copy className="size-4" />} {copied ? 'Copied' : 'Copy the code'}
             </button>
           </div>
-          <div tabIndex={0} aria-label="Code" className="min-h-0 flex-1 overflow-auto border-t bg-background p-6 font-mono text-[12px] leading-[1.65]" dangerouslySetInnerHTML={{ __html: code[e.id].html }} />
+          {mine
+            ? <div tabIndex={0} aria-label="Code" className="min-h-0 flex-1 overflow-auto border-t bg-background p-6 font-mono text-[12px] leading-[1.65]" dangerouslySetInnerHTML={{ __html: mine.html }} />
+            : <p className="min-h-0 flex-1 border-t bg-background p-6 text-[13px] text-muted-foreground">{failed ? <>The code did not load. It is <a className="underline underline-offset-4" href={`${REPO}/blob/main/registry/fx/${id}.ts`}>on GitHub</a>.</> : null}</p>}
         </div>
       </div>
     </dialog>
