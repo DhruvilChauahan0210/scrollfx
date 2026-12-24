@@ -200,7 +200,8 @@ import ChartBar from '@/components/scrollfx/ChartBar.vue';
 The CLI adds the component to `components/scrollfx/`, with `lib/chart-core.ts` (scales, ticks, curves, hatching and
 when each pen works, the same file in all three frameworks), the framework's own parts beside it (`lib/chart.ts`
 for React, `lib/chart-vue.ts` for Vue, `$lib/chart-parts.svelte` for Svelte: the pens, the labels, the key and the
-data table) and `lib/plotter.ts`. Svelte components land in `$lib/components/scrollfx/`.
+data table) and `lib/plotter.ts`. Svelte components land in `$lib/components/scrollfx/`. In SvelteKit 3, `$lib` is `#lib`;
+the CLI writes the one your `components.json` names.
 
 ## Components — ink
 

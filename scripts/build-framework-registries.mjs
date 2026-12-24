@@ -47,6 +47,13 @@ const pascal = (name) => name.replace(/(^|-)([a-z])/g, (_, __, c) => c.toUpperCa
 const read = (path) => readFileSync(join(ROOT, path), 'utf8');
 const depName = (url) => url.replace(/^.*\//, '').replace(/\.json$/, '');
 
+/**
+ * Svelte imports from $lib, as the CLI wants them: $LIB$, which it replaces with
+ * the project's own alias ($lib, or #lib since SvelteKit 3, which has no $lib).
+ * #lib is a package import, so it needs the extension; .js finds the .ts file.
+ */
+const aliased = (content) => content.replace(/(from ')\$lib\/([\w-]+)(\.svelte)?(')/g, (_, from, name, svelte, end) => `${from}$LIB$/${name}${svelte ?? '.js'}${end}`);
+
 const FRAMEWORKS = [
   {
     dir: 'vue',
@@ -63,8 +70,8 @@ const FRAMEWORKS = [
     // Targets are relative to the alias folder for the file's type ($lib for
     // a lib, $lib/components for a component), not to the project root: a
     // full src/lib/... path installs at src/lib/src/lib/...
-    lib: (file, content) => ({ content, type: 'registry:lib', target: file }),
-    file: (name, content) => ({ content, type: 'registry:component', target: `scrollfx/${pascal(name)}.svelte` }),
+    lib: (file, content) => ({ content: aliased(content), type: 'registry:lib', target: file }),
+    file: (name, content) => ({ content: aliased(content), type: 'registry:component', target: `scrollfx/${pascal(name)}.svelte` }),
   },
 ];
 
