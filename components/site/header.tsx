@@ -20,7 +20,7 @@ export function Header({ wide = false }: { wide?: boolean }) {
           <Link href="/#plates" className="hover:text-foreground">Plates</Link>
           <Link href="/components" className="hover:text-foreground">Components</Link>
           <Link href="/effects" className="hover:text-foreground">Effects</Link>
-          <a href={`${LIB}/docs`} className="hover:text-foreground">Library</a>
+          <a href={LIB} className="hover:text-foreground">Library</a>
         </nav>
         <div className="ml-auto flex items-center gap-1">
           <a href={REPO} className="inline-flex h-9 items-center rounded-full px-3 uppercase tracking-[0.16em] text-muted-foreground hover:text-foreground">
