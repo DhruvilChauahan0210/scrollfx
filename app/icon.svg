@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="2">
+  <style>circle { stroke: #1a1a18 } .pen { stroke: #d9402a } @media (prefers-color-scheme: dark) { circle { stroke: #efeae0 } .pen { stroke: #e8543c } }</style>
+  <circle cx="12" cy="12" r="10.5" />
+  <circle cx="12" cy="12" r="6.5" />
+  <circle class="pen" cx="12" cy="12" r="2.5" />
+</svg>
