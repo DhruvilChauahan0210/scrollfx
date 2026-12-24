@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Check, ChevronLeft, ChevronRight, Copy, X } from 'lucide-react';
+import { AskAi, CopyForAi } from '@/components/effects/copy-for-ai';
 import { setFramework, useFramework } from '@/components/office/framework';
 import { FRAMEWORKS, FRAMEWORK_LABEL, type Framework } from '@/lib/frameworks';
 import type { Effect } from '@/lib/pen';
@@ -80,19 +81,17 @@ export function Gallery({ lines }: { lines: Record<string, number> }) {
       {/* One sheet of paper, ruled into figures. */}
       <ol className="mt-4 grid grid-flow-dense gap-px overflow-hidden border border-border bg-card sm:grid-cols-2 lg:grid-cols-3">
         {EFFECTS.map((e, i) => (family === null || e.family === family) && (
-          <li key={e.id} className={`relative flex flex-col bg-card outline outline-1 outline-border ${wide(e) ? 'sm:col-span-2' : ''}`}>
+          <li key={e.id} className={`group/card relative flex flex-col bg-card outline outline-1 outline-border ${wide(e) ? 'sm:col-span-2' : ''}`}>
             <button type="button" onClick={() => go(i)} aria-label={`Open ${e.title}`} className="group flex flex-1 flex-col p-5 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:p-7">
               <span className="flex flex-1 items-center justify-center">
                 <PenEffect effect={e} accent={accent} label="" className={wide(e) ? '' : 'max-w-[34rem]'} />
               </span>
-              <span className="mt-5 flex items-end gap-3">
-                <span className="grid gap-1">
+              <span className="mt-5 grid gap-1 pr-32">
                 <span className="font-serif text-xl tracking-[-0.01em]">{e.title}</span>
                 <span className="text-[13px] leading-snug text-muted-foreground">{e.note}</span>
-                </span>
-                <span className="ml-auto shrink-0 text-[13px] text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 max-lg:hidden">Get the code</span>
               </span>
             </button>
+            <CopyForAi id={e.id} title={e.title} accent={accent} className="absolute bottom-5 right-5 sm:bottom-6 sm:right-6 lg:opacity-0 lg:focus-visible:opacity-100 lg:group-hover/card:opacity-100" />
           </li>
         ))}
         {family === null && (
@@ -220,7 +219,8 @@ function Plate({ index, accent, lines, go }: { index: number; accent: string; li
             <button type="button" aria-label="Close" onClick={() => ref.current?.close()} className={round}><X className="size-5" /></button>
           </div>
           <p className="px-6 text-[15px] leading-relaxed text-muted-foreground">{e.note}</p>
-          <div className="p-6">
+          <AskAi key={`ask-${e.id}`} id={e.id} accent={accent} />
+          <div className="p-6 pt-4">
             <div className="mb-2 flex gap-5">
               {FRAMEWORKS.map((f) => (
                 <button key={f} type="button" aria-pressed={fw === f} onClick={() => setFramework(f)} className="h-9 text-[13px] text-muted-foreground decoration-1 underline-offset-8 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-pressed:text-foreground aria-pressed:underline">{FRAMEWORK_LABEL[f]}</button>

@@ -60,6 +60,9 @@ import { koi } from '@/components/scrollfx/fx/koi';
 Vue and Svelte: `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/fx-koi.json`,
 `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/fx-koi.json`.
 
+**Using an AI chat?** Every drawing has a *Copy for AI* button: it copies the whole drawing as one web page, with how to use and
+change it, ready to paste. Agents can start from [llms.txt](https://scrollfx.pages.dev/llms.txt).
+
 **Want one that isn't there?** The `pen-draw` skill teaches Claude, or another coding agent, to draw with the same pen.
 It draws, looks at the picture, fixes it, and checks that the loop joins. It needs Node 22.13 and the Chrome or Edge you
 already have.
