@@ -8,3 +8,6 @@ export default function robots(): MetadataRoute.Robots {
     sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }
+
+/** A static export writes this file at build time. */
+export const dynamic = 'force-static';

@@ -1,4 +1,4 @@
-# Every push to main deploys to scrollfx-ui.vercel.app, so this runs on every
+# Every push to main deploys to scrollfx.pages.dev (publish.yml), so this runs on every
 # push and pull request: a block that breaks, a registry file that was not
 # rebuilt, or a drawing that finishes off screen fails here first.
 name: CI
@@ -21,7 +21,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
+          node-version: 26
           cache: npm
 
       - run: npm ci
@@ -32,7 +32,7 @@ jobs:
       - name: Build the registry and the site
         run: npm run build
 
-      # The CLI installs from the committed public/r files (Vercel serves them
+      # The CLI installs from the committed public/r files (the site serves them
       # as built, but a pull request is reviewed as committed).
       - name: The committed registry matches the blocks
         run: git diff --exit-code -- public/r || (echo "::error::public/r is stale; run npm run registry and commit it" && exit 1)

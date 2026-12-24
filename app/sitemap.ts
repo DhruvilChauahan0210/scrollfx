@@ -17,3 +17,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...COMPONENTS.map((c) => ({ url: `${SITE_URL}/components/${c.slug}`, changeFrequency: 'monthly' as const, priority: 0.7 })),
   ];
 }
+
+/** A static export writes this file at build time. */
+export const dynamic = 'force-static';

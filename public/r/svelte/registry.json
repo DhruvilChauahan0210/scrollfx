@@ -1,7 +1,7 @@
 {
   "$schema": "https://shadcn-svelte.com/schema/registry.json",
   "name": "scrollfx",
-  "homepage": "https://scrollfx-ui.vercel.app",
+  "homepage": "https://scrollfx.pages.dev",
   "items": [
     {
       "name": "plotter",
@@ -24,7 +24,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json"
       ],
       "files": [
         {
@@ -46,7 +46,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json"
       ],
       "files": [
         {
@@ -64,8 +64,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/svelte/ink-divider.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json",
+        "https://scrollfx.pages.dev/r/svelte/ink-divider.json"
       ],
       "files": [
         {
@@ -83,8 +83,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/svelte/ink-highlight.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json",
+        "https://scrollfx.pages.dev/r/svelte/ink-highlight.json"
       ],
       "files": [
         {
@@ -102,8 +102,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/svelte/chart-area.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json",
+        "https://scrollfx.pages.dev/r/svelte/chart-area.json"
       ],
       "files": [
         {
@@ -121,7 +121,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json"
       ],
       "files": [
         {
@@ -139,7 +139,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json"
       ],
       "files": [
         {
@@ -157,7 +157,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json"
       ],
       "files": [
         {
@@ -175,8 +175,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/svelte/ink-progress.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json",
+        "https://scrollfx.pages.dev/r/svelte/ink-progress.json"
       ],
       "files": [
         {
@@ -194,7 +194,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json"
       ],
       "files": [
         {
@@ -212,8 +212,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/svelte/ink-frame.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json",
+        "https://scrollfx.pages.dev/r/svelte/ink-frame.json"
       ],
       "files": [
         {
@@ -231,7 +231,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json"
       ],
       "files": [
         {
@@ -249,7 +249,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json"
       ],
       "files": [
         {
@@ -267,7 +267,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json"
       ],
       "files": [
         {
@@ -285,7 +285,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json"
       ],
       "files": [
         {
@@ -303,7 +303,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json"
       ],
       "files": [
         {
@@ -321,7 +321,7 @@
         "svg-scroll-draw@^2.34.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json"
       ],
       "files": [
         {
@@ -340,8 +340,8 @@
         "svg-scroll-draw-icons@^0.2.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/svelte/ink-divider.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json",
+        "https://scrollfx.pages.dev/r/svelte/ink-divider.json"
       ],
       "files": [
         {
@@ -359,7 +359,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json"
       ],
       "files": [
         {
@@ -377,8 +377,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/svelte/chart.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json",
+        "https://scrollfx.pages.dev/r/svelte/chart.json"
       ],
       "files": [
         {
@@ -396,8 +396,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/svelte/chart.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json",
+        "https://scrollfx.pages.dev/r/svelte/chart.json"
       ],
       "files": [
         {
@@ -415,8 +415,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/svelte/chart.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json",
+        "https://scrollfx.pages.dev/r/svelte/chart.json"
       ],
       "files": [
         {
@@ -434,8 +434,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/svelte/chart.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json",
+        "https://scrollfx.pages.dev/r/svelte/chart.json"
       ],
       "files": [
         {
@@ -453,8 +453,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/svelte/chart.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json",
+        "https://scrollfx.pages.dev/r/svelte/chart.json"
       ],
       "files": [
         {
@@ -472,8 +472,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/svelte/chart.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json",
+        "https://scrollfx.pages.dev/r/svelte/chart.json"
       ],
       "files": [
         {
@@ -491,8 +491,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/svelte/chart.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json",
+        "https://scrollfx.pages.dev/r/svelte/chart.json"
       ],
       "files": [
         {
@@ -510,7 +510,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json"
       ],
       "files": [
         {
@@ -528,8 +528,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/svelte/ink.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json",
+        "https://scrollfx.pages.dev/r/svelte/ink.json"
       ],
       "files": [
         {
@@ -547,8 +547,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/svelte/ink.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json",
+        "https://scrollfx.pages.dev/r/svelte/ink.json"
       ],
       "files": [
         {
@@ -566,8 +566,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/svelte/ink.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json",
+        "https://scrollfx.pages.dev/r/svelte/ink.json"
       ],
       "files": [
         {
@@ -585,8 +585,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/svelte/ink.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json",
+        "https://scrollfx.pages.dev/r/svelte/ink.json"
       ],
       "files": [
         {
@@ -604,8 +604,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/svelte/ink.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json",
+        "https://scrollfx.pages.dev/r/svelte/ink.json"
       ],
       "files": [
         {
@@ -623,8 +623,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/svelte/ink.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json",
+        "https://scrollfx.pages.dev/r/svelte/ink.json"
       ],
       "files": [
         {
@@ -642,8 +642,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/svelte/ink.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json",
+        "https://scrollfx.pages.dev/r/svelte/ink.json"
       ],
       "files": [
         {
@@ -661,8 +661,8 @@
         "svg-scroll-draw@^2.31.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/svelte/ink.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json",
+        "https://scrollfx.pages.dev/r/svelte/ink.json"
       ],
       "files": [
         {
@@ -680,9 +680,9 @@
         "svg-scroll-draw@^2.31.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/svelte/ink.json",
-        "https://scrollfx-ui.vercel.app/r/svelte/annotation.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json",
+        "https://scrollfx.pages.dev/r/svelte/ink.json",
+        "https://scrollfx.pages.dev/r/svelte/annotation.json"
       ],
       "files": [
         {
@@ -700,7 +700,7 @@
         "svg-scroll-draw@^2.32.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json"
       ],
       "files": [
         {
@@ -718,8 +718,8 @@
         "svg-scroll-draw@^2.32.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/svelte/route.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json",
+        "https://scrollfx.pages.dev/r/svelte/route.json"
       ],
       "files": [
         {
@@ -749,8 +749,8 @@
         "svg-scroll-draw@^2.32.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/svelte/icon-paths.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json",
+        "https://scrollfx.pages.dev/r/svelte/icon-paths.json"
       ],
       "files": [
         {
@@ -768,9 +768,9 @@
         "svg-scroll-draw@^2.32.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/svelte/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/svelte/icon-paths.json",
-        "https://scrollfx-ui.vercel.app/r/svelte/morph.json"
+        "https://scrollfx.pages.dev/r/svelte/plotter.json",
+        "https://scrollfx.pages.dev/r/svelte/icon-paths.json",
+        "https://scrollfx.pages.dev/r/svelte/morph.json"
       ],
       "files": [
         {

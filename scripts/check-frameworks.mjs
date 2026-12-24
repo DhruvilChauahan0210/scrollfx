@@ -40,6 +40,7 @@
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import http from 'node:http';
 import { createRequire } from 'node:module';
 import { chromium } from 'playwright';
@@ -50,7 +51,7 @@ if (FRAMEWORK !== 'vue' && FRAMEWORK !== 'svelte') {
   process.exit(2);
 }
 const EXT = FRAMEWORK === 'vue' ? '.vue' : '.svelte';
-const ROOT = new URL('..', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const DIR = join(ROOT, 'registry', FRAMEWORK);
 const LIB = join(DIR, 'lib');
 const EXAMPLES = join(ROOT, 'registry/framework-examples');

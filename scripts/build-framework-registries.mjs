@@ -23,8 +23,8 @@
  * version of each other library and component its React item depends on
  * (registryDependencies in registry.json).
  *
- *   npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/<name>.json
- *   npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/<name>.json
+ *   npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/<name>.json
+ *   npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/<name>.json
  *
  * shadcn-svelte wants `content`, `type` and `target` on every file and rejects
  * `path`. Its targets are relative to the alias folder for the file's type, so
@@ -37,9 +37,10 @@
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = new URL('..', import.meta.url).pathname;
-const SITE = 'https://scrollfx-ui.vercel.app';
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const SITE = 'https://scrollfx.pages.dev';
 const check = process.argv.includes('--check');
 const registry = JSON.parse(readFileSync(join(ROOT, 'registry.json'), 'utf8'));
 const pascal = (name) => name.replace(/(^|-)([a-z])/g, (_, __, c) => c.toUpperCase());

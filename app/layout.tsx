@@ -2,13 +2,16 @@ import type { Metadata } from 'next';
 import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
 import { Fraunces } from 'next/font/google';
+import { SITE_URL } from '@/lib/site';
 import './globals.css';
 
 const serif = Fraunces({ style: ['normal', 'italic'], axes: ['opsz', 'SOFT'], subsets: ['latin'], variable: '--font-fraunces' });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://scrollfx-ui.vercel.app'),
-  // Search Console ownership (URL-prefix property for this domain).
+  metadataBase: new URL(SITE_URL),
+  // Each page's own address here, whichever host served it.
+  alternates: { canonical: './' },
+  // Search Console ownership (verified for scrollfx-ui.vercel.app; the same tag serves a new property).
   verification: { google: '_gjiEQcyzOVxCA4cQYjh0LyzP3xbTKfosgqaodMGgXA' },
   title: { default: 'scrollfx — plotted sections for React, Vue and Svelte', template: '%s · scrollfx' },
   description: 'Generative, scroll-drawn sections for React, Vue, Svelte and Tailwind: flow fields, contour maps, hatched charts and more, plotted stroke by stroke as the reader scrolls. Install with the shadcn, shadcn-vue or shadcn-svelte CLI. Built on svg-scroll-draw.',

@@ -1,0 +1,4 @@
+/r/*
+  Access-Control-Allow-Origin: *
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable

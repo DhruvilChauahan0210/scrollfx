@@ -1,0 +1,2 @@
+# The registry files hold the source as text, so line endings must not depend on the machine.
+* text=auto eol=lf

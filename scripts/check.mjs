@@ -34,8 +34,9 @@ const items = JSON.parse(readFileSync(new URL('../registry.json', import.meta.ur
 const slugs = items.filter((i) => i.type === 'registry:block').map((i) => i.name);
 const components = items.filter((i) => i.type === 'registry:ui').map((i) => i.name);
 const port = await new Promise((ok) => { const s = createServer().listen(0, () => { const { port } = s.address(); s.close(() => ok(port)); }); });
-const server = spawn('npx', ['next', 'start', '-p', String(port)], { stdio: 'ignore', detached: true });
-const base = `http://localhost:${port}`;
+// BASE checks a site that is already running (`BASE=https://scrollfx.pages.dev npm run check`).
+const server = process.env.BASE ? null : spawn('npx', ['next', 'start', '-p', String(port)], { stdio: 'ignore', detached: true });
+const base = process.env.BASE ?? `http://localhost:${port}`;
 for (let i = 0; i < 60 && !(await fetch(base).then(() => true, () => false)); i++) await new Promise((r) => setTimeout(r, 500));
 
 const browser = await chromium.launch();
@@ -337,6 +338,6 @@ for (const path of ['/', ...slugs.map((s) => `/blocks/${s}`)]) {
 }
 
 await browser.close();
-try { process.kill(-server.pid); } catch {}
+if (server) try { process.kill(-server.pid); } catch {}
 if (failures.length) { console.error(`\n✗ ${failures.length} failed`); process.exit(1); }
 console.log(`\n✓ ${slugs.length} blocks and ${components.length} components run to the end, and every page loads clean`);

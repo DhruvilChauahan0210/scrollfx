@@ -1,0 +1,50 @@
+name: Publish
+
+# Every push to main builds the static site and deploys it to Cloudflare Pages
+# (scrollfx.pages.dev), registry included. Needs the secret CLOUDFLARE_API_TOKEN
+# (permission: Account > Cloudflare Pages > Edit) and the variable
+# CLOUDFLARE_ACCOUNT_ID. By hand, signed in to wrangler:
+#   npm run build:static && npx wrangler pages deploy out --project-name scrollfx --branch main
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Check the Cloudflare token is set
+        id: token
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::CLOUDFLARE_API_TOKEN is not set, so the site was not deployed."
+          fi
+      - if: steps.token.outputs.ready
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - if: steps.token.outputs.ready
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - if: steps.token.outputs.ready
+        run: npm ci && npm run build:static
+      - if: steps.token.outputs.ready
+        run: npx --yes wrangler@4.177.0 pages deploy out --project-name scrollfx --branch main --commit-hash "$GITHUB_SHA"

@@ -2,14 +2,14 @@
 
 **A folio of generative sections for React, Vue and Svelte, plotted stroke by stroke as the reader scrolls.**
 
-<a href="https://scrollfx-ui.vercel.app">
+<a href="https://scrollfx.pages.dev">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/hero-dark.jpg" />
     <img src="docs/hero-light.jpg" alt="The scrollfx hero: the headline 'Pages, plotted as you read.' beside a round flow field of 589 ink strokes with a vermilion curl, printed on a sheet." />
   </picture>
 </a>
 
-<p align="center"><b><a href="https://scrollfx-ui.vercel.app">See it live →</a></b></p>
+<p align="center"><b><a href="https://scrollfx.pages.dev">See it live →</a></b></p>
 
 Every section carries a line drawing made the way a pen plotter makes one: a flow field of several hundred
 strokes, a contour map, a wireframe globe, hatching under a chart. As the reader arrives, a pen inks it in.
@@ -21,7 +21,7 @@ Add a section with the shadcn CLI and it takes on your theme: the blocks use onl
 </p>
 
 ```bash
-npx shadcn@latest add https://scrollfx-ui.vercel.app/r/hero-flow-field.json
+npx shadcn@latest add https://scrollfx.pages.dev/r/hero-flow-field.json
 ```
 
 The drawing runs on [svg-scroll-draw](https://github.com/DhruvilChauahan0210/ink-scroll), a scroll animation
@@ -33,8 +33,8 @@ icons on the same library; the CLI installs that too for the blocks that use it.
 shadcn-svelte CLIs:
 
 ```bash
-npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/hero-flow-field.json
-npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/hero-flow-field.json
+npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/hero-flow-field.json
+npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/hero-flow-field.json
 ```
 
 ## Plates
@@ -42,87 +42,87 @@ npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/hero-flow-f
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://scrollfx-ui.vercel.app/blocks/logos-plotted"><img src="docs/plates/logos-plotted.jpg" alt="Plotted logo cloud" /></a>
+      <a href="https://scrollfx.pages.dev/blocks/logos-plotted"><img src="docs/plates/logos-plotted.jpg" alt="Plotted logo cloud" /></a>
       <br /><sub><b>Pl. II · Plotted logo cloud</b></sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://scrollfx-ui.vercel.app/blocks/hatch-highlight"><img src="docs/plates/hatch-highlight.jpg" alt="Hatched highlight" /></a>
+      <a href="https://scrollfx.pages.dev/blocks/hatch-highlight"><img src="docs/plates/hatch-highlight.jpg" alt="Hatched highlight" /></a>
       <br /><sub><b>Pl. III · Hatched highlight</b></sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://scrollfx-ui.vercel.app/blocks/plotted-chart"><img src="docs/plates/plotted-chart.jpg" alt="Plotted chart" /></a>
+      <a href="https://scrollfx.pages.dev/blocks/plotted-chart"><img src="docs/plates/plotted-chart.jpg" alt="Plotted chart" /></a>
       <br /><sub><b>Pl. IV · Plotted chart</b></sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://scrollfx-ui.vercel.app/blocks/feature-plates"><img src="docs/plates/feature-plates.jpg" alt="Feature plates" /></a>
+      <a href="https://scrollfx.pages.dev/blocks/feature-plates"><img src="docs/plates/feature-plates.jpg" alt="Feature plates" /></a>
       <br /><sub><b>Pl. V · Feature plates</b></sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://scrollfx-ui.vercel.app/blocks/bento-plotted"><img src="docs/plates/bento-plotted.jpg" alt="Plotted bento grid" /></a>
+      <a href="https://scrollfx.pages.dev/blocks/bento-plotted"><img src="docs/plates/bento-plotted.jpg" alt="Plotted bento grid" /></a>
       <br /><sub><b>Pl. VI · Plotted bento grid</b></sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://scrollfx-ui.vercel.app/blocks/steps-route"><img src="docs/plates/steps-route.jpg" alt="Steps on a route" /></a>
+      <a href="https://scrollfx.pages.dev/blocks/steps-route"><img src="docs/plates/steps-route.jpg" alt="Steps on a route" /></a>
       <br /><sub><b>Pl. VII · Steps on a route</b></sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://scrollfx-ui.vercel.app/blocks/stats-plotted"><img src="docs/plates/stats-plotted.jpg" alt="Plotted stats" /></a>
+      <a href="https://scrollfx.pages.dev/blocks/stats-plotted"><img src="docs/plates/stats-plotted.jpg" alt="Plotted stats" /></a>
       <br /><sub><b>Pl. VIII · Plotted stats</b></sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://scrollfx-ui.vercel.app/blocks/changelog-plotted"><img src="docs/plates/changelog-plotted.jpg" alt="Plotted changelog" /></a>
+      <a href="https://scrollfx.pages.dev/blocks/changelog-plotted"><img src="docs/plates/changelog-plotted.jpg" alt="Plotted changelog" /></a>
       <br /><sub><b>Pl. IX · Plotted changelog</b></sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://scrollfx-ui.vercel.app/blocks/pricing-plotted"><img src="docs/plates/pricing-plotted.jpg" alt="Plotted pricing" /></a>
+      <a href="https://scrollfx.pages.dev/blocks/pricing-plotted"><img src="docs/plates/pricing-plotted.jpg" alt="Plotted pricing" /></a>
       <br /><sub><b>Pl. X · Plotted pricing</b></sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://scrollfx-ui.vercel.app/blocks/testimonials-plotted"><img src="docs/plates/testimonials-plotted.jpg" alt="Plotted testimonials" /></a>
+      <a href="https://scrollfx.pages.dev/blocks/testimonials-plotted"><img src="docs/plates/testimonials-plotted.jpg" alt="Plotted testimonials" /></a>
       <br /><sub><b>Pl. XI · Plotted testimonials</b></sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://scrollfx-ui.vercel.app/blocks/team-plotted"><img src="docs/plates/team-plotted.jpg" alt="Team with fingerprints" /></a>
+      <a href="https://scrollfx.pages.dev/blocks/team-plotted"><img src="docs/plates/team-plotted.jpg" alt="Team with fingerprints" /></a>
       <br /><sub><b>Pl. XII · Team with fingerprints</b></sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://scrollfx-ui.vercel.app/blocks/faq-plotted"><img src="docs/plates/faq-plotted.jpg" alt="Plotted FAQ" /></a>
+      <a href="https://scrollfx.pages.dev/blocks/faq-plotted"><img src="docs/plates/faq-plotted.jpg" alt="Plotted FAQ" /></a>
       <br /><sub><b>Pl. XIII · Plotted FAQ</b></sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://scrollfx-ui.vercel.app/blocks/newsletter-plotted"><img src="docs/plates/newsletter-plotted.jpg" alt="Starburst sign-up" /></a>
+      <a href="https://scrollfx.pages.dev/blocks/newsletter-plotted"><img src="docs/plates/newsletter-plotted.jpg" alt="Starburst sign-up" /></a>
       <br /><sub><b>Pl. XIV · Starburst sign-up</b></sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://scrollfx-ui.vercel.app/blocks/cta-harmonograph"><img src="docs/plates/cta-harmonograph.jpg" alt="Harmonograph call to action" /></a>
+      <a href="https://scrollfx.pages.dev/blocks/cta-harmonograph"><img src="docs/plates/cta-harmonograph.jpg" alt="Harmonograph call to action" /></a>
       <br /><sub><b>Pl. XV · Harmonograph call to action</b></sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://scrollfx-ui.vercel.app/blocks/features-annotated"><img src="docs/plates/features-annotated.jpg" alt="Annotated features" /></a>
+      <a href="https://scrollfx.pages.dev/blocks/features-annotated"><img src="docs/plates/features-annotated.jpg" alt="Annotated features" /></a>
       <br /><sub><b>Pl. XVI · Annotated features</b></sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://scrollfx-ui.vercel.app/blocks/navbar-morph"><img src="docs/plates/navbar-morph.jpg" alt="Navbar with morphing icons" /></a>
+      <a href="https://scrollfx.pages.dev/blocks/navbar-morph"><img src="docs/plates/navbar-morph.jpg" alt="Navbar with morphing icons" /></a>
       <br /><sub><b>Pl. XVII · Navbar with morphing icons</b></sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://scrollfx-ui.vercel.app/blocks/footer-plotted"><img src="docs/plates/footer-plotted.jpg" alt="Plotted footer" /></a>
+      <a href="https://scrollfx.pages.dev/blocks/footer-plotted"><img src="docs/plates/footer-plotted.jpg" alt="Plotted footer" /></a>
       <br /><sub><b>Pl. XVIII · Plotted footer</b></sub>
     </td>
   </tr>
@@ -130,29 +130,29 @@ npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/hero-flow-f
 
 | Plate | Block | What the pen draws | React | Vue | Svelte |
 |---|---|---|---|---|---|
-| I | **[Hero, flow field](https://scrollfx-ui.vercel.app/blocks/hero-flow-field)** | A round flow field, plotted top to bottom on arrival, with a live stroke count. | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/hero-flow-field.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/hero-flow-field.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/hero-flow-field.json` |
-| II | **[Plotted logo cloud](https://scrollfx-ui.vercel.app/blocks/logos-plotted)** | Two rules drawn across the page, ink then accent, and a simple mark beside each name, plotted line by line. | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/logos-plotted.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/logos-plotted.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/logos-plotted.json` |
-| III | **[Hatched highlight](https://scrollfx-ui.vercel.app/blocks/hatch-highlight)** | Diagonal hatching over the key phrases of a statement, as they are read. | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/hatch-highlight.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/hatch-highlight.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/hatch-highlight.json` |
-| IV | **[Plotted chart](https://scrollfx-ui.vercel.app/blocks/plotted-chart)** | The area under a curve, hatched in from left to right, and the curve over it; the figures count up. | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/plotted-chart.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/plotted-chart.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/plotted-chart.json` |
-| V | **[Feature plates](https://scrollfx-ui.vercel.app/blocks/feature-plates)** | A topographic map, a wireframe globe and a tunnel of turning squares, one per feature. | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/feature-plates.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/feature-plates.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/feature-plates.json` |
-| VI | **[Plotted bento grid](https://scrollfx-ui.vercel.app/blocks/bento-plotted)** | A card each: a moiré of two ring sets, a Lissajous knot, a rosette, ridgelines and a globe. | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/bento-plotted.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/bento-plotted.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/bento-plotted.json` |
-| VII | **[Steps on a route](https://scrollfx-ui.vercel.app/blocks/steps-route)** | Numbered stops a pen rings in turn, joined by a wandering line that ends on a cross. | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/steps-route.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/steps-route.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/steps-route.json` |
-| VIII | **[Plotted stats](https://scrollfx-ui.vercel.app/blocks/stats-plotted)** | A gauge under each figure, ticked clockwise, with an accent band out to its share; the figures count up. | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/stats-plotted.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/stats-plotted.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/stats-plotted.json` |
-| IX | **[Plotted changelog](https://scrollfx-ui.vercel.app/blocks/changelog-plotted)** | A rail that inks down as you read, and a rosette per release, seeded from its version. | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/changelog-plotted.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/changelog-plotted.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/changelog-plotted.json` |
-| X | **[Plotted pricing](https://scrollfx-ui.vercel.app/blocks/pricing-plotted)** | Marks that grow denser with the plan, and a frame the pen goes round twice. Prices count up. | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/pricing-plotted.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/pricing-plotted.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/pricing-plotted.json` |
-| XI | **[Plotted testimonials](https://scrollfx-ui.vercel.app/blocks/testimonials-plotted)** | Quotes on sheets, each stamped with a spiral seeded from the person's name, wound from the rim inward. | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/testimonials-plotted.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/testimonials-plotted.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/testimonials-plotted.json` |
-| XII | **[Team with fingerprints](https://scrollfx-ui.vercel.app/blocks/team-plotted)** | People on sheets, each over a fingerprint seeded from their name, drawn ring by ring from the core outward. | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/team-plotted.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/team-plotted.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/team-plotted.json` |
-| XIII | **[Plotted FAQ](https://scrollfx-ui.vercel.app/blocks/faq-plotted)** | Questions that open in place, beside a Lissajous knot the pen traces four times over. | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/faq-plotted.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/faq-plotted.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/faq-plotted.json` |
-| XIV | **[Starburst sign-up](https://scrollfx-ui.vercel.app/blocks/newsletter-plotted)** | A plain HTML sign-up form beside a starburst the pen sweeps round clockwise, ray by ray. | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/newsletter-plotted.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/newsletter-plotted.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/newsletter-plotted.json` |
-| XV | **[Harmonograph call to action](https://scrollfx-ui.vercel.app/blocks/cta-harmonograph)** | One unbroken line, the trace of two pendulums, spiralling in beside the closing call to action. | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/cta-harmonograph.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/cta-harmonograph.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/cta-harmonograph.json` |
-| XVI | **[Annotated features](https://scrollfx-ui.vercel.app/blocks/features-annotated)** | Hand-drawn marks on the words that matter, each inked as it reaches the middle of the screen: an underline, a circle, a box, a highlight, a strike-through, a cross and a bracket ([svg-scroll-draw/annotate](https://www.npmjs.com/package/svg-scroll-draw), 2.34+). | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/features-annotated.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/features-annotated.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/features-annotated.json` |
-| XVII | **[Navbar with morphing icons](https://scrollfx-ui.vercel.app/blocks/navbar-morph)** | A mark beside the name and a rule under the bar, plotted on arrival; menu ↔ x, sun ↔ moon and chevron-down ↔ chevron-up morph as the menu, the theme and the dropdown change ([svg-scroll-draw-icons](https://www.npmjs.com/package/svg-scroll-draw-icons), 0.2+). | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/navbar-morph.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/navbar-morph.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/navbar-morph.json` |
-| XVIII | **[Plotted footer](https://scrollfx-ui.vercel.app/blocks/footer-plotted)** | A horizon of ridgelines plotted back to front, hidden lines removed, above the link columns. | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/footer-plotted.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/footer-plotted.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/footer-plotted.json` |
+| I | **[Hero, flow field](https://scrollfx.pages.dev/blocks/hero-flow-field)** | A round flow field, plotted top to bottom on arrival, with a live stroke count. | `npx shadcn@latest add https://scrollfx.pages.dev/r/hero-flow-field.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/hero-flow-field.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/hero-flow-field.json` |
+| II | **[Plotted logo cloud](https://scrollfx.pages.dev/blocks/logos-plotted)** | Two rules drawn across the page, ink then accent, and a simple mark beside each name, plotted line by line. | `npx shadcn@latest add https://scrollfx.pages.dev/r/logos-plotted.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/logos-plotted.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/logos-plotted.json` |
+| III | **[Hatched highlight](https://scrollfx.pages.dev/blocks/hatch-highlight)** | Diagonal hatching over the key phrases of a statement, as they are read. | `npx shadcn@latest add https://scrollfx.pages.dev/r/hatch-highlight.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/hatch-highlight.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/hatch-highlight.json` |
+| IV | **[Plotted chart](https://scrollfx.pages.dev/blocks/plotted-chart)** | The area under a curve, hatched in from left to right, and the curve over it; the figures count up. | `npx shadcn@latest add https://scrollfx.pages.dev/r/plotted-chart.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/plotted-chart.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/plotted-chart.json` |
+| V | **[Feature plates](https://scrollfx.pages.dev/blocks/feature-plates)** | A topographic map, a wireframe globe and a tunnel of turning squares, one per feature. | `npx shadcn@latest add https://scrollfx.pages.dev/r/feature-plates.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/feature-plates.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/feature-plates.json` |
+| VI | **[Plotted bento grid](https://scrollfx.pages.dev/blocks/bento-plotted)** | A card each: a moiré of two ring sets, a Lissajous knot, a rosette, ridgelines and a globe. | `npx shadcn@latest add https://scrollfx.pages.dev/r/bento-plotted.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/bento-plotted.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/bento-plotted.json` |
+| VII | **[Steps on a route](https://scrollfx.pages.dev/blocks/steps-route)** | Numbered stops a pen rings in turn, joined by a wandering line that ends on a cross. | `npx shadcn@latest add https://scrollfx.pages.dev/r/steps-route.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/steps-route.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/steps-route.json` |
+| VIII | **[Plotted stats](https://scrollfx.pages.dev/blocks/stats-plotted)** | A gauge under each figure, ticked clockwise, with an accent band out to its share; the figures count up. | `npx shadcn@latest add https://scrollfx.pages.dev/r/stats-plotted.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/stats-plotted.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/stats-plotted.json` |
+| IX | **[Plotted changelog](https://scrollfx.pages.dev/blocks/changelog-plotted)** | A rail that inks down as you read, and a rosette per release, seeded from its version. | `npx shadcn@latest add https://scrollfx.pages.dev/r/changelog-plotted.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/changelog-plotted.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/changelog-plotted.json` |
+| X | **[Plotted pricing](https://scrollfx.pages.dev/blocks/pricing-plotted)** | Marks that grow denser with the plan, and a frame the pen goes round twice. Prices count up. | `npx shadcn@latest add https://scrollfx.pages.dev/r/pricing-plotted.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/pricing-plotted.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/pricing-plotted.json` |
+| XI | **[Plotted testimonials](https://scrollfx.pages.dev/blocks/testimonials-plotted)** | Quotes on sheets, each stamped with a spiral seeded from the person's name, wound from the rim inward. | `npx shadcn@latest add https://scrollfx.pages.dev/r/testimonials-plotted.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/testimonials-plotted.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/testimonials-plotted.json` |
+| XII | **[Team with fingerprints](https://scrollfx.pages.dev/blocks/team-plotted)** | People on sheets, each over a fingerprint seeded from their name, drawn ring by ring from the core outward. | `npx shadcn@latest add https://scrollfx.pages.dev/r/team-plotted.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/team-plotted.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/team-plotted.json` |
+| XIII | **[Plotted FAQ](https://scrollfx.pages.dev/blocks/faq-plotted)** | Questions that open in place, beside a Lissajous knot the pen traces four times over. | `npx shadcn@latest add https://scrollfx.pages.dev/r/faq-plotted.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/faq-plotted.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/faq-plotted.json` |
+| XIV | **[Starburst sign-up](https://scrollfx.pages.dev/blocks/newsletter-plotted)** | A plain HTML sign-up form beside a starburst the pen sweeps round clockwise, ray by ray. | `npx shadcn@latest add https://scrollfx.pages.dev/r/newsletter-plotted.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/newsletter-plotted.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/newsletter-plotted.json` |
+| XV | **[Harmonograph call to action](https://scrollfx.pages.dev/blocks/cta-harmonograph)** | One unbroken line, the trace of two pendulums, spiralling in beside the closing call to action. | `npx shadcn@latest add https://scrollfx.pages.dev/r/cta-harmonograph.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/cta-harmonograph.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/cta-harmonograph.json` |
+| XVI | **[Annotated features](https://scrollfx.pages.dev/blocks/features-annotated)** | Hand-drawn marks on the words that matter, each inked as it reaches the middle of the screen: an underline, a circle, a box, a highlight, a strike-through, a cross and a bracket ([svg-scroll-draw/annotate](https://www.npmjs.com/package/svg-scroll-draw), 2.34+). | `npx shadcn@latest add https://scrollfx.pages.dev/r/features-annotated.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/features-annotated.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/features-annotated.json` |
+| XVII | **[Navbar with morphing icons](https://scrollfx.pages.dev/blocks/navbar-morph)** | A mark beside the name and a rule under the bar, plotted on arrival; menu ↔ x, sun ↔ moon and chevron-down ↔ chevron-up morph as the menu, the theme and the dropdown change ([svg-scroll-draw-icons](https://www.npmjs.com/package/svg-scroll-draw-icons), 0.2+). | `npx shadcn@latest add https://scrollfx.pages.dev/r/navbar-morph.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/navbar-morph.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/navbar-morph.json` |
+| XVIII | **[Plotted footer](https://scrollfx.pages.dev/blocks/footer-plotted)** | A horizon of ridgelines plotted back to front, hidden lines removed, above the link columns. | `npx shadcn@latest add https://scrollfx.pages.dev/r/footer-plotted.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/footer-plotted.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/footer-plotted.json` |
 
 ## Components — charts
 
 Smaller pieces than the plates, to set inside your own pages. The site shows them as a set of engineering drawings,
-[scrollfx-ui.vercel.app/components](https://scrollfx-ui.vercel.app/components): each component is a sheet, plotted
+[scrollfx.pages.dev/components](https://scrollfx.pages.dev/components): each component is a sheet, plotted
 live, with its props called out round it, its variants as details in the margin (click one and the pen draws it
 again), a schedule of its props, its parts list and a title block with the install line.
 Each takes its data as props (series from a `config`, as shadcn's chart does), keeps its labels and a data table for
@@ -163,13 +163,13 @@ comes into view instead, over `duration` ms. Every chart ships in React, Vue 3 a
 
 | Component | Variants | React | Vue | Svelte |
 |---|---|---|---|---|
-| **[Line chart](https://scrollfx-ui.vercel.app/components/chart-line)** | single, multi-series, stepped (`curve`, `markers`) | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/chart-line.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/chart-line.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/chart-line.json` |
-| **[Area chart](https://scrollfx-ui.vercel.app/components/chart-area)** | single, stacked (`stacked`); each band its own hatch | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/chart-area.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/chart-area.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/chart-area.json` |
-| **[Bar chart](https://scrollfx-ui.vercel.app/components/chart-bar)** | vertical, horizontal, grouped, stacked (`orientation`, `stacked`) | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/chart-bar.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/chart-bar.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/chart-bar.json` |
-| **[Pie chart](https://scrollfx-ui.vercel.app/components/chart-pie)** | pie, donut (`variant`); wedges shaded by hatching | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/chart-pie.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/chart-pie.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/chart-pie.json` |
-| **[Radar chart](https://scrollfx-ui.vercel.app/components/chart-radar)** | one or more series, polygon or round grid (`grid`) | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/chart-radar.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/chart-radar.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/chart-radar.json` |
-| **[Scatter chart](https://scrollfx-ui.vercel.app/components/chart-scatter)** | groups as marker shapes, optional trend line (`group`, `trend`) | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/chart-scatter.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/chart-scatter.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/chart-scatter.json` |
-| **[Sparkline](https://scrollfx-ui.vercel.app/components/sparkline)** | line or hatched area, end dot (`variant`, `dot`) | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/sparkline.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/sparkline.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/sparkline.json` |
+| **[Line chart](https://scrollfx.pages.dev/components/chart-line)** | single, multi-series, stepped (`curve`, `markers`) | `npx shadcn@latest add https://scrollfx.pages.dev/r/chart-line.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/chart-line.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/chart-line.json` |
+| **[Area chart](https://scrollfx.pages.dev/components/chart-area)** | single, stacked (`stacked`); each band its own hatch | `npx shadcn@latest add https://scrollfx.pages.dev/r/chart-area.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/chart-area.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/chart-area.json` |
+| **[Bar chart](https://scrollfx.pages.dev/components/chart-bar)** | vertical, horizontal, grouped, stacked (`orientation`, `stacked`) | `npx shadcn@latest add https://scrollfx.pages.dev/r/chart-bar.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/chart-bar.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/chart-bar.json` |
+| **[Pie chart](https://scrollfx.pages.dev/components/chart-pie)** | pie, donut (`variant`); wedges shaded by hatching | `npx shadcn@latest add https://scrollfx.pages.dev/r/chart-pie.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/chart-pie.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/chart-pie.json` |
+| **[Radar chart](https://scrollfx.pages.dev/components/chart-radar)** | one or more series, polygon or round grid (`grid`) | `npx shadcn@latest add https://scrollfx.pages.dev/r/chart-radar.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/chart-radar.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/chart-radar.json` |
+| **[Scatter chart](https://scrollfx.pages.dev/components/chart-scatter)** | groups as marker shapes, optional trend line (`group`, `trend`) | `npx shadcn@latest add https://scrollfx.pages.dev/r/chart-scatter.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/chart-scatter.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/chart-scatter.json` |
+| **[Sparkline](https://scrollfx.pages.dev/components/sparkline)** | line or hatched area, end dot (`variant`, `dot`) | `npx shadcn@latest add https://scrollfx.pages.dev/r/sparkline.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/sparkline.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/sparkline.json` |
 
 ```tsx
 import { ChartBar } from '@/components/scrollfx/chart-bar';
@@ -212,16 +212,16 @@ the same variants and the same drawing, stroke for stroke.
 
 | Component | Variants | React | Vue | Svelte |
 |---|---|---|---|---|
-| **Ink highlight** — a mark on words in running text, one per line when they wrap | `underline` `double-underline` `circle` `box` `strike` `hatch-fill` | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/ink-highlight.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/ink-highlight.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/ink-highlight.json` |
-| **Ink divider** — a rule drawn across the page | `straight` `wavy` `sketchy` `dotted` `with-label` | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/ink-divider.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/ink-divider.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/ink-divider.json` |
-| **Ink frame** — a border drawn round any children | `rect` `rounded` `double` `corner-marks` | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/ink-frame.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/ink-frame.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/ink-frame.json` |
-| **Ink progress** — a value plotted as it is reached | `bar` `ring` `gauge` | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/ink-progress.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/ink-progress.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/ink-progress.json` |
-| **Ink stamp** — a plotted stamp round a word or two | `circle` `rectangle` `seal` | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/ink-stamp.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/ink-stamp.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/ink-stamp.json` |
-| **Ink signature** — a name written stroke by stroke in Hershey's script, or your own paths | name, or `paths` | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/ink-signature.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/ink-signature.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/ink-signature.json` |
-| **Ink arrow** — a hand-drawn arrow pointing at something | `straight` `curved` `looped` | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/ink-arrow.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/ink-arrow.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/ink-arrow.json` |
-| **Ink annotation** — a note handwritten in the margin as you scroll (svg-scroll-draw/write, 2.31+), then a pointer to what it is about | `pointer`: `arrow` `bracket` `circle` `underline` `none`; `side`; `font`: `script` `roman` `italic` | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/ink-annotation.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/ink-annotation.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/ink-annotation.json` |
-| **Ink route** — a route plotted on a small map sheet as you scroll: a pen, plane or pin rides it, turned to its direction, and each stop is written beside it as the marker passes (svg-scroll-draw/follow, 2.32+) | `marker`: `pen` `plane` `pin` or your own; `stops`; `path` or `seed` | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/ink-route.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/ink-route.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/ink-route.json` |
-| **Ink morph** — a plotted icon that morphs into another as you scroll (svg-scroll-draw/morph, 2.32+), or into any path | `from` `to`: `menu→close` `play→pause` `circle→check` `sun→moon` `plus→minus`, or path data; `pen`; `trigger` | `npx shadcn@latest add https://scrollfx-ui.vercel.app/r/ink-morph.json` | `npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/ink-morph.json` | `npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/ink-morph.json` |
+| **Ink highlight** — a mark on words in running text, one per line when they wrap | `underline` `double-underline` `circle` `box` `strike` `hatch-fill` | `npx shadcn@latest add https://scrollfx.pages.dev/r/ink-highlight.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/ink-highlight.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/ink-highlight.json` |
+| **Ink divider** — a rule drawn across the page | `straight` `wavy` `sketchy` `dotted` `with-label` | `npx shadcn@latest add https://scrollfx.pages.dev/r/ink-divider.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/ink-divider.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/ink-divider.json` |
+| **Ink frame** — a border drawn round any children | `rect` `rounded` `double` `corner-marks` | `npx shadcn@latest add https://scrollfx.pages.dev/r/ink-frame.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/ink-frame.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/ink-frame.json` |
+| **Ink progress** — a value plotted as it is reached | `bar` `ring` `gauge` | `npx shadcn@latest add https://scrollfx.pages.dev/r/ink-progress.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/ink-progress.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/ink-progress.json` |
+| **Ink stamp** — a plotted stamp round a word or two | `circle` `rectangle` `seal` | `npx shadcn@latest add https://scrollfx.pages.dev/r/ink-stamp.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/ink-stamp.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/ink-stamp.json` |
+| **Ink signature** — a name written stroke by stroke in Hershey's script, or your own paths | name, or `paths` | `npx shadcn@latest add https://scrollfx.pages.dev/r/ink-signature.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/ink-signature.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/ink-signature.json` |
+| **Ink arrow** — a hand-drawn arrow pointing at something | `straight` `curved` `looped` | `npx shadcn@latest add https://scrollfx.pages.dev/r/ink-arrow.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/ink-arrow.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/ink-arrow.json` |
+| **Ink annotation** — a note handwritten in the margin as you scroll (svg-scroll-draw/write, 2.31+), then a pointer to what it is about | `pointer`: `arrow` `bracket` `circle` `underline` `none`; `side`; `font`: `script` `roman` `italic` | `npx shadcn@latest add https://scrollfx.pages.dev/r/ink-annotation.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/ink-annotation.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/ink-annotation.json` |
+| **Ink route** — a route plotted on a small map sheet as you scroll: a pen, plane or pin rides it, turned to its direction, and each stop is written beside it as the marker passes (svg-scroll-draw/follow, 2.32+) | `marker`: `pen` `plane` `pin` or your own; `stops`; `path` or `seed` | `npx shadcn@latest add https://scrollfx.pages.dev/r/ink-route.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/ink-route.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/ink-route.json` |
+| **Ink morph** — a plotted icon that morphs into another as you scroll (svg-scroll-draw/morph, 2.32+), or into any path | `from` `to`: `menu→close` `play→pause` `circle→check` `sun→moon` `plus→minus`, or path data; `pen`; `trigger` | `npx shadcn@latest add https://scrollfx.pages.dev/r/ink-morph.json` | `npx shadcn-vue@latest add https://scrollfx.pages.dev/r/vue/ink-morph.json` | `npx shadcn-svelte@latest add https://scrollfx.pages.dev/r/svelte/ink-morph.json` |
 
 ```vue
 <script setup lang="ts">
@@ -258,6 +258,7 @@ actions as they are) and `lib/plotter.ts`. Svelte components land in `$lib/compo
 npm install
 npm run dev     # http://localhost:4400
 npm run build   # the shadcn registry (public/r) and the site
+npm run build:static  # the same site as plain files in out/, for Cloudflare Pages
 npm run check   # every block and every component sheet, scrolled in Chromium
 npm run check:vue     # every Vue block and component (each variant), compiled and scrolled in Chromium
 npm run check:svelte  # every Svelte block and component, the same way
@@ -288,6 +289,11 @@ are in `registry/framework-examples/<name>.json`: `{ "variants": [{ "name": "def
 variant named as its React example, its props as JSON (`"text"` fills the default slot or `children`; a variant
 with `"trigger": "view"` is checked for finishing on arrival). Each sheet lets the reader pick React, Vue or Svelte
 for its install line, usage, source and parts list.
+
+## From the same maker
+
+- [svg-scroll-draw](https://svg-scroll-draw.pages.dev): the scroll animation library that draws every plate here.
+- [Human Ink](https://human-ink.pages.dev): hand-drawn circles, arrows and notes for any page, with a skill for coding agents.
 
 ## License
 

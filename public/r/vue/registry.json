@@ -1,7 +1,7 @@
 {
   "$schema": "https://shadcn-vue.com/schema/registry.json",
   "name": "scrollfx",
-  "homepage": "https://scrollfx-ui.vercel.app",
+  "homepage": "https://scrollfx.pages.dev",
   "items": [
     {
       "name": "plotter",
@@ -24,7 +24,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json"
       ],
       "files": [
         {
@@ -46,7 +46,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json"
       ],
       "files": [
         {
@@ -65,8 +65,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/vue/ink-divider.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json",
+        "https://scrollfx.pages.dev/r/vue/ink-divider.json"
       ],
       "files": [
         {
@@ -85,8 +85,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/vue/ink-highlight.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json",
+        "https://scrollfx.pages.dev/r/vue/ink-highlight.json"
       ],
       "files": [
         {
@@ -105,8 +105,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/vue/chart-area.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json",
+        "https://scrollfx.pages.dev/r/vue/chart-area.json"
       ],
       "files": [
         {
@@ -125,7 +125,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json"
       ],
       "files": [
         {
@@ -144,7 +144,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json"
       ],
       "files": [
         {
@@ -163,7 +163,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json"
       ],
       "files": [
         {
@@ -182,8 +182,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/vue/ink-progress.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json",
+        "https://scrollfx.pages.dev/r/vue/ink-progress.json"
       ],
       "files": [
         {
@@ -202,7 +202,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json"
       ],
       "files": [
         {
@@ -221,8 +221,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/vue/ink-frame.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json",
+        "https://scrollfx.pages.dev/r/vue/ink-frame.json"
       ],
       "files": [
         {
@@ -241,7 +241,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json"
       ],
       "files": [
         {
@@ -260,7 +260,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json"
       ],
       "files": [
         {
@@ -279,7 +279,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json"
       ],
       "files": [
         {
@@ -298,7 +298,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json"
       ],
       "files": [
         {
@@ -317,7 +317,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json"
       ],
       "files": [
         {
@@ -336,7 +336,7 @@
         "svg-scroll-draw@^2.34.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json"
       ],
       "files": [
         {
@@ -356,8 +356,8 @@
         "svg-scroll-draw-icons@^0.2.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/vue/ink-divider.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json",
+        "https://scrollfx.pages.dev/r/vue/ink-divider.json"
       ],
       "files": [
         {
@@ -376,7 +376,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json"
       ],
       "files": [
         {
@@ -395,8 +395,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/vue/chart.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json",
+        "https://scrollfx.pages.dev/r/vue/chart.json"
       ],
       "files": [
         {
@@ -415,8 +415,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/vue/chart.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json",
+        "https://scrollfx.pages.dev/r/vue/chart.json"
       ],
       "files": [
         {
@@ -435,8 +435,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/vue/chart.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json",
+        "https://scrollfx.pages.dev/r/vue/chart.json"
       ],
       "files": [
         {
@@ -455,8 +455,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/vue/chart.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json",
+        "https://scrollfx.pages.dev/r/vue/chart.json"
       ],
       "files": [
         {
@@ -475,8 +475,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/vue/chart.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json",
+        "https://scrollfx.pages.dev/r/vue/chart.json"
       ],
       "files": [
         {
@@ -495,8 +495,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/vue/chart.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json",
+        "https://scrollfx.pages.dev/r/vue/chart.json"
       ],
       "files": [
         {
@@ -515,8 +515,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/vue/chart.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json",
+        "https://scrollfx.pages.dev/r/vue/chart.json"
       ],
       "files": [
         {
@@ -535,7 +535,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json"
       ],
       "files": [
         {
@@ -557,8 +557,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/vue/ink.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json",
+        "https://scrollfx.pages.dev/r/vue/ink.json"
       ],
       "files": [
         {
@@ -577,8 +577,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/vue/ink.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json",
+        "https://scrollfx.pages.dev/r/vue/ink.json"
       ],
       "files": [
         {
@@ -597,8 +597,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/vue/ink.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json",
+        "https://scrollfx.pages.dev/r/vue/ink.json"
       ],
       "files": [
         {
@@ -617,8 +617,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/vue/ink.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json",
+        "https://scrollfx.pages.dev/r/vue/ink.json"
       ],
       "files": [
         {
@@ -637,8 +637,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/vue/ink.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json",
+        "https://scrollfx.pages.dev/r/vue/ink.json"
       ],
       "files": [
         {
@@ -657,8 +657,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/vue/ink.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json",
+        "https://scrollfx.pages.dev/r/vue/ink.json"
       ],
       "files": [
         {
@@ -677,8 +677,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/vue/ink.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json",
+        "https://scrollfx.pages.dev/r/vue/ink.json"
       ],
       "files": [
         {
@@ -697,8 +697,8 @@
         "svg-scroll-draw@^2.31.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/vue/ink.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json",
+        "https://scrollfx.pages.dev/r/vue/ink.json"
       ],
       "files": [
         {
@@ -716,9 +716,9 @@
         "svg-scroll-draw@^2.31.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/vue/ink.json",
-        "https://scrollfx-ui.vercel.app/r/vue/annotation.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json",
+        "https://scrollfx.pages.dev/r/vue/ink.json",
+        "https://scrollfx.pages.dev/r/vue/annotation.json"
       ],
       "files": [
         {
@@ -737,7 +737,7 @@
         "svg-scroll-draw@^2.32.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json"
       ],
       "files": [
         {
@@ -755,8 +755,8 @@
         "svg-scroll-draw@^2.32.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/vue/route.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json",
+        "https://scrollfx.pages.dev/r/vue/route.json"
       ],
       "files": [
         {
@@ -787,8 +787,8 @@
         "svg-scroll-draw@^2.32.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/vue/icon-paths.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json",
+        "https://scrollfx.pages.dev/r/vue/icon-paths.json"
       ],
       "files": [
         {
@@ -806,9 +806,9 @@
         "svg-scroll-draw@^2.32.0"
       ],
       "registryDependencies": [
-        "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
-        "https://scrollfx-ui.vercel.app/r/vue/icon-paths.json",
-        "https://scrollfx-ui.vercel.app/r/vue/morph.json"
+        "https://scrollfx.pages.dev/r/vue/plotter.json",
+        "https://scrollfx.pages.dev/r/vue/icon-paths.json",
+        "https://scrollfx.pages.dev/r/vue/morph.json"
       ],
       "files": [
         {

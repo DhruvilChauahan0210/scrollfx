@@ -8,8 +8,8 @@
     "svg-scroll-draw@^2.29.0"
   ],
   "registryDependencies": [
-    "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
-    "https://scrollfx-ui.vercel.app/r/vue/ink-divider.json"
+    "https://scrollfx.pages.dev/r/vue/plotter.json",
+    "https://scrollfx.pages.dev/r/vue/ink-divider.json"
   ],
   "files": [
     {
