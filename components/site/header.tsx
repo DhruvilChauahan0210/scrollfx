@@ -50,7 +50,7 @@ export function Footer() {
       }
       columns={[
         { title: 'Folio', links: [{ label: 'Plates', href: '/#plates' }, { label: 'Components', href: '/components' }, { label: 'Registry', href: '/r/registry.json' }, { label: 'Source', href: REPO }] },
-        { title: 'Library', links: [{ label: 'svg-scroll-draw', href: LIB }, { label: 'Docs', href: `${LIB}/docs` }, { label: 'npm', href: 'https://www.npmjs.com/package/svg-scroll-draw' }, { label: 'Human Ink', href: 'https://human-ink.pages.dev' }] },
+        { title: 'Library', links: [{ label: 'svg-scroll-draw', href: LIB }, { label: 'Docs', href: `${LIB}/docs` }, { label: 'npm', href: 'https://www.npmjs.com/package/svg-scroll-draw' }, { label: 'Human Ink', href: 'https://human-ink-ui.vercel.app' }] },
         { title: 'Colophon', links: [{ label: 'Set in Fraunces', href: 'https://fonts.google.com/specimen/Fraunces' }, { label: 'and Geist', href: 'https://vercel.com/font' }, { label: 'MIT licence', href: `${REPO}/blob/main/LICENSE` }] },
       ]}
       legal="MIT · Drawings generated from fixed seeds"
