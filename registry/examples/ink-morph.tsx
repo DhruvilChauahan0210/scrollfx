@@ -6,7 +6,7 @@ import type { Example } from './types';
 const Frames = ({ from }: { from: string }) => {
   const { at } = plotIcon({ from });
   return (
-    <ol aria-hidden className="mt-10 flex justify-center gap-6">
+    <ol aria-hidden className="mt-10 flex flex-wrap justify-center gap-6">
       {[0, 0.25, 0.5, 0.75, 1].map((t) => (
         <li key={t} className="text-center">
           <svg viewBox="0 0 24 24" width={52} height={52} fill="none" stroke="currentColor" strokeWidth={0.55} strokeLinecap="round" strokeLinejoin="round" className="text-muted-foreground">

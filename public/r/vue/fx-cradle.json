@@ -3,7 +3,14 @@
   "name": "fx-cradle",
   "type": "registry:component",
   "title": "Newton’s cradle",
-  "description": "The hit goes straight through the middle. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A Newton’s cradle: the ball at one end swings in, the three in the middle stay still, and the one at the other end swings out. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "machines"
+  ],
+  "docs": "import PenEffect from '@/components/scrollfx/PenEffect.vue'; import { cradle } from '@/components/scrollfx/fx/cradle'; then <PenEffect :effect=\"cradle\" />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/cradle",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/vue/pen-effect.json"
   ],

@@ -3,7 +3,14 @@
   "name": "fx-orrery",
   "type": "registry:component",
   "title": "Orrery",
-  "description": "Six years, four, three and one, all on brass arms. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "An orrery: a brass model of the sun with four planets on arms, on a turned stand. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "sky"
+  ],
+  "docs": "import PenEffect from '@/components/scrollfx/PenEffect.vue'; import { orrery } from '@/components/scrollfx/fx/orrery'; then <PenEffect :effect=\"orrery\" />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/orrery",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/vue/pen-effect.json"
   ],

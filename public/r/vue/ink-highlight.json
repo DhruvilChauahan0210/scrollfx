@@ -4,6 +4,12 @@
   "type": "registry:ui",
   "title": "Ink highlight",
   "description": "A mark a pen makes on words in running text: underline, double underline, circle, box, strike or hatch fill. Inline in a paragraph, one mark per line when the words wrap.",
+  "categories": [
+    "ink",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import InkHighlight from '@/components/scrollfx/InkHighlight.vue'. Props and examples: https://scrollfx-ui.vercel.app/components/ink-highlight",
   "dependencies": [
     "svg-scroll-draw@^2.29.0"
   ],

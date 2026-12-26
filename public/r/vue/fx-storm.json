@@ -3,7 +3,14 @@
   "name": "fx-storm",
   "type": "registry:component",
   "title": "Thunderstorm",
-  "description": "Count the seconds until the next one. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A thundercloud raining on flat ground, with lightning in the second pen. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "sky"
+  ],
+  "docs": "import PenEffect from '@/components/scrollfx/PenEffect.vue'; import { storm } from '@/components/scrollfx/fx/storm'; then <PenEffect :effect=\"storm\" />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/storm",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/vue/pen-effect.json"
   ],

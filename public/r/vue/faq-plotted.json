@@ -4,6 +4,13 @@
   "type": "registry:block",
   "title": "Plotted FAQ",
   "description": "Questions that open in place with the browser's own disclosure, beside a plate where a pen draws a Lissajous knot.",
+  "categories": [
+    "landing-page",
+    "faq",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import FaqPlotted from '@/components/scrollfx/FaqPlotted.vue'. Preview and code: https://scrollfx-ui.vercel.app/blocks/faq-plotted",
   "dependencies": [
     "svg-scroll-draw@^2.29.0"
   ],

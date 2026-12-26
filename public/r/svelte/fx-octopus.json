@@ -3,7 +3,14 @@
   "name": "fx-octopus",
   "type": "registry:component",
   "title": "Octopus",
-  "description": "Eight arms, and no two of them agree. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "An octopus hanging in the water with its eight arms curling, each to its own rhythm. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "water"
+  ],
+  "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { octopus } from '$lib/components/scrollfx/fx/octopus'; then <PenEffect effect={octopus} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/octopus",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
   ],

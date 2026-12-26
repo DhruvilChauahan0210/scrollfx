@@ -21,5 +21,11 @@
   "meta": {
     "family": "Ink"
   },
+  "docs": "import { InkRoute } from '@/components/scrollfx/ink-route'. Props and examples: https://scrollfx-ui.vercel.app/components/ink-route",
+  "categories": [
+    "ink",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:ui"
 }

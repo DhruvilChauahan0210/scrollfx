@@ -4,6 +4,13 @@
   "type": "registry:block",
   "title": "Plotted testimonials",
   "description": "Quotes on sheets, each stamped with a spiral a pen winds from the rim inward, seeded from the person's name, with their initials in its eye.",
+  "categories": [
+    "landing-page",
+    "testimonials",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import TestimonialsPlotted from '$lib/components/scrollfx/TestimonialsPlotted.svelte'. Preview and code: https://scrollfx-ui.vercel.app/blocks/testimonials-plotted",
   "dependencies": [
     "svg-scroll-draw@^2.29.0"
   ],

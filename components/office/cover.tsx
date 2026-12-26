@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import { COMPONENTS } from '@/lib/components';
 import { REV, TOTAL, sheetNo } from '@/lib/office';
+import { NewProject } from '@/components/site/new-project';
 import { SITE_URL } from '@/lib/site';
 import { SHEETS } from '@/registry/sheets';
+import { ByName } from './by-name';
 import { Frame } from './frame';
 import { PENS } from './pens';
 
@@ -102,8 +104,9 @@ export function Cover() {
               <code className="mt-1.5 block font-mono text-[11px] leading-[1.55]">
                 <span className="text-muted-foreground">npx shadcn@latest add</span>
                 <br />
-                <span className="break-all">{SITE_URL}/r/&lt;drawing no.&gt;.json</span>
+                <span className="break-all">{SITE_URL}/r/chart-line.json</span>
               </code>
+              <span className="mt-1.5 block text-[12px] leading-snug text-muted-foreground">For another sheet, put its name in place of <code className="font-mono text-[11px]">chart-line</code>: each is beside its title in the list. <NewProject fw="react" /></span>
             </div>
             <div className={`${cell} flex items-end justify-between gap-4 border-b py-3`}>
               <span>
@@ -130,6 +133,7 @@ export function Cover() {
           </div>
         </div>
       </div>
+      <ByName />
     </Frame>
   );
 }

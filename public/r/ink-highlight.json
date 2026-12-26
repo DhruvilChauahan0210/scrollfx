@@ -18,5 +18,11 @@
       "target": "components/scrollfx/ink-highlight.tsx"
     }
   ],
+  "docs": "import { InkHighlight } from '@/components/scrollfx/ink-highlight'. Props and examples: https://scrollfx-ui.vercel.app/components/ink-highlight",
+  "categories": [
+    "ink",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:ui"
 }

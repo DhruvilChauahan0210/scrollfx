@@ -3,7 +3,14 @@
   "name": "fx-whale",
   "type": "registry:component",
   "title": "Whale",
-  "description": "Twelve small fish hope it is going their way. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A whale swimming just under the surface with a dozen small fish keeping up below it. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "water"
+  ],
+  "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { whale } from '$lib/components/scrollfx/fx/whale'; then <PenEffect effect={whale} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/whale",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
   ],

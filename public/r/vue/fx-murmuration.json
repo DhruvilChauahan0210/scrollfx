@@ -3,7 +3,14 @@
   "name": "fx-murmuration",
   "type": "registry:component",
   "title": "Starlings",
-  "description": "Six hundred birds and no leader. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "Six hundred starlings flying as one flock over reeds and a low sun. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "nature"
+  ],
+  "docs": "import PenEffect from '@/components/scrollfx/PenEffect.vue'; import { murmuration } from '@/components/scrollfx/fx/murmuration'; then <PenEffect :effect=\"murmuration\" />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/murmuration",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/vue/pen-effect.json"
   ],

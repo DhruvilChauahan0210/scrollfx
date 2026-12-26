@@ -4,6 +4,13 @@
   "type": "registry:block",
   "title": "Hatched highlight",
   "description": "A large statement whose key phrases a pen hatches over as they are read, like a proof marked up by hand.",
+  "categories": [
+    "landing-page",
+    "text",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import HatchHighlight from '@/components/scrollfx/HatchHighlight.vue'. Preview and code: https://scrollfx-ui.vercel.app/blocks/hatch-highlight",
   "dependencies": [
     "svg-scroll-draw@^2.29.0"
   ],

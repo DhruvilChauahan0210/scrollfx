@@ -20,5 +20,12 @@
     "motion": "Scroll to the end: the horizon is plotted, back to front.",
     "tall": false
   },
+  "docs": "import { FooterPlotted } from '@/components/footer-plotted'. Preview and code: https://scrollfx-ui.vercel.app/blocks/footer-plotted",
+  "categories": [
+    "landing-page",
+    "footer",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:block"
 }

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "fx-eclipse",
   "title": "Total eclipse",
-  "description": "Lunchtime, with a short night in the middle. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A total eclipse of the sun, watched by a row of people on a hill. An animated line drawing that loops, or turns with the scroll.",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/pen-effect.json"
   ],
@@ -13,6 +13,13 @@
       "type": "registry:component",
       "target": "components/scrollfx/fx/eclipse.ts"
     }
+  ],
+  "docs": "import { PenEffect } from '@/components/scrollfx/pen-effect'; import { eclipse } from '@/components/scrollfx/fx/eclipse'; then <PenEffect effect={eclipse} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/eclipse",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "sky"
   ],
   "type": "registry:component"
 }

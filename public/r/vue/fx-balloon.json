@@ -3,7 +3,14 @@
   "name": "fx-balloon",
   "type": "registry:component",
   "title": "Hot-air balloon",
-  "description": "Turns slowly, and coughs now and then. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A striped hot-air balloon with two people in the basket, turning slowly as clouds and birds go by. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "sky"
+  ],
+  "docs": "import PenEffect from '@/components/scrollfx/PenEffect.vue'; import { balloon } from '@/components/scrollfx/fx/balloon'; then <PenEffect :effect=\"balloon\" />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/balloon",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/vue/pen-effect.json"
   ],

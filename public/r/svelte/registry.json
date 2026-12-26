@@ -42,6 +42,13 @@
       "type": "registry:block",
       "title": "Hero, flow field",
       "description": "A hero beside a print: a round flow field of several hundred strokes, plotted top to bottom on arrival, with a live stroke count.",
+      "categories": [
+        "landing-page",
+        "hero",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import HeroFlowField from '$lib/components/scrollfx/HeroFlowField.svelte'. Preview and code: https://scrollfx-ui.vercel.app/blocks/hero-flow-field",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -60,6 +67,13 @@
       "type": "registry:block",
       "title": "Plotted logo cloud",
       "description": "A logo cloud between two rules a pen draws across the page, each name beside a simple mark it plots line by line: rings, a hatched disc, triangles, waves, a ruled square, a burst.",
+      "categories": [
+        "landing-page",
+        "logo-cloud",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import LogosPlotted from '$lib/components/scrollfx/LogosPlotted.svelte'. Preview and code: https://scrollfx-ui.vercel.app/blocks/logos-plotted",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -79,6 +93,13 @@
       "type": "registry:block",
       "title": "Hatched highlight",
       "description": "A large statement whose key phrases a pen hatches over as they are read, like a proof marked up by hand.",
+      "categories": [
+        "landing-page",
+        "text",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import HatchHighlight from '$lib/components/scrollfx/HatchHighlight.svelte'. Preview and code: https://scrollfx-ui.vercel.app/blocks/hatch-highlight",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -98,6 +119,13 @@
       "type": "registry:block",
       "title": "Plotted chart",
       "description": "Figures that count up beside an area chart a pen plots as you scroll: hatched in from left to right, the curve drawn over it.",
+      "categories": [
+        "landing-page",
+        "charts",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import PlottedChart from '$lib/components/scrollfx/PlottedChart.svelte'. Preview and code: https://scrollfx-ui.vercel.app/blocks/plotted-chart",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -117,6 +145,13 @@
       "type": "registry:block",
       "title": "Feature plates",
       "description": "Features beside plates a pen draws as you reach them: a topographic map, a wireframe globe, a tunnel of turning squares.",
+      "categories": [
+        "landing-page",
+        "features",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import FeaturePlates from '$lib/components/scrollfx/FeaturePlates.svelte'. Preview and code: https://scrollfx-ui.vercel.app/blocks/feature-plates",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -135,6 +170,13 @@
       "type": "registry:block",
       "title": "Plotted bento grid",
       "description": "A bento grid of cards in mixed sizes, each with a drawing of its own: a moiré of two ring sets, a Lissajous knot, a rosette, ridgelines and a globe.",
+      "categories": [
+        "landing-page",
+        "bento",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import BentoPlotted from '$lib/components/scrollfx/BentoPlotted.svelte'. Preview and code: https://scrollfx-ui.vercel.app/blocks/bento-plotted",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -153,6 +195,13 @@
       "type": "registry:block",
       "title": "Steps on a route",
       "description": "How it works as a route on a map: numbered stops a pen rings in turn, joined by a line that wanders from one to the next and ends on a cross.",
+      "categories": [
+        "landing-page",
+        "how-it-works",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import StepsRoute from '$lib/components/scrollfx/StepsRoute.svelte'. Preview and code: https://scrollfx-ui.vercel.app/blocks/steps-route",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -171,6 +220,13 @@
       "type": "registry:block",
       "title": "Plotted stats",
       "description": "Figures that count up, each over a gauge a pen plots tick by tick, with an accent band out to the figure's share of the dial and a needle pointing at it.",
+      "categories": [
+        "landing-page",
+        "stats",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import StatsPlotted from '$lib/components/scrollfx/StatsPlotted.svelte'. Preview and code: https://scrollfx-ui.vercel.app/blocks/stats-plotted",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -190,6 +246,13 @@
       "type": "registry:block",
       "title": "Plotted changelog",
       "description": "Releases down a rail that inks itself as you read, each stamped with a rosette drawn from its version number.",
+      "categories": [
+        "landing-page",
+        "changelog",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import ChangelogPlotted from '$lib/components/scrollfx/ChangelogPlotted.svelte'. Preview and code: https://scrollfx-ui.vercel.app/blocks/changelog-plotted",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -208,6 +271,13 @@
       "type": "registry:block",
       "title": "Plotted pricing",
       "description": "Plans headed by marks that grow denser with the plan, the recommended one framed by a pen that goes round it twice, and prices that count.",
+      "categories": [
+        "landing-page",
+        "pricing",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import PricingPlotted from '$lib/components/scrollfx/PricingPlotted.svelte'. Preview and code: https://scrollfx-ui.vercel.app/blocks/pricing-plotted",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -227,6 +297,13 @@
       "type": "registry:block",
       "title": "Plotted testimonials",
       "description": "Quotes on sheets, each stamped with a spiral a pen winds from the rim inward, seeded from the person's name, with their initials in its eye.",
+      "categories": [
+        "landing-page",
+        "testimonials",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import TestimonialsPlotted from '$lib/components/scrollfx/TestimonialsPlotted.svelte'. Preview and code: https://scrollfx-ui.vercel.app/blocks/testimonials-plotted",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -245,6 +322,13 @@
       "type": "registry:block",
       "title": "Team with fingerprints",
       "description": "The people behind the product, each over a fingerprint seeded from their name, drawn ring by ring from the core outward.",
+      "categories": [
+        "landing-page",
+        "team",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import TeamPlotted from '$lib/components/scrollfx/TeamPlotted.svelte'. Preview and code: https://scrollfx-ui.vercel.app/blocks/team-plotted",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -263,6 +347,13 @@
       "type": "registry:block",
       "title": "Plotted FAQ",
       "description": "Questions that open in place with the browser's own disclosure, beside a plate where a pen draws a Lissajous knot.",
+      "categories": [
+        "landing-page",
+        "faq",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import FaqPlotted from '$lib/components/scrollfx/FaqPlotted.svelte'. Preview and code: https://scrollfx-ui.vercel.app/blocks/faq-plotted",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -281,6 +372,13 @@
       "type": "registry:block",
       "title": "Starburst sign-up",
       "description": "A newsletter sign-up beside a starburst a pen draws ray by ray, clockwise from the top, with every twelfth ray in the accent colour.",
+      "categories": [
+        "landing-page",
+        "newsletter",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import NewsletterPlotted from '$lib/components/scrollfx/NewsletterPlotted.svelte'. Preview and code: https://scrollfx-ui.vercel.app/blocks/newsletter-plotted",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -299,6 +397,13 @@
       "type": "registry:block",
       "title": "Harmonograph call to action",
       "description": "The closing call to action beside a harmonograph: one unbroken line, the trace of two pendulums, drawn as the section arrives.",
+      "categories": [
+        "landing-page",
+        "cta",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import CtaHarmonograph from '$lib/components/scrollfx/CtaHarmonograph.svelte'. Preview and code: https://scrollfx-ui.vercel.app/blocks/cta-harmonograph",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -317,6 +422,13 @@
       "type": "registry:block",
       "title": "Annotated features",
       "description": "Features marked up by hand as they are read: a phrase underlined, one circled, one boxed, one highlighted, one struck through and one crossed off, and what every plan includes bracketed in the margin. The marks are svg-scroll-draw/annotate's, seeded, inked as their words reach the middle of the screen.",
+      "categories": [
+        "landing-page",
+        "features",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import FeaturesAnnotated from '$lib/components/scrollfx/FeaturesAnnotated.svelte'. Preview and code: https://scrollfx-ui.vercel.app/blocks/features-annotated",
       "dependencies": [
         "svg-scroll-draw@^2.34.0"
       ],
@@ -335,6 +447,12 @@
       "type": "registry:block",
       "title": "Navbar with morphing icons",
       "description": "A site header whose icons morph instead of swapping: the menu icon turns into a close as the phone menu opens, the theme toggle's sun into a moon, a dropdown's chevron over as it opens. Lucide icons from svg-scroll-draw-icons; the mark and the rule under the bar are plotted on arrival.",
+      "categories": [
+        "landing-page",
+        "navbar",
+        "animated-svg"
+      ],
+      "docs": "import NavbarMorph from '$lib/components/scrollfx/NavbarMorph.svelte'. Preview and code: https://scrollfx-ui.vercel.app/blocks/navbar-morph",
       "dependencies": [
         "svg-scroll-draw@^2.34.0",
         "svg-scroll-draw-icons@^0.2.0"
@@ -355,6 +473,13 @@
       "type": "registry:block",
       "title": "Plotted footer",
       "description": "A footer under a horizon of ridgelines a pen plots back to front as it comes into view, with link columns and a closing line below.",
+      "categories": [
+        "landing-page",
+        "footer",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import FooterPlotted from '$lib/components/scrollfx/FooterPlotted.svelte'. Preview and code: https://scrollfx-ui.vercel.app/blocks/footer-plotted",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -372,7 +497,13 @@
       "name": "chart-line",
       "type": "registry:ui",
       "title": "Line chart",
-      "description": "A line chart a pen plots as you scroll: gridlines, then each series left to right, the first in the accent, then a marker on every point. One series or several; smooth, straight or stepped.",
+      "description": "A line chart a pen plots as you scroll: gridlines, then each series left to right, the first in the accent. One series or several; smooth, straight or stepped; with or without a marker on every point.",
+      "categories": [
+        "charts",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import ChartLine from '$lib/components/scrollfx/ChartLine.svelte'. Props and examples: https://scrollfx-ui.vercel.app/components/chart-line",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -392,6 +523,12 @@
       "type": "registry:ui",
       "title": "Area chart",
       "description": "An area chart hatched in stroke by stroke under its curve, then the curve drawn over it in the accent. One series, or several stacked, each with its own hatch.",
+      "categories": [
+        "charts",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import ChartArea from '$lib/components/scrollfx/ChartArea.svelte'. Props and examples: https://scrollfx-ui.vercel.app/components/chart-area",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -411,6 +548,12 @@
       "type": "registry:ui",
       "title": "Bar chart",
       "description": "Hatched bars, outlined by the pen as you scroll. Vertical or horizontal, one series, grouped side by side, or stacked.",
+      "categories": [
+        "charts",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import ChartBar from '$lib/components/scrollfx/ChartBar.svelte'. Props and examples: https://scrollfx-ui.vercel.app/components/chart-bar",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -430,6 +573,12 @@
       "type": "registry:ui",
       "title": "Pie chart",
       "description": "A pie or donut whose wedges are shaded by hatching of different angles and densities, the way a plotter shades without colour, then outlined.",
+      "categories": [
+        "charts",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import ChartPie from '$lib/components/scrollfx/ChartPie.svelte'. Props and examples: https://scrollfx-ui.vercel.app/components/chart-pie",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -449,6 +598,12 @@
       "type": "registry:ui",
       "title": "Radar chart",
       "description": "A radar chart: rings and spokes, then each series' shape hatched in and outlined, the first in the accent.",
+      "categories": [
+        "charts",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import ChartRadar from '$lib/components/scrollfx/ChartRadar.svelte'. Props and examples: https://scrollfx-ui.vercel.app/components/chart-radar",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -468,6 +623,12 @@
       "type": "registry:ui",
       "title": "Scatter chart",
       "description": "Points plotted left to right as small marks, one shape per series, with an optional fitted trend line drawn last.",
+      "categories": [
+        "charts",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import ChartScatter from '$lib/components/scrollfx/ChartScatter.svelte'. Props and examples: https://scrollfx-ui.vercel.app/components/chart-scatter",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -487,6 +648,12 @@
       "type": "registry:ui",
       "title": "Sparkline",
       "description": "A tiny inline line for tables and stat cards, drawn as it reaches the middle of the screen, with an optional hatched area and an end dot.",
+      "categories": [
+        "charts",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import Sparkline from '$lib/components/scrollfx/Sparkline.svelte'. Props and examples: https://scrollfx-ui.vercel.app/components/sparkline",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -524,6 +691,12 @@
       "type": "registry:ui",
       "title": "Ink highlight",
       "description": "A mark a pen makes on words in running text: underline, double underline, circle, box, strike or hatch fill. Inline in a paragraph, one mark per line when the words wrap.",
+      "categories": [
+        "ink",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import InkHighlight from '$lib/components/scrollfx/InkHighlight.svelte'. Props and examples: https://scrollfx-ui.vercel.app/components/ink-highlight",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -543,6 +716,12 @@
       "type": "registry:ui",
       "title": "Ink divider",
       "description": "A rule a pen draws across the page: straight, wavy, sketchy (ink then accent), dotted, or two rules drawn outward from a label.",
+      "categories": [
+        "ink",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import InkDivider from '$lib/components/scrollfx/InkDivider.svelte'. Props and examples: https://scrollfx-ui.vercel.app/components/ink-divider",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -562,6 +741,12 @@
       "type": "registry:ui",
       "title": "Ink frame",
       "description": "A border a pen draws round any children: rect or rounded (twice round, ink then accent), double, or crop marks at the corners.",
+      "categories": [
+        "ink",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import InkFrame from '$lib/components/scrollfx/InkFrame.svelte'. Props and examples: https://scrollfx-ui.vercel.app/components/ink-frame",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -581,6 +766,12 @@
       "type": "registry:ui",
       "title": "Ink progress",
       "description": "A value plotted as it is reached: a bar hatched in to the value, a ring with an accent band, or a ticked gauge with a needle. role=\"progressbar\".",
+      "categories": [
+        "ink",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import InkProgress from '$lib/components/scrollfx/InkProgress.svelte'. Props and examples: https://scrollfx-ui.vercel.app/components/ink-progress",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -600,6 +791,12 @@
       "type": "registry:ui",
       "title": "Ink stamp",
       "description": "A short word or two inside a plotted stamp: a circle with text round its rim, a rectangle ruled twice, or a scalloped seal, set a little askew.",
+      "categories": [
+        "ink",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import InkStamp from '$lib/components/scrollfx/InkStamp.svelte'. Props and examples: https://scrollfx-ui.vercel.app/components/ink-stamp",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -619,6 +816,12 @@
       "type": "registry:ui",
       "title": "Ink signature",
       "description": "A name written stroke by stroke at one steady speed in Hershey's single-stroke script, underlined with a flourish; or your own signature as SVG paths.",
+      "categories": [
+        "ink",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import InkSignature from '$lib/components/scrollfx/InkSignature.svelte'. Props and examples: https://scrollfx-ui.vercel.app/components/ink-signature",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -638,6 +841,12 @@
       "type": "registry:ui",
       "title": "Ink arrow",
       "description": "A hand-drawn arrow pointing at something: nearly straight, curved, or looped, with a head made in one stroke.",
+      "categories": [
+        "ink",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import InkArrow from '$lib/components/scrollfx/InkArrow.svelte'. Props and examples: https://scrollfx-ui.vercel.app/components/ink-arrow",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -676,6 +885,12 @@
       "type": "registry:ui",
       "title": "Ink annotation",
       "description": "A handwritten note in the margin, written stroke by stroke in a Hershey single-stroke font as the page scrolls, then an arrow, bracket, circle or underline to what it is about.",
+      "categories": [
+        "ink",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import InkAnnotation from '$lib/components/scrollfx/InkAnnotation.svelte'. Props and examples: https://scrollfx-ui.vercel.app/components/ink-annotation",
       "dependencies": [
         "svg-scroll-draw@^2.31.0"
       ],
@@ -714,6 +929,12 @@
       "type": "registry:ui",
       "title": "Ink route",
       "description": "A route plotted on a small map sheet as you scroll: a pen, plane or pin travels the line, turned to its direction, and each stop's name is written beside it as the marker passes.",
+      "categories": [
+        "ink",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import InkRoute from '$lib/components/scrollfx/InkRoute.svelte'. Props and examples: https://scrollfx-ui.vercel.app/components/ink-route",
       "dependencies": [
         "svg-scroll-draw@^2.32.0"
       ],
@@ -764,6 +985,12 @@
       "type": "registry:ui",
       "title": "Ink morph",
       "description": "A plotted icon that morphs into another as you scroll, drawn in pen strokes: a menu into a close, a play into a pause, a circle into a check, a sun into a moon, or any two paths.",
+      "categories": [
+        "ink",
+        "animated-svg",
+        "scroll-animation"
+      ],
+      "docs": "import InkMorph from '$lib/components/scrollfx/InkMorph.svelte'. Props and examples: https://scrollfx-ui.vercel.app/components/ink-morph",
       "dependencies": [
         "svg-scroll-draw@^2.32.0"
       ],
@@ -814,6 +1041,12 @@
       "type": "registry:component",
       "title": "Pen effect",
       "description": "Plays a pen-drawn effect as a loop, or turned by the scroll. No background, the text colour for its ink, one accent pen.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art"
+      ],
+      "docs": "The player for the pen drawings, fx-koi and the rest. All of them: https://scrollfx-ui.vercel.app/effects",
       "dependencies": [
         "svg-scroll-draw@^2.29.0"
       ],
@@ -832,7 +1065,14 @@
       "name": "fx-waves",
       "type": "registry:component",
       "title": "Open sea",
-      "description": "A small boat rides the third swell. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A small sailing boat pitching on a sea of single lines, with a low sun on the horizon. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "water"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { waves } from '$lib/components/scrollfx/fx/waves'; then <PenEffect effect={waves} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/waves",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -847,7 +1087,14 @@
       "name": "fx-koi",
       "type": "registry:component",
       "title": "Koi",
-      "description": "Two fish circle a pond, tails a beat behind. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "Two koi fish circling a pond, seen from above. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "water"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { koi } from '$lib/components/scrollfx/fx/koi'; then <PenEffect effect={koi} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/koi",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -862,7 +1109,14 @@
       "name": "fx-rain",
       "type": "registry:component",
       "title": "Rain",
-      "description": "Drops land on the umbrella and in the puddles, never on the cat. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "Rain falling round an open umbrella, with a small cat sitting dry underneath. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "sky"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { rain } from '$lib/components/scrollfx/fx/rain'; then <PenEffect effect={rain} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/rain",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -877,7 +1131,14 @@
       "name": "fx-cat",
       "type": "registry:component",
       "title": "Cat",
-      "description": "The front half is watching the moth. The tail is somewhere else. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A striped cat on a window sill, seen from behind, watching a moth in front of the moon. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "nature"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { cat } from '$lib/components/scrollfx/fx/cat'; then <PenEffect effect={cat} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/cat",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -892,7 +1153,14 @@
       "name": "fx-torus",
       "type": "registry:component",
       "title": "Torus",
-      "description": "Rolls through itself and never gets anywhere. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A torus (a doughnut shape) drawn as a wireframe, tipping and turning. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "shapes"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { torus } from '$lib/components/scrollfx/fx/torus'; then <PenEffect effect={torus} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/torus",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -907,7 +1175,14 @@
       "name": "fx-owl",
       "type": "registry:component",
       "title": "Owl",
-      "description": "Looks left, looks right, was not asleep. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "An owl on a branch that turns its head to one side, then the other, and blinks. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "nature"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { owl } from '$lib/components/scrollfx/fx/owl'; then <PenEffect effect={owl} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/owl",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -922,7 +1197,14 @@
       "name": "fx-eye",
       "type": "registry:component",
       "title": "Eye",
-      "description": "It has noticed the pointer. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A large eye that glances to the sides, looks up and blinks. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "things"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { eye } from '$lib/components/scrollfx/fx/eye'; then <PenEffect effect={eye} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/eye",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -937,7 +1219,14 @@
       "name": "fx-octopus",
       "type": "registry:component",
       "title": "Octopus",
-      "description": "Eight arms, and no two of them agree. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "An octopus hanging in the water with its eight arms curling, each to its own rhythm. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "water"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { octopus } from '$lib/components/scrollfx/fx/octopus'; then <PenEffect effect={octopus} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/octopus",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -952,7 +1241,14 @@
       "name": "fx-train",
       "type": "registry:component",
       "title": "Night train",
-      "description": "The wheels turn exactly as far as the bridge goes by. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A steam train crossing a stone viaduct, its lamp lit and its smoke thinning out behind. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "machines"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { train } from '$lib/components/scrollfx/fx/train'; then <PenEffect effect={train} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/train",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -967,7 +1263,14 @@
       "name": "fx-hourglass",
       "type": "registry:component",
       "title": "Hourglass",
-      "description": "Runs out, turns over, starts again. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "An hourglass running out: the sand sinks at the top, a thin stream falls and a heap grows below. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "things"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { hourglass } from '$lib/components/scrollfx/fx/hourglass'; then <PenEffect effect={hourglass} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/hourglass",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -982,7 +1285,14 @@
       "name": "fx-butterfly",
       "type": "registry:component",
       "title": "Butterfly",
-      "description": "A few quick beats, then a glide. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A butterfly with patterned wings that beats them a few times, then glides with them open. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "nature"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { butterfly } from '$lib/components/scrollfx/fx/butterfly'; then <PenEffect effect={butterfly} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/butterfly",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -997,7 +1307,14 @@
       "name": "fx-gears",
       "type": "registry:component",
       "title": "Gear train",
-      "description": "24, 12 and 16 teeth, meshing as they should. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "Three gears of 24, 12 and 16 teeth turning together. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "machines"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { gears } from '$lib/components/scrollfx/fx/gears'; then <PenEffect effect={gears} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/gears",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1012,7 +1329,14 @@
       "name": "fx-slinky",
       "type": "registry:component",
       "title": "Slinky",
-      "description": "Still going down. There is no bottom. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A slinky spring walking down a staircase, coil by coil. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "things"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { slinky } from '$lib/components/scrollfx/fx/slinky'; then <PenEffect effect={slinky} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/slinky",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1027,7 +1351,14 @@
       "name": "fx-whale",
       "type": "registry:component",
       "title": "Whale",
-      "description": "Twelve small fish hope it is going their way. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A whale swimming just under the surface with a dozen small fish keeping up below it. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "water"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { whale } from '$lib/components/scrollfx/fx/whale'; then <PenEffect effect={whale} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/whale",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1042,7 +1373,14 @@
       "name": "fx-globe",
       "type": "registry:component",
       "title": "Globe",
-      "description": "One finger would stop it. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A desk globe turning on its tilted stand, one full turn to a loop. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "places"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { globe } from '$lib/components/scrollfx/fx/globe'; then <PenEffect effect={globe} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/globe",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1057,7 +1395,14 @@
       "name": "fx-campfire",
       "type": "registry:component",
       "title": "Campfire",
-      "description": "Three flames and the odd spark. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A campfire of three flames on crossed logs inside a ring of stones. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "places"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { campfire } from '$lib/components/scrollfx/fx/campfire'; then <PenEffect effect={campfire} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/campfire",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1072,7 +1417,14 @@
       "name": "fx-piston",
       "type": "registry:component",
       "title": "Four-stroke",
-      "description": "Suck, squeeze, bang, blow. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A four-stroke engine cut open, going through intake, compression, power and exhaust. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "machines"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { piston } from '$lib/components/scrollfx/fx/piston'; then <PenEffect effect={piston} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/piston",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1087,7 +1439,14 @@
       "name": "fx-eclipse",
       "type": "registry:component",
       "title": "Total eclipse",
-      "description": "Lunchtime, with a short night in the middle. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A total eclipse of the sun, watched by a row of people on a hill. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "sky"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { eclipse } from '$lib/components/scrollfx/fx/eclipse'; then <PenEffect effect={eclipse} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/eclipse",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1102,7 +1461,14 @@
       "name": "fx-jellyfish",
       "type": "registry:component",
       "title": "Jellyfish",
-      "description": "The bell squeezes, the arms follow late. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A jellyfish swimming in slow pulses. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "water"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { jellyfish } from '$lib/components/scrollfx/fx/jellyfish'; then <PenEffect effect={jellyfish} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/jellyfish",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1117,7 +1483,14 @@
       "name": "fx-saturn",
       "type": "registry:component",
       "title": "Saturn",
-      "description": "The moon goes behind, and comes back in front. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "Saturn with its rings tilted and one moon going round it. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "sky"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { saturn } from '$lib/components/scrollfx/fx/saturn'; then <PenEffect effect={saturn} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/saturn",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1132,7 +1505,14 @@
       "name": "fx-ridges",
       "type": "registry:component",
       "title": "Night flight",
-      "description": "Up the valley for ever, one row of hills at a time. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A flight up a valley between mountain ridges, towards a striped sun. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "places"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { ridges } from '$lib/components/scrollfx/fx/ridges'; then <PenEffect effect={ridges} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/ridges",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1147,7 +1527,14 @@
       "name": "fx-tornado",
       "type": "registry:component",
       "title": "Tornado",
-      "description": "It has already taken one house and a fence. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A tornado hanging from a bank of cloud, its funnel made of loose broken rings. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "sky"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { tornado } from '$lib/components/scrollfx/fx/tornado'; then <PenEffect effect={tornado} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/tornado",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1162,7 +1549,14 @@
       "name": "fx-candle",
       "type": "registry:component",
       "title": "Candle",
-      "description": "Somebody has just opened a door. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A candle burning in a dish with a ring handle. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "things"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { candle } from '$lib/components/scrollfx/fx/candle'; then <PenEffect effect={candle} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/candle",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1177,7 +1571,14 @@
       "name": "fx-knot",
       "type": "registry:component",
       "title": "Trefoil",
-      "description": "One tube, three crossings, no ends. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A trefoil knot, one closed tube that crosses itself three times, turning in space. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "shapes"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { knot } from '$lib/components/scrollfx/fx/knot'; then <PenEffect effect={knot} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/knot",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1192,7 +1593,14 @@
       "name": "fx-ferris",
       "type": "registry:component",
       "title": "Ferris wheel",
-      "description": "The best view is always one cabin further up. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A Ferris wheel turning at a fair, with striped tents on both sides and a queue at the bottom. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "places"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { ferris } from '$lib/components/scrollfx/fx/ferris'; then <PenEffect effect={ferris} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/ferris",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1207,7 +1615,14 @@
       "name": "fx-dna",
       "type": "registry:component",
       "title": "Double helix",
-      "description": "Two strands and the rungs between them. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A DNA double helix turning about its long axis. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "shapes"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { dna } from '$lib/components/scrollfx/fx/dna'; then <PenEffect effect={dna} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/dna",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1222,7 +1637,14 @@
       "name": "fx-dandelion",
       "type": "registry:component",
       "title": "Dandelion",
-      "description": "One gust, and it is all over the garden. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A dandelion clock that loses its seeds to one gust of wind. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "nature"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { dandelion } from '$lib/components/scrollfx/fx/dandelion'; then <PenEffect effect={dandelion} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/dandelion",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1237,7 +1659,14 @@
       "name": "fx-record",
       "type": "registry:component",
       "title": "Record player",
-      "description": "The light stays put while the grooves go round. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A record player seen from above, playing. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "things"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { record } from '$lib/components/scrollfx/fx/record'; then <PenEffect effect={record} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/record",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1252,7 +1681,14 @@
       "name": "fx-seasons",
       "type": "registry:component",
       "title": "Four seasons",
-      "description": "A year in sixteen seconds. It feels like that. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "One tree through a whole year: bare, in blossom, in full leaf, then turning, dropping its leaves and standing in snow. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "nature"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { seasons } from '$lib/components/scrollfx/fx/seasons'; then <PenEffect effect={seasons} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/seasons",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1267,7 +1703,14 @@
       "name": "fx-balloon",
       "type": "registry:component",
       "title": "Hot-air balloon",
-      "description": "Turns slowly, and coughs now and then. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A striped hot-air balloon with two people in the basket, turning slowly as clouds and birds go by. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "sky"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { balloon } from '$lib/components/scrollfx/fx/balloon'; then <PenEffect effect={balloon} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/balloon",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1282,7 +1725,14 @@
       "name": "fx-lighthouse",
       "type": "registry:component",
       "title": "Lighthouse",
-      "description": "The beam goes round behind the tower and out again. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A striped lighthouse on a rock in the sea, its beam sweeping round. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "places"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { lighthouse } from '$lib/components/scrollfx/fx/lighthouse'; then <PenEffect effect={lighthouse} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/lighthouse",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1297,7 +1747,14 @@
       "name": "fx-spider",
       "type": "registry:component",
       "title": "Spider",
-      "description": "Lets itself down, thinks again, climbs back. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A spider letting itself down on a thread beside a web in the corner. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "nature"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { spider } from '$lib/components/scrollfx/fx/spider'; then <PenEffect effect={spider} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/spider",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1312,7 +1769,14 @@
       "name": "fx-tesseract",
       "type": "registry:component",
       "title": "Tesseract",
-      "description": "The small cube and the big one are the same size. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A tesseract, the four-dimensional cube, turning through its fourth direction. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "shapes"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { tesseract } from '$lib/components/scrollfx/fx/tesseract'; then <PenEffect effect={tesseract} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/tesseract",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1327,7 +1791,14 @@
       "name": "fx-murmuration",
       "type": "registry:component",
       "title": "Starlings",
-      "description": "Six hundred birds and no leader. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "Six hundred starlings flying as one flock over reeds and a low sun. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "nature"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { murmuration } from '$lib/components/scrollfx/fx/murmuration'; then <PenEffect effect={murmuration} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/murmuration",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1342,7 +1813,14 @@
       "name": "fx-coffee",
       "type": "registry:component",
       "title": "Fresh coffee",
-      "description": "Steam that folds over itself. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A cup of coffee on a saucer with three ribbons of steam. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "things"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { coffee } from '$lib/components/scrollfx/fx/coffee'; then <PenEffect effect={coffee} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/coffee",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1357,7 +1835,14 @@
       "name": "fx-windmill",
       "type": "registry:component",
       "title": "Windmill",
-      "description": "The barley leans the way the wind goes. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A brick windmill turning its four sails above a field of barley. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "places"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { windmill } from '$lib/components/scrollfx/fx/windmill'; then <PenEffect effect={windmill} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/windmill",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1372,7 +1857,14 @@
       "name": "fx-turtle",
       "type": "registry:component",
       "title": "Sea turtle",
-      "description": "Two strokes, then a long think. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A sea turtle swimming, seen from above. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "water"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { turtle } from '$lib/components/scrollfx/fx/turtle'; then <PenEffect effect={turtle} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/turtle",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1387,7 +1879,14 @@
       "name": "fx-sprout",
       "type": "registry:component",
       "title": "Flower",
-      "description": "From nothing to a flower, then back into the soil. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A flower that grows in a pot: a shoot, leaves, a bud, then petals that open in the second pen. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "nature"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { sprout } from '$lib/components/scrollfx/fx/sprout'; then <PenEffect effect={sprout} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/sprout",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1402,7 +1901,14 @@
       "name": "fx-orrery",
       "type": "registry:component",
       "title": "Orrery",
-      "description": "Six years, four, three and one, all on brass arms. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "An orrery: a brass model of the sun with four planets on arms, on a turned stand. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "sky"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { orrery } from '$lib/components/scrollfx/fx/orrery'; then <PenEffect effect={orrery} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/orrery",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1417,7 +1923,14 @@
       "name": "fx-bulb",
       "type": "registry:component",
       "title": "Bulb and moth",
-      "description": "One of them is having a wonderful evening. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A light bulb swinging a little on its cord while a moth circles it. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "things"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { bulb } from '$lib/components/scrollfx/fx/bulb'; then <PenEffect effect={bulb} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/bulb",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1432,7 +1945,14 @@
       "name": "fx-volcano",
       "type": "registry:component",
       "title": "Volcano",
-      "description": "Sea views on all sides. Priced to go. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A volcano erupting on an island with three palm trees. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "places"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { volcano } from '$lib/components/scrollfx/fx/volcano'; then <PenEffect effect={volcano} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/volcano",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1447,7 +1967,14 @@
       "name": "fx-snowglobe",
       "type": "registry:component",
       "title": "Snow globe",
-      "description": "Shaken once a round, so it never settles. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A snow globe with a house, fir trees and falling snow inside. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "things"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { snowglobe } from '$lib/components/scrollfx/fx/snowglobe'; then <PenEffect effect={snowglobe} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/snowglobe",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1462,7 +1989,14 @@
       "name": "fx-cradle",
       "type": "registry:component",
       "title": "Newton’s cradle",
-      "description": "The hit goes straight through the middle. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A Newton’s cradle: the ball at one end swings in, the three in the middle stay still, and the one at the other end swings out. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "machines"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { cradle } from '$lib/components/scrollfx/fx/cradle'; then <PenEffect effect={cradle} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/cradle",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1477,7 +2011,14 @@
       "name": "fx-crane",
       "type": "registry:component",
       "title": "Paper cranes",
-      "description": "A thousand is the custom. This is a start. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A folded paper crane beating its wings, with two smaller ones behind it. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "things"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { crane } from '$lib/components/scrollfx/fx/crane'; then <PenEffect effect={crane} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/crane",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1492,7 +2033,14 @@
       "name": "fx-rocket",
       "type": "registry:component",
       "title": "Rocket",
-      "description": "Mostly smoke, if we are honest. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A rocket climbing to the right with a flame and a trail of round smoke behind it. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "sky"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { rocket } from '$lib/components/scrollfx/fx/rocket'; then <PenEffect effect={rocket} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/rocket",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1507,7 +2055,14 @@
       "name": "fx-escapement",
       "type": "registry:component",
       "title": "Escapement",
-      "description": "This is what the tick is, and the other one is the tock. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "The escapement of a pendulum clock, the part that ticks. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "machines"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { escapement } from '$lib/components/scrollfx/fx/escapement'; then <PenEffect effect={escapement} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/escapement",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1522,7 +2077,14 @@
       "name": "fx-storm",
       "type": "registry:component",
       "title": "Thunderstorm",
-      "description": "Count the seconds until the next one. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A thundercloud raining on flat ground, with lightning in the second pen. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "sky"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { storm } from '$lib/components/scrollfx/fx/storm'; then <PenEffect effect={storm} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/storm",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1537,7 +2099,14 @@
       "name": "fx-mobius",
       "type": "registry:component",
       "title": "Möbius strip",
-      "description": "Five ants, two sides, and no edge to cross. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A Möbius strip turning in space while five ants walk along it. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "shapes"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { mobius } from '$lib/components/scrollfx/fx/mobius'; then <PenEffect effect={mobius} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/mobius",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],
@@ -1552,7 +2121,14 @@
       "name": "fx-bicycle",
       "type": "registry:component",
       "title": "Bicycle",
-      "description": "He has earned this bit. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+      "description": "A man in a cap riding a bicycle over a hill, scarf flying. An animated line drawing that loops, or turns with the scroll.",
+      "categories": [
+        "effects",
+        "animation",
+        "line-art",
+        "machines"
+      ],
+      "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { bicycle } from '$lib/components/scrollfx/fx/bicycle'; then <PenEffect effect={bicycle} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/bicycle",
       "registryDependencies": [
         "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
       ],

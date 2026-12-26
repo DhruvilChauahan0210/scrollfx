@@ -13,8 +13,8 @@ export const metadata: Metadata = {
   alternates: { canonical: './' },
   // Search Console ownership (verified for scrollfx-ui.vercel.app; the same tag serves a new property).
   verification: { google: '_gjiEQcyzOVxCA4cQYjh0LyzP3xbTKfosgqaodMGgXA' },
-  title: { default: 'scrollfx — plotted sections for React, Vue and Svelte', template: '%s · scrollfx' },
-  description: 'Generative, scroll-drawn sections for React, Vue, Svelte and Tailwind: flow fields, contour maps, hatched charts and more, plotted stroke by stroke as the reader scrolls. Install with the shadcn, shadcn-vue or shadcn-svelte CLI. Built on svg-scroll-draw.',
+  title: { default: 'scrollfx: landing page blocks for shadcn/ui, with animated SVG drawings', template: '%s · scrollfx' },
+  description: 'Landing page sections for React, Vue and Svelte with Tailwind, each with an animated SVG line drawing: flow fields, contour maps, hatched charts and more, plotted stroke by stroke as the reader scrolls. Install with the shadcn, shadcn-vue or shadcn-svelte CLI. Built on svg-scroll-draw.',
   // The preview image is app/opengraph-image.jpg (and twitter-image.jpg), the
   // hero as it looks, retaken by `npm run readme:images`; a large card shows
   // the drawing rather than a thumbnail.

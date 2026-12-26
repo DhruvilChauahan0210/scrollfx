@@ -3,7 +3,14 @@
   "name": "fx-eye",
   "type": "registry:component",
   "title": "Eye",
-  "description": "It has noticed the pointer. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A large eye that glances to the sides, looks up and blinks. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "things"
+  ],
+  "docs": "import PenEffect from '@/components/scrollfx/PenEffect.vue'; import { eye } from '@/components/scrollfx/fx/eye'; then <PenEffect :effect=\"eye\" />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/eye",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/vue/pen-effect.json"
   ],

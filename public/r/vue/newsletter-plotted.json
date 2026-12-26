@@ -4,6 +4,13 @@
   "type": "registry:block",
   "title": "Starburst sign-up",
   "description": "A newsletter sign-up beside a starburst a pen draws ray by ray, clockwise from the top, with every twelfth ray in the accent colour.",
+  "categories": [
+    "landing-page",
+    "newsletter",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import NewsletterPlotted from '@/components/scrollfx/NewsletterPlotted.vue'. Preview and code: https://scrollfx-ui.vercel.app/blocks/newsletter-plotted",
   "dependencies": [
     "svg-scroll-draw@^2.29.0"
   ],

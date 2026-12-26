@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "fx-saturn",
   "title": "Saturn",
-  "description": "The moon goes behind, and comes back in front. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "Saturn with its rings tilted and one moon going round it. An animated line drawing that loops, or turns with the scroll.",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/pen-effect.json"
   ],
@@ -13,6 +13,13 @@
       "type": "registry:component",
       "target": "components/scrollfx/fx/saturn.ts"
     }
+  ],
+  "docs": "import { PenEffect } from '@/components/scrollfx/pen-effect'; import { saturn } from '@/components/scrollfx/fx/saturn'; then <PenEffect effect={saturn} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/saturn",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "sky"
   ],
   "type": "registry:component"
 }

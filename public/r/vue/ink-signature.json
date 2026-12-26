@@ -4,6 +4,12 @@
   "type": "registry:ui",
   "title": "Ink signature",
   "description": "A name written stroke by stroke at one steady speed in Hershey's single-stroke script, underlined with a flourish; or your own signature as SVG paths.",
+  "categories": [
+    "ink",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import InkSignature from '@/components/scrollfx/InkSignature.vue'. Props and examples: https://scrollfx-ui.vercel.app/components/ink-signature",
   "dependencies": [
     "svg-scroll-draw@^2.29.0"
   ],

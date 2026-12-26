@@ -18,5 +18,11 @@
       "target": "components/scrollfx/sparkline.tsx"
     }
   ],
+  "docs": "import { Sparkline } from '@/components/scrollfx/sparkline'. Props and examples: https://scrollfx-ui.vercel.app/components/sparkline",
+  "categories": [
+    "charts",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:ui"
 }

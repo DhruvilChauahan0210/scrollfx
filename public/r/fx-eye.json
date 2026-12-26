@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "fx-eye",
   "title": "Eye",
-  "description": "It has noticed the pointer. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A large eye that glances to the sides, looks up and blinks. An animated line drawing that loops, or turns with the scroll.",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/pen-effect.json"
   ],
@@ -13,6 +13,13 @@
       "type": "registry:component",
       "target": "components/scrollfx/fx/eye.ts"
     }
+  ],
+  "docs": "import { PenEffect } from '@/components/scrollfx/pen-effect'; import { eye } from '@/components/scrollfx/fx/eye'; then <PenEffect effect={eye} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/eye",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "things"
   ],
   "type": "registry:component"
 }

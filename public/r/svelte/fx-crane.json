@@ -3,7 +3,14 @@
   "name": "fx-crane",
   "type": "registry:component",
   "title": "Paper cranes",
-  "description": "A thousand is the custom. This is a start. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A folded paper crane beating its wings, with two smaller ones behind it. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "things"
+  ],
+  "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { crane } from '$lib/components/scrollfx/fx/crane'; then <PenEffect effect={crane} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/crane",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
   ],

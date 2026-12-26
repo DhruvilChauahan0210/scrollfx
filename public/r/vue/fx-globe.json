@@ -3,7 +3,14 @@
   "name": "fx-globe",
   "type": "registry:component",
   "title": "Globe",
-  "description": "One finger would stop it. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A desk globe turning on its tilted stand, one full turn to a loop. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "places"
+  ],
+  "docs": "import PenEffect from '@/components/scrollfx/PenEffect.vue'; import { globe } from '@/components/scrollfx/fx/globe'; then <PenEffect :effect=\"globe\" />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/globe",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/vue/pen-effect.json"
   ],

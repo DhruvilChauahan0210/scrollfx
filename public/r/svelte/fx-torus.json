@@ -3,7 +3,14 @@
   "name": "fx-torus",
   "type": "registry:component",
   "title": "Torus",
-  "description": "Rolls through itself and never gets anywhere. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A torus (a doughnut shape) drawn as a wireframe, tipping and turning. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "shapes"
+  ],
+  "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { torus } from '$lib/components/scrollfx/fx/torus'; then <PenEffect effect={torus} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/torus",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
   ],

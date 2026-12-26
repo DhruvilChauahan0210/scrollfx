@@ -3,7 +3,14 @@
   "name": "fx-ferris",
   "type": "registry:component",
   "title": "Ferris wheel",
-  "description": "The best view is always one cabin further up. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A Ferris wheel turning at a fair, with striped tents on both sides and a queue at the bottom. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "places"
+  ],
+  "docs": "import PenEffect from '@/components/scrollfx/PenEffect.vue'; import { ferris } from '@/components/scrollfx/fx/ferris'; then <PenEffect :effect=\"ferris\" />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/ferris",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/vue/pen-effect.json"
   ],

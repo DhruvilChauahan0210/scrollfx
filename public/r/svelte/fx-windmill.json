@@ -3,7 +3,14 @@
   "name": "fx-windmill",
   "type": "registry:component",
   "title": "Windmill",
-  "description": "The barley leans the way the wind goes. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A brick windmill turning its four sails above a field of barley. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "places"
+  ],
+  "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { windmill } from '$lib/components/scrollfx/fx/windmill'; then <PenEffect effect={windmill} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/windmill",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
   ],

@@ -18,5 +18,11 @@
       "target": "components/scrollfx/chart-area.tsx"
     }
   ],
+  "docs": "import { ChartArea } from '@/components/scrollfx/chart-area'. Props and examples: https://scrollfx-ui.vercel.app/components/chart-area",
+  "categories": [
+    "charts",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:ui"
 }

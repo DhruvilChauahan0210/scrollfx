@@ -11,20 +11,21 @@ export function BlockTabs({ slug, tall, preview, code, vue, svelte }: { slug: st
   const tabs: Tab[] = ['preview', 'code', ...(vue ? (['vue'] as const) : []), ...(svelte ? (['svelte'] as const) : [])];
   return (
     <div>
-      <div className="mb-3 flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.18em]">
+      <div className="mb-3 flex flex-wrap items-center gap-1 font-mono text-[11px] uppercase tracking-[0.18em]">
         {tabs.map((t) => (
           <button
             key={t}
             type="button"
             onClick={() => setTab(t)}
             aria-pressed={tab === t}
-            className={`rounded-full px-4 py-2 ${tab === t ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground'}`}
+            className={`rounded-full px-2.5 py-2 sm:px-4 ${tab === t ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground'}`}
           >
             {LABEL[t]}
           </button>
         ))}
         <a href={`/preview/${slug}`} target="_blank" rel="noopener" className="ml-auto inline-flex items-center gap-1.5 px-3 py-2 text-muted-foreground hover:text-foreground">
-          Full screen <ExternalLink className="size-3" />
+          {/* A phone has room for the icon only. */}
+          <span className="sr-only sm:not-sr-only">Full screen</span> <ExternalLink className="size-3" />
         </a>
       </div>
       <div className={tab === 'preview' ? '' : 'hidden'}>

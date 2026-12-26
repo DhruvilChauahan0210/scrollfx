@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from 'react';
 import { CopyButton } from '@/components/site/copy-button';
+import { NewProject } from '@/components/site/new-project';
 import { FRAMEWORK_LABEL, type Framework } from '@/lib/frameworks';
 import { EXAMPLES, type Example } from '@/registry/examples';
 import { SHEETS } from '@/registry/sheets';
@@ -303,6 +304,8 @@ function TitleBlock({
           <span className="break-all">{url}</span>
         </code>
         <CopyButton text={install} className="absolute right-1.5 top-1/2 size-7 -translate-y-1/2" />
+        {/* Once on the sheet's own page; in the set, the cover says it. */}
+        {Title === 'h1' && <span className="mt-1.5 block text-[12px] leading-snug text-muted-foreground"><NewProject fw={fw} /></span>}
       </div>
 
       {/* The title, and the sheet's numbers. */}

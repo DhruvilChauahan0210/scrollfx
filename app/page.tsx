@@ -22,10 +22,10 @@ export default function Home() {
       <Header />
       <main>
         <HeroFlowField
-          eyebrow="scrollfx · sections for React, Vue and Svelte"
+          eyebrow="Free and MIT · for Tailwind and shadcn/ui"
           heading="Pages, *plotted* as you read."
           description="Generative sections for React, Vue and Svelte whose drawings ink themselves in, stroke by stroke, as the reader scrolls. Add one with the shadcn CLI for your framework; it takes on your theme."
-          primary={{ label: 'Browse the plates', href: '#plates' }}
+          primary={{ label: 'Browse the sections', href: '#plates' }}
           aside={installCommand('hero-flow-field')}
         />
         <PlateLine n={0} slug="hero-flow-field" name="The hero above" />

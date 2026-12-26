@@ -18,5 +18,11 @@
       "target": "components/scrollfx/pen-effect.tsx"
     }
   ],
+  "docs": "The player for the pen drawings, fx-koi and the rest. All of them: https://scrollfx-ui.vercel.app/effects",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art"
+  ],
   "type": "registry:component"
 }

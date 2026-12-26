@@ -20,5 +20,12 @@
     "motion": "Scroll to it: the pen rings each stop and travels on.",
     "tall": false
   },
+  "docs": "import { StepsRoute } from '@/components/steps-route'. Preview and code: https://scrollfx-ui.vercel.app/blocks/steps-route",
+  "categories": [
+    "landing-page",
+    "how-it-works",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:block"
 }

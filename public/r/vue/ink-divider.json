@@ -4,6 +4,12 @@
   "type": "registry:ui",
   "title": "Ink divider",
   "description": "A rule a pen draws across the page: straight, wavy, sketchy (ink then accent), dotted, or two rules drawn outward from a label.",
+  "categories": [
+    "ink",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import InkDivider from '@/components/scrollfx/InkDivider.vue'. Props and examples: https://scrollfx-ui.vercel.app/components/ink-divider",
   "dependencies": [
     "svg-scroll-draw@^2.29.0"
   ],

@@ -19,6 +19,14 @@ const js = (code: string, removeComments: boolean) =>
     .replace(/^( {4})+/gm, (s) => ' '.repeat(s.length / 4)) // a chat counts every space
     .trim();
 
+/**
+ * It carries its own size: a canvas with no width takes the one drawAt gives
+ * it, and grows at every frame on a dense screen. And its own name: the page
+ * it lands in may have a canvas already.
+ */
+const canvasTag = (e: Effect) =>
+  `<canvas data-drawing="${e.id}" role="img" aria-label="${e.title}" style="display: block; width: 100%; height: auto; aspect-ratio: ${e.size.join(' / ')}"></canvas>`;
+
 let pen: string | undefined;
 
 function page(e: Effect) {
@@ -32,9 +40,11 @@ function page(e: Effect) {
 :root { color-scheme: light dark; --paper: #f7f5ef; --ink: #1a1914; }
 @media (prefers-color-scheme: dark) { :root { --paper: #141412; --ink: #f0ede3; } }
 body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--paper); color: var(--ink); }
-canvas { display: block; width: min(92vw, ${Math.round((e.size[0] / e.size[1]) * 86)}vh); aspect-ratio: ${e.size.join(' / ')}; }
+main { width: min(92vw, ${Math.round((e.size[0] / e.size[1]) * 86)}vh); }
 </style>
-<canvas role="img" aria-label="${e.title}"></canvas>
+<main>
+${canvasTag(e)}
+</main>
 <script type="module">
 // ----- the pen: leave this part as it is -----
 ${pen}
@@ -43,7 +53,7 @@ ${pen}
 ${js(read(`registry/fx/${e.id}.ts`), false)}
 
 // ----- playing it -----
-const canvas = document.querySelector('canvas');
+const canvas = document.querySelector('[data-drawing="${e.id}"]');
 const accent = '#e0482a'; // the second pen
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const start = performance.now();
@@ -59,7 +69,7 @@ if (still) addEventListener('resize', show);
 
 export function aiPrompt(e: Effect) {
   const install = installCommands(`fx-${e.id}`);
-  return `I have a small animated drawing called "${e.title}", made of nothing but pen lines. ${e.note} It comes from scrollfx (${SITE_URL}/effects#${e.id}) and is free to use under the MIT licence.
+  return `I have a small animated drawing called "${e.title}", made of nothing but pen lines. ${e.note} It comes from scrollfx (${SITE_URL}/effects/${e.id}) and is free to use under the MIT licence.
 
 ${ASK}${NO_WISH}
 
@@ -70,7 +80,9 @@ ${ASK}${NO_WISH}
   - React: \`${install.react}\`
   - Vue: \`${install.vue}\`
   - Svelte: \`${install.svelte}\`
-- Anywhere else, put the script and a \`<canvas>\` with an \`aspect-ratio\` of ${e.size.join(' / ')} where it belongs.
+- In a page that already exists, copy two things only: the \`<canvas>\`, as it is, to where the drawing belongs, and the \`<script>\` to the end of the body. The drawing is as wide as the box the canvas is in, so set the size on that box.
+  - Keep the canvas's \`data-drawing\`: the script finds it by that, and the page may have other canvases. Keep its \`display: block; width: 100%; height: auto\` and \`aspect-ratio\` too: without a width of its own it grows without end on a high-density screen.
+  - Do not copy the \`<style>\`. Its rules for \`:root\`, \`body\` and \`main\` are for the complete page below and would change the page you are adding to.
 - The drawing has no background. Its first pen takes the text colour of the page (\`color\` on the canvas), so it suits light and dark. Its second pen is \`accent\`.
 
 ## Changing it

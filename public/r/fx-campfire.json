@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "fx-campfire",
   "title": "Campfire",
-  "description": "Three flames and the odd spark. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A campfire of three flames on crossed logs inside a ring of stones. An animated line drawing that loops, or turns with the scroll.",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/pen-effect.json"
   ],
@@ -13,6 +13,13 @@
       "type": "registry:component",
       "target": "components/scrollfx/fx/campfire.ts"
     }
+  ],
+  "docs": "import { PenEffect } from '@/components/scrollfx/pen-effect'; import { campfire } from '@/components/scrollfx/fx/campfire'; then <PenEffect effect={campfire} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/campfire",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "places"
   ],
   "type": "registry:component"
 }

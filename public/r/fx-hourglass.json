@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "fx-hourglass",
   "title": "Hourglass",
-  "description": "Runs out, turns over, starts again. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "An hourglass running out: the sand sinks at the top, a thin stream falls and a heap grows below. An animated line drawing that loops, or turns with the scroll.",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/pen-effect.json"
   ],
@@ -13,6 +13,13 @@
       "type": "registry:component",
       "target": "components/scrollfx/fx/hourglass.ts"
     }
+  ],
+  "docs": "import { PenEffect } from '@/components/scrollfx/pen-effect'; import { hourglass } from '@/components/scrollfx/fx/hourglass'; then <PenEffect effect={hourglass} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/hourglass",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "things"
   ],
   "type": "registry:component"
 }

@@ -4,6 +4,13 @@
   "type": "registry:block",
   "title": "Plotted footer",
   "description": "A footer under a horizon of ridgelines a pen plots back to front as it comes into view, with link columns and a closing line below.",
+  "categories": [
+    "landing-page",
+    "footer",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import FooterPlotted from '@/components/scrollfx/FooterPlotted.vue'. Preview and code: https://scrollfx-ui.vercel.app/blocks/footer-plotted",
   "dependencies": [
     "svg-scroll-draw@^2.29.0"
   ],

@@ -4,6 +4,12 @@
   "type": "registry:ui",
   "title": "Area chart",
   "description": "An area chart hatched in stroke by stroke under its curve, then the curve drawn over it in the accent. One series, or several stacked, each with its own hatch.",
+  "categories": [
+    "charts",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import ChartArea from '$lib/components/scrollfx/ChartArea.svelte'. Props and examples: https://scrollfx-ui.vercel.app/components/chart-area",
   "dependencies": [
     "svg-scroll-draw@^2.29.0"
   ],

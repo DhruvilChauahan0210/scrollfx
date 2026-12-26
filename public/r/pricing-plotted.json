@@ -21,5 +21,12 @@
     "motion": "Scroll to it: the marks and the frame are drawn.",
     "tall": true
   },
+  "docs": "import { PricingPlotted } from '@/components/pricing-plotted'. Preview and code: https://scrollfx-ui.vercel.app/blocks/pricing-plotted",
+  "categories": [
+    "landing-page",
+    "pricing",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:block"
 }

@@ -20,5 +20,12 @@
     "motion": "Scroll to them: each spiral winds in as its card arrives.",
     "tall": false
   },
+  "docs": "import { TestimonialsPlotted } from '@/components/testimonials-plotted'. Preview and code: https://scrollfx-ui.vercel.app/blocks/testimonials-plotted",
+  "categories": [
+    "landing-page",
+    "testimonials",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:block"
 }

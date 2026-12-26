@@ -4,6 +4,12 @@
   "type": "registry:ui",
   "title": "Ink route",
   "description": "A route plotted on a small map sheet as you scroll: a pen, plane or pin travels the line, turned to its direction, and each stop's name is written beside it as the marker passes.",
+  "categories": [
+    "ink",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import InkRoute from '$lib/components/scrollfx/InkRoute.svelte'. Props and examples: https://scrollfx-ui.vercel.app/components/ink-route",
   "dependencies": [
     "svg-scroll-draw@^2.32.0"
   ],

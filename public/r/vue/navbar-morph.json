@@ -4,6 +4,12 @@
   "type": "registry:block",
   "title": "Navbar with morphing icons",
   "description": "A site header whose icons morph instead of swapping: the menu icon turns into a close as the phone menu opens, the theme toggle's sun into a moon, a dropdown's chevron over as it opens. Lucide icons from svg-scroll-draw-icons; the mark and the rule under the bar are plotted on arrival.",
+  "categories": [
+    "landing-page",
+    "navbar",
+    "animated-svg"
+  ],
+  "docs": "import NavbarMorph from '@/components/scrollfx/NavbarMorph.vue'. Preview and code: https://scrollfx-ui.vercel.app/blocks/navbar-morph",
   "dependencies": [
     "svg-scroll-draw@^2.34.0",
     "svg-scroll-draw-icons@^0.2.0"

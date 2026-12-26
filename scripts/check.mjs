@@ -23,6 +23,10 @@
  * the drawing plots on arrival: the page must load clean, every engine must
  * finish, and so must the re-plot when a detail is clicked.
  *
+ * Every drawing's page, /effects/<id>, must load clean on a phone, fit its
+ * width, and name its own share picture, which must be there. (The drawings
+ * themselves are check-effects.mjs's.)
+ *
  *   npm run build && npm run check
  */
 import { spawn } from 'node:child_process';
@@ -33,6 +37,7 @@ import { chromium } from 'playwright';
 const items = JSON.parse(readFileSync(new URL('../registry.json', import.meta.url))).items;
 const slugs = items.filter((i) => i.type === 'registry:block').map((i) => i.name);
 const components = items.filter((i) => i.type === 'registry:ui').map((i) => i.name);
+const drawings = items.filter((i) => i.name.startsWith('fx-')).map((i) => i.name.slice('fx-'.length));
 const port = await new Promise((ok) => { const s = createServer().listen(0, () => { const { port } = s.address(); s.close(() => ok(port)); }); });
 // BASE checks a site that is already running (`BASE=https://scrollfx-ui.vercel.app npm run check`).
 const server = process.env.BASE ? null : spawn('npx', ['next', 'start', '-p', String(port)], { stdio: 'ignore', detached: true });
@@ -337,7 +342,20 @@ for (const path of ['/', ...slugs.map((s) => `/blocks/${s}`)]) {
   if (errors.length) failures.push(path);
 }
 
+for (const id of drawings) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const problems = watch(page);
+  await page.goto(`${base}/effects/${id}`, { waitUntil: 'networkidle' });
+  const { over, picture } = await page.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, picture: document.querySelector('meta[property="og:image"]')?.content ?? '' }));
+  if (over > 0) problems.push(`scrolls sideways by ${over}px`);
+  if (!picture.endsWith(`/og/${id}.png`) || !(await fetch(base + new URL(picture).pathname)).ok) problems.push(`share picture: ${picture || 'none'}`);
+  await page.close();
+  console.log(`${problems.length ? '✗' : '✓'} /effects/${id}`);
+  problems.forEach((p) => console.log(`    ${p}`));
+  if (problems.length) failures.push(`/effects/${id}`);
+}
+
 await browser.close();
 if (server) try { process.kill(-server.pid); } catch {}
 if (failures.length) { console.error(`\n✗ ${failures.length} failed`); process.exit(1); }
-console.log(`\n✓ ${slugs.length} blocks and ${components.length} components run to the end, and every page loads clean`);
+console.log(`\n✓ ${slugs.length} blocks and ${components.length} components run to the end, and every page loads clean, ${drawings.length} drawings' included`);

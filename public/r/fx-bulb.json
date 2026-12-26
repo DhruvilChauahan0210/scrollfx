@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "fx-bulb",
   "title": "Bulb and moth",
-  "description": "One of them is having a wonderful evening. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A light bulb swinging a little on its cord while a moth circles it. An animated line drawing that loops, or turns with the scroll.",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/pen-effect.json"
   ],
@@ -13,6 +13,13 @@
       "type": "registry:component",
       "target": "components/scrollfx/fx/bulb.ts"
     }
+  ],
+  "docs": "import { PenEffect } from '@/components/scrollfx/pen-effect'; import { bulb } from '@/components/scrollfx/fx/bulb'; then <PenEffect effect={bulb} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/bulb",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "things"
   ],
   "type": "registry:component"
 }

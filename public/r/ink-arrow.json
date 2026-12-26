@@ -18,5 +18,11 @@
       "target": "components/scrollfx/ink-arrow.tsx"
     }
   ],
+  "docs": "import { InkArrow } from '@/components/scrollfx/ink-arrow'. Props and examples: https://scrollfx-ui.vercel.app/components/ink-arrow",
+  "categories": [
+    "ink",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:ui"
 }

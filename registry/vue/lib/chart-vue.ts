@@ -126,10 +126,11 @@ export const DataTable = defineComponent({
   },
   setup(props) {
     return () =>
-      h('table', { class: 'sr-only' }, [
+      // In a box: a table is never narrower than its words, so sr-only on the table itself widens a phone's page.
+      h('div', { class: 'sr-only' }, h('table', [
         h('caption', null, props.caption),
         h('thead', null, h('tr', null, props.head.map((c, i) => h('th', { key: i, scope: 'col' }, c)))),
         h('tbody', null, props.rows.map((r, i) => h('tr', { key: i }, r.map((c, j) => (j === 0 ? h('th', { key: j, scope: 'row' }, c) : h('td', { key: j }, c)))))),
-      ]);
+      ]));
   },
 });

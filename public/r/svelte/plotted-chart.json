@@ -4,6 +4,13 @@
   "type": "registry:block",
   "title": "Plotted chart",
   "description": "Figures that count up beside an area chart a pen plots as you scroll: hatched in from left to right, the curve drawn over it.",
+  "categories": [
+    "landing-page",
+    "charts",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import PlottedChart from '$lib/components/scrollfx/PlottedChart.svelte'. Preview and code: https://scrollfx-ui.vercel.app/blocks/plotted-chart",
   "dependencies": [
     "svg-scroll-draw@^2.29.0"
   ],

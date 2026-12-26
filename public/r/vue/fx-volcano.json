@@ -3,7 +3,14 @@
   "name": "fx-volcano",
   "type": "registry:component",
   "title": "Volcano",
-  "description": "Sea views on all sides. Priced to go. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A volcano erupting on an island with three palm trees. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "places"
+  ],
+  "docs": "import PenEffect from '@/components/scrollfx/PenEffect.vue'; import { volcano } from '@/components/scrollfx/fx/volcano'; then <PenEffect :effect=\"volcano\" />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/volcano",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/vue/pen-effect.json"
   ],

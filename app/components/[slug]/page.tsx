@@ -15,7 +15,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const c = getComponent((await params).slug);
-  return c ? { title: c.name, description: c.description } : {};
+  return c ? { title: `${c.name}, animated SVG component for shadcn/ui`, description: c.description } : {};
 }
 
 const REGISTER = COMPONENTS.map((c, i) => ({ slug: c.slug, no: sheetNo(i + 1), name: c.name, family: c.family }));

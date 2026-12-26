@@ -4,6 +4,12 @@
   "type": "registry:ui",
   "title": "Ink morph",
   "description": "A plotted icon that morphs into another as you scroll, drawn in pen strokes: a menu into a close, a play into a pause, a circle into a check, a sun into a moon, or any two paths.",
+  "categories": [
+    "ink",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import InkMorph from '$lib/components/scrollfx/InkMorph.svelte'. Props and examples: https://scrollfx-ui.vercel.app/components/ink-morph",
   "dependencies": [
     "svg-scroll-draw@^2.32.0"
   ],

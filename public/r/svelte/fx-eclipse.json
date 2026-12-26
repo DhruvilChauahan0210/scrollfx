@@ -3,7 +3,14 @@
   "name": "fx-eclipse",
   "type": "registry:component",
   "title": "Total eclipse",
-  "description": "Lunchtime, with a short night in the middle. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A total eclipse of the sun, watched by a row of people on a hill. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "sky"
+  ],
+  "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { eclipse } from '$lib/components/scrollfx/fx/eclipse'; then <PenEffect effect={eclipse} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/eclipse",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
   ],

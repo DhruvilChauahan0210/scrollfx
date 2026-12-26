@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "fx-butterfly",
   "title": "Butterfly",
-  "description": "A few quick beats, then a glide. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A butterfly with patterned wings that beats them a few times, then glides with them open. An animated line drawing that loops, or turns with the scroll.",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/pen-effect.json"
   ],
@@ -13,6 +13,13 @@
       "type": "registry:component",
       "target": "components/scrollfx/fx/butterfly.ts"
     }
+  ],
+  "docs": "import { PenEffect } from '@/components/scrollfx/pen-effect'; import { butterfly } from '@/components/scrollfx/fx/butterfly'; then <PenEffect effect={butterfly} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/butterfly",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "nature"
   ],
   "type": "registry:component"
 }

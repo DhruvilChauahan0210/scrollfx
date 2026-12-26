@@ -3,7 +3,14 @@
   "name": "fx-piston",
   "type": "registry:component",
   "title": "Four-stroke",
-  "description": "Suck, squeeze, bang, blow. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A four-stroke engine cut open, going through intake, compression, power and exhaust. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "machines"
+  ],
+  "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { piston } from '$lib/components/scrollfx/fx/piston'; then <PenEffect effect={piston} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/piston",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
   ],

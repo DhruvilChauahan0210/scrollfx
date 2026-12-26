@@ -4,6 +4,12 @@
   "type": "registry:ui",
   "title": "Ink progress",
   "description": "A value plotted as it is reached: a bar hatched in to the value, a ring with an accent band, or a ticked gauge with a needle. role=\"progressbar\".",
+  "categories": [
+    "ink",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import InkProgress from '$lib/components/scrollfx/InkProgress.svelte'. Props and examples: https://scrollfx-ui.vercel.app/components/ink-progress",
   "dependencies": [
     "svg-scroll-draw@^2.29.0"
   ],

@@ -18,5 +18,11 @@
       "target": "components/scrollfx/ink-divider.tsx"
     }
   ],
+  "docs": "import { InkDivider } from '@/components/scrollfx/ink-divider'. Props and examples: https://scrollfx-ui.vercel.app/components/ink-divider",
+  "categories": [
+    "ink",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:ui"
 }

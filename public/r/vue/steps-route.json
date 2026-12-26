@@ -4,6 +4,13 @@
   "type": "registry:block",
   "title": "Steps on a route",
   "description": "How it works as a route on a map: numbered stops a pen rings in turn, joined by a line that wanders from one to the next and ends on a cross.",
+  "categories": [
+    "landing-page",
+    "how-it-works",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import StepsRoute from '@/components/scrollfx/StepsRoute.vue'. Preview and code: https://scrollfx-ui.vercel.app/blocks/steps-route",
   "dependencies": [
     "svg-scroll-draw@^2.29.0"
   ],

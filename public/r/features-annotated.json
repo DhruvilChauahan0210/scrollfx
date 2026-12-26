@@ -20,5 +20,12 @@
     "motion": "Scroll to it: each mark is inked as its words reach the middle of the screen.",
     "tall": true
   },
+  "docs": "import { FeaturesAnnotated } from '@/components/features-annotated'. Preview and code: https://scrollfx-ui.vercel.app/blocks/features-annotated",
+  "categories": [
+    "landing-page",
+    "features",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:block"
 }

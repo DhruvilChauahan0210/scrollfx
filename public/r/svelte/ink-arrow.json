@@ -4,6 +4,12 @@
   "type": "registry:ui",
   "title": "Ink arrow",
   "description": "A hand-drawn arrow pointing at something: nearly straight, curved, or looped, with a head made in one stroke.",
+  "categories": [
+    "ink",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import InkArrow from '$lib/components/scrollfx/InkArrow.svelte'. Props and examples: https://scrollfx-ui.vercel.app/components/ink-arrow",
   "dependencies": [
     "svg-scroll-draw@^2.29.0"
   ],

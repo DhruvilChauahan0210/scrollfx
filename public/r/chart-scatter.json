@@ -18,5 +18,11 @@
       "target": "components/scrollfx/chart-scatter.tsx"
     }
   ],
+  "docs": "import { ChartScatter } from '@/components/scrollfx/chart-scatter'. Props and examples: https://scrollfx-ui.vercel.app/components/chart-scatter",
+  "categories": [
+    "charts",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:ui"
 }

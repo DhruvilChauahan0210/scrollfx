@@ -4,6 +4,13 @@
   "type": "registry:block",
   "title": "Hero, flow field",
   "description": "A hero beside a print: a round flow field of several hundred strokes, plotted top to bottom on arrival, with a live stroke count.",
+  "categories": [
+    "landing-page",
+    "hero",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import HeroFlowField from '@/components/scrollfx/HeroFlowField.vue'. Preview and code: https://scrollfx-ui.vercel.app/blocks/hero-flow-field",
   "dependencies": [
     "svg-scroll-draw@^2.29.0"
   ],

@@ -20,5 +20,12 @@
     "motion": "Scroll to it: the rays sweep round from the top.",
     "tall": false
   },
+  "docs": "import { NewsletterPlotted } from '@/components/newsletter-plotted'. Preview and code: https://scrollfx-ui.vercel.app/blocks/newsletter-plotted",
+  "categories": [
+    "landing-page",
+    "newsletter",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:block"
 }

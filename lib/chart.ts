@@ -103,11 +103,12 @@ export function Legend({ series, kind, className = '' }: { series: Series[]; kin
 
 /** The numbers behind a chart, as a table only screen readers see. */
 export function DataTable({ caption, head, rows }: { caption: string; head: string[]; rows: (string | number)[][] }) {
-  return h(
+  // In a box: a table is never narrower than its words, so sr-only on the table itself widens a phone's page.
+  return h('div', { className: 'sr-only' }, h(
     'table',
-    { className: 'sr-only' },
+    null,
     h('caption', null, caption),
     h('thead', null, h('tr', null, head.map((c, i) => h('th', { key: i, scope: 'col' }, c)))),
     h('tbody', null, rows.map((r, i) => h('tr', { key: i }, r.map((c, j) => (j === 0 ? h('th', { key: j, scope: 'row' }, c) : h('td', { key: j }, c)))))),
-  );
+  ));
 }

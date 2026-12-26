@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "fx-ferris",
   "title": "Ferris wheel",
-  "description": "The best view is always one cabin further up. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A Ferris wheel turning at a fair, with striped tents on both sides and a queue at the bottom. An animated line drawing that loops, or turns with the scroll.",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/pen-effect.json"
   ],
@@ -13,6 +13,13 @@
       "type": "registry:component",
       "target": "components/scrollfx/fx/ferris.ts"
     }
+  ],
+  "docs": "import { PenEffect } from '@/components/scrollfx/pen-effect'; import { ferris } from '@/components/scrollfx/fx/ferris'; then <PenEffect effect={ferris} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/ferris",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "places"
   ],
   "type": "registry:component"
 }

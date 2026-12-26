@@ -4,6 +4,13 @@
   "type": "registry:block",
   "title": "Plotted bento grid",
   "description": "A bento grid of cards in mixed sizes, each with a drawing of its own: a moiré of two ring sets, a Lissajous knot, a rosette, ridgelines and a globe.",
+  "categories": [
+    "landing-page",
+    "bento",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import BentoPlotted from '@/components/scrollfx/BentoPlotted.vue'. Preview and code: https://scrollfx-ui.vercel.app/blocks/bento-plotted",
   "dependencies": [
     "svg-scroll-draw@^2.29.0"
   ],

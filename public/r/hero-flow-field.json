@@ -20,5 +20,12 @@
     "motion": "Watch it arrive: the pen plots the print, top to bottom.",
     "tall": false
   },
+  "docs": "import { HeroFlowField } from '@/components/hero-flow-field'. Preview and code: https://scrollfx-ui.vercel.app/blocks/hero-flow-field",
+  "categories": [
+    "landing-page",
+    "hero",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:block"
 }

@@ -4,6 +4,13 @@
   "type": "registry:block",
   "title": "Plotted stats",
   "description": "Figures that count up, each over a gauge a pen plots tick by tick, with an accent band out to the figure's share of the dial and a needle pointing at it.",
+  "categories": [
+    "landing-page",
+    "stats",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import StatsPlotted from '$lib/components/scrollfx/StatsPlotted.svelte'. Preview and code: https://scrollfx-ui.vercel.app/blocks/stats-plotted",
   "dependencies": [
     "svg-scroll-draw@^2.29.0"
   ],

@@ -4,6 +4,13 @@
   "type": "registry:block",
   "title": "Team with fingerprints",
   "description": "The people behind the product, each over a fingerprint seeded from their name, drawn ring by ring from the core outward.",
+  "categories": [
+    "landing-page",
+    "team",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import TeamPlotted from '@/components/scrollfx/TeamPlotted.vue'. Preview and code: https://scrollfx-ui.vercel.app/blocks/team-plotted",
   "dependencies": [
     "svg-scroll-draw@^2.29.0"
   ],

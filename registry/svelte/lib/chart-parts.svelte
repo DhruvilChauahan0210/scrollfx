@@ -76,11 +76,12 @@
 
 <!-- The numbers behind a chart, as a table only screen readers see. -->
 {#snippet DataTable(caption: string, head: string[], rows: (string | number)[][])}
-  <table class="sr-only">
+  <!-- In a box: a table is never narrower than its words, so sr-only on the table itself widens a phone's page. -->
+  <div class="sr-only"><table>
     <caption>{caption}</caption>
     <thead><tr>{#each head as c, i (i)}<th scope="col">{c}</th>{/each}</tr></thead>
     <tbody>
       {#each rows as r, i (i)}<tr>{#each r as c, j (j)}{#if j === 0}<th scope="row">{c}</th>{:else}<td>{c}</td>{/if}{/each}</tr>{/each}
     </tbody>
-  </table>
+  </table></div>
 {/snippet}

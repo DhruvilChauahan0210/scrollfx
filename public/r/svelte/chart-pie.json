@@ -4,6 +4,12 @@
   "type": "registry:ui",
   "title": "Pie chart",
   "description": "A pie or donut whose wedges are shaded by hatching of different angles and densities, the way a plotter shades without colour, then outlined.",
+  "categories": [
+    "charts",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import ChartPie from '$lib/components/scrollfx/ChartPie.svelte'. Props and examples: https://scrollfx-ui.vercel.app/components/chart-pie",
   "dependencies": [
     "svg-scroll-draw@^2.29.0"
   ],

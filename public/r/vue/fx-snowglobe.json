@@ -3,7 +3,14 @@
   "name": "fx-snowglobe",
   "type": "registry:component",
   "title": "Snow globe",
-  "description": "Shaken once a round, so it never settles. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A snow globe with a house, fir trees and falling snow inside. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "things"
+  ],
+  "docs": "import PenEffect from '@/components/scrollfx/PenEffect.vue'; import { snowglobe } from '@/components/scrollfx/fx/snowglobe'; then <PenEffect :effect=\"snowglobe\" />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/snowglobe",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/vue/pen-effect.json"
   ],

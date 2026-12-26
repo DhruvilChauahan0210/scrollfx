@@ -22,5 +22,11 @@
   "meta": {
     "family": "Ink"
   },
+  "docs": "import { InkMorph } from '@/components/scrollfx/ink-morph'. Props and examples: https://scrollfx-ui.vercel.app/components/ink-morph",
+  "categories": [
+    "ink",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:ui"
 }

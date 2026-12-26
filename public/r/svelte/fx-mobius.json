@@ -3,7 +3,14 @@
   "name": "fx-mobius",
   "type": "registry:component",
   "title": "Möbius strip",
-  "description": "Five ants, two sides, and no edge to cross. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A Möbius strip turning in space while five ants walk along it. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "shapes"
+  ],
+  "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { mobius } from '$lib/components/scrollfx/fx/mobius'; then <PenEffect effect={mobius} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/mobius",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
   ],

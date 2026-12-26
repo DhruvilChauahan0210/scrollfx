@@ -3,7 +3,14 @@
   "name": "fx-escapement",
   "type": "registry:component",
   "title": "Escapement",
-  "description": "This is what the tick is, and the other one is the tock. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "The escapement of a pendulum clock, the part that ticks. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "machines"
+  ],
+  "docs": "import PenEffect from '@/components/scrollfx/PenEffect.vue'; import { escapement } from '@/components/scrollfx/fx/escapement'; then <PenEffect :effect=\"escapement\" />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/escapement",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/vue/pen-effect.json"
   ],

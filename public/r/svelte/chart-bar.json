@@ -4,6 +4,12 @@
   "type": "registry:ui",
   "title": "Bar chart",
   "description": "Hatched bars, outlined by the pen as you scroll. Vertical or horizontal, one series, grouped side by side, or stacked.",
+  "categories": [
+    "charts",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import ChartBar from '$lib/components/scrollfx/ChartBar.svelte'. Props and examples: https://scrollfx-ui.vercel.app/components/chart-bar",
   "dependencies": [
     "svg-scroll-draw@^2.29.0"
   ],
