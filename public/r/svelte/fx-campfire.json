@@ -3,7 +3,14 @@
   "name": "fx-campfire",
   "type": "registry:component",
   "title": "Campfire",
-  "description": "Three flames and the odd spark. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A campfire of three flames on crossed logs inside a ring of stones. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "places"
+  ],
+  "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { campfire } from '$lib/components/scrollfx/fx/campfire'; then <PenEffect effect={campfire} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/campfire",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
   ],

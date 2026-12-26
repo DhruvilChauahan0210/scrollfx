@@ -4,6 +4,12 @@
   "type": "registry:ui",
   "title": "Ink annotation",
   "description": "A handwritten note in the margin, written stroke by stroke in a Hershey single-stroke font as the page scrolls, then an arrow, bracket, circle or underline to what it is about.",
+  "categories": [
+    "ink",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import InkAnnotation from '@/components/scrollfx/InkAnnotation.vue'. Props and examples: https://scrollfx-ui.vercel.app/components/ink-annotation",
   "dependencies": [
     "svg-scroll-draw@^2.31.0"
   ],

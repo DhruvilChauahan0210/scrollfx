@@ -1,34 +1,15 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { Check, ChevronLeft, ChevronRight, Copy, X } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState, type MouseEvent } from 'react';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { AskAi, CopyForAi } from '@/components/effects/copy-for-ai';
-import { setFramework, useFramework } from '@/components/office/framework';
-import { FRAMEWORKS, FRAMEWORK_LABEL, type Framework } from '@/lib/frameworks';
+import { Code, Command, Install, PenPicker, PENS, Player, wide } from '@/components/effects/parts';
 import type { Effect } from '@/lib/pen';
-import { installCommands, REPO, SKILL_COMMAND } from '@/lib/site';
+import { SKILL_COMMAND } from '@/lib/site';
 import { EFFECTS } from '@/registry/fx';
 import { PenEffect } from '@/registry/ui/pen-effect';
 
-type Code = { id: string; text: string; html: string };
-
-const PENS = [
-  ['Vermilion', '#e0482a'],
-  ['Cobalt', '#2f62d9'],
-  ['Moss', '#5c8a3a'],
-  ['Ochre', '#c98a12'],
-  ['Plum', '#a2477e'],
-] as const;
-
-/** How a drawing is used once it is installed. */
-const usage = (id: string): Record<Framework, string> => ({
-  react: `import { PenEffect } from '@/components/scrollfx/pen-effect';\nimport { ${id} } from '@/components/scrollfx/fx/${id}';\n\n<PenEffect effect={${id}} />`,
-  vue: `import PenEffect from '@/components/scrollfx/PenEffect.vue';\nimport { ${id} } from '@/components/scrollfx/fx/${id}';\n\n<PenEffect :effect="${id}" />`,
-  svelte: `import PenEffect from '$lib/components/scrollfx/PenEffect.svelte';\nimport { ${id} } from '$lib/components/scrollfx/fx/${id}';\n\n<PenEffect effect={${id}} />`,
-});
-
 const FAMILIES = [...new Set(EFFECTS.map((e) => e.family))];
-const wide = (e: Effect) => e.size[0] > 500;
 
 export function Gallery({ lines }: { lines: Record<string, number> }) {
   const [accent, setAccent] = useState<string>(PENS[0][1]);
@@ -46,6 +27,11 @@ export function Gallery({ lines }: { lines: Record<string, number> }) {
     history.replaceState(null, '', i === null ? location.pathname : `#${EFFECTS[i].id}`);
     setOpen(i);
   }, []);
+  const openHere = (ev: MouseEvent, i: number) => {
+    if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    ev.preventDefault();
+    go(i);
+  };
 
   return (
     <main className="mx-auto max-w-[1560px] px-6 pt-12 sm:px-10 sm:pt-20">
@@ -57,16 +43,7 @@ export function Gallery({ lines }: { lines: Record<string, number> }) {
           <p className="max-w-[44ch] text-[15px] leading-relaxed text-muted-foreground">
             {EFFECTS.length} drawings that move. Each one is a small file of code, not a video: it stays sharp at any size, has no background, and takes your page’s own colours.
           </p>
-          <fieldset className="mt-6 flex items-center gap-1">
-            <legend className="sr-only">Colour of the second pen</legend>
-            <span aria-hidden className="mr-3 text-[13px] text-muted-foreground">Second pen</span>
-            {PENS.map(([name, hex]) => (
-              <label key={hex} title={name} className="grid size-9 cursor-pointer place-items-center rounded-full has-[:checked]:ring-1 has-[:checked]:ring-foreground has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring">
-                <input type="radio" name="pen" value={hex} checked={accent === hex} onChange={() => setAccent(hex)} className="sr-only" aria-label={name} />
-                <span className="size-5 rounded-full" style={{ background: hex }} />
-              </label>
-            ))}
-          </fieldset>
+          <PenPicker accent={accent} setAccent={setAccent} className="mt-6" />
         </div>
       </div>
 
@@ -82,7 +59,8 @@ export function Gallery({ lines }: { lines: Record<string, number> }) {
       <ol className="mt-4 grid grid-flow-dense gap-px overflow-hidden border border-border bg-card sm:grid-cols-2 lg:grid-cols-3">
         {EFFECTS.map((e, i) => (family === null || e.family === family) && (
           <li key={e.id} className={`group/card relative flex flex-col bg-card outline outline-1 outline-border ${wide(e) ? 'sm:col-span-2' : ''}`}>
-            <button type="button" onClick={() => go(i)} aria-label={`Open ${e.title}`} className="group flex flex-1 flex-col p-5 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:p-7">
+            {/* A link to the drawing's own page, for a new tab, a search engine or no script; a plain click opens it here. */}
+            <a href={`/effects/${e.id}`} onClick={(ev) => openHere(ev, i)} aria-label={`Open ${e.title}`} className="group flex flex-1 flex-col p-5 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:p-7">
               <span className="flex flex-1 items-center justify-center">
                 <PenEffect effect={e} accent={accent} label="" className={wide(e) ? '' : 'max-w-[34rem]'} />
               </span>
@@ -90,7 +68,7 @@ export function Gallery({ lines }: { lines: Record<string, number> }) {
                 <span className="font-serif text-xl tracking-[-0.01em]">{e.title}</span>
                 <span className="text-[13px] leading-snug text-muted-foreground">{e.note}</span>
               </span>
-            </button>
+            </a>
             <CopyForAi id={e.id} title={e.title} accent={accent} className="absolute bottom-5 right-5 sm:bottom-6 sm:right-6 lg:opacity-0 lg:focus-visible:opacity-100 lg:group-hover/card:opacity-100" />
           </li>
         ))}
@@ -127,19 +105,6 @@ function ByScroll({ accent }: { accent: string }) {
   );
 }
 
-/** One line of a terminal, and a button that copies it. */
-function Command({ text, label }: { text: string; label: string }) {
-  const [copied, setCopied] = useState(false);
-  return (
-    <div className="flex items-center border bg-background">
-      <code tabIndex={0} aria-label={label} className="min-w-0 flex-1 overflow-x-auto whitespace-nowrap py-3 pl-4 font-mono text-[13px] outline-none [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">{text}</code>
-      <button type="button" onClick={() => navigator.clipboard.writeText(text).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800); })} className="inline-flex h-11 shrink-0 items-center gap-2 border-l px-4 text-[13px] outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
-        {copied ? <Check className="size-4" /> : <Copy className="size-4" />} {copied ? 'Copied' : 'Copy'}
-      </button>
-    </div>
-  );
-}
-
 /** For the drawing that is not on the page. */
 function AskForOne() {
   return (
@@ -158,32 +123,9 @@ function AskForOne() {
 }
 
 function Plate({ index, accent, lines, go }: { index: number; accent: string; lines: number; go: (i: number | null) => void }) {
-  const [code, setCode] = useState<Code | null>(null);
-  const [failed, setFailed] = useState(false);
-  const id = EFFECTS[index].id;
-  useEffect(() => {
-    const stop = new AbortController();
-    setFailed(false);
-    fetch(`/effects/code/${id}.json`, { signal: stop.signal })
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-      .then((c) => setCode({ id, ...c }))
-      .catch(() => { if (!stop.signal.aborted) setFailed(true); });
-    return () => stop.abort();
-  }, [id]);
-  const mine = code?.id === id ? code : null;
   const ref = useRef<HTMLDialogElement>(null);
-  const [at, setAt] = useState<number | undefined>();
-  const [copied, setCopied] = useState(false);
-  const slider = useRef<HTMLInputElement>(null);
-  const clock = useRef<HTMLSpanElement>(null);
-  const fw = useFramework();
   const e: Effect = EFFECTS[index];
-  // Sixty times a second, so past React.
-  const show = (t: number) => {
-    if (slider.current) slider.current.value = String(t);
-    if (clock.current) clock.current.textContent = `${(t * e.seconds).toFixed(1)} s`;
-  };
-  const step = useCallback((by: number) => { setAt(undefined); setCopied(false); go((index + by + EFFECTS.length) % EFFECTS.length); }, [index, go]);
+  const step = useCallback((by: number) => go((index + by + EFFECTS.length) % EFFECTS.length), [index, go]);
 
   useEffect(() => {
     const d = ref.current;
@@ -203,14 +145,7 @@ function Plate({ index, accent, lines, go }: { index: number; accent: string; li
       className="m-auto h-[min(46rem,94dvh)] w-[min(84rem,96vw)] max-w-none overflow-hidden border bg-card p-0 text-foreground backdrop:bg-black/55"
     >
       <div className="grid h-full grid-cols-[minmax(0,1fr)] max-lg:content-start max-lg:overflow-y-auto lg:grid-cols-[minmax(0,1fr)_30rem]">
-        <div className="flex min-w-0 flex-col p-5 sm:p-8 lg:min-h-0">
-          <div className="flex items-center justify-center lg:min-h-0 lg:flex-1"><PenEffect key={e.id} effect={e} at={at} accent={accent} onTime={show} className="max-h-full" /></div>
-          <label className="mt-4 flex items-center gap-4 text-[13px] text-muted-foreground">
-            <button type="button" onClick={() => setAt(at === undefined ? Number(slider.current?.value ?? e.still) : undefined)} className="-ml-3 h-9 w-16 rounded-full text-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring">{at === undefined ? 'Hold' : 'Play'}</button>
-            <input ref={slider} type="range" min={0} max={0.999} step={0.001} defaultValue={e.still} onChange={(ev) => setAt(Number(ev.target.value))} aria-label="Moment in the loop" className="h-6 min-w-0 flex-1" style={{ accentColor: accent }} />
-            <span ref={clock} className="w-14 text-right tabular-nums" />
-          </label>
-        </div>
+        <Player key={e.id} effect={e} accent={accent} className="p-5 sm:p-8 lg:min-h-0" />
         <div className="flex min-h-0 min-w-0 flex-col border-t max-lg:h-[42rem] lg:border-l lg:border-t-0">
           <div className="flex items-center gap-1 p-3 pl-6">
             <h2 className="mr-auto font-serif text-2xl tracking-[-0.015em]">{e.title}</h2>
@@ -218,31 +153,10 @@ function Plate({ index, accent, lines, go }: { index: number; accent: string; li
             <button type="button" aria-label="Next drawing" onClick={() => step(1)} className={round}><ChevronRight className="size-5" /></button>
             <button type="button" aria-label="Close" onClick={() => ref.current?.close()} className={round}><X className="size-5" /></button>
           </div>
-          <p className="px-6 text-[15px] leading-relaxed text-muted-foreground">{e.note}</p>
+          <p className="px-6 text-[15px] leading-relaxed text-muted-foreground">{e.note} <a href={`/effects/${e.id}`} className="whitespace-nowrap text-foreground underline decoration-1 underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring">Its own page</a></p>
           <AskAi key={`ask-${e.id}`} id={e.id} accent={accent} />
-          <div className="p-6 pt-4">
-            <div className="mb-2 flex gap-5">
-              {FRAMEWORKS.map((f) => (
-                <button key={f} type="button" aria-pressed={fw === f} onClick={() => setFramework(f)} className="h-9 text-[13px] text-muted-foreground decoration-1 underline-offset-8 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-pressed:text-foreground aria-pressed:underline">{FRAMEWORK_LABEL[f]}</button>
-              ))}
-            </div>
-            <Command key={e.id + fw} text={installCommands(`fx-${e.id}`)[fw]} label="Install command" />
-            <pre className="mt-3 overflow-x-auto font-mono text-[12px] leading-[1.65] text-muted-foreground">{usage(e.id)[fw]}</pre>
-          </div>
-          <div className="flex items-center border-t py-1 pl-6 pr-3 text-[13px] text-muted-foreground">
-            <span className="mr-auto">The drawing, {lines} lines</span>
-            <button
-              type="button"
-              disabled={!mine}
-              onClick={() => mine && navigator.clipboard.writeText(mine.text).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1800); })}
-              className="inline-flex h-10 items-center gap-2 px-3 text-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              {copied ? <Check className="size-4" /> : <Copy className="size-4" />} {copied ? 'Copied' : 'Copy the code'}
-            </button>
-          </div>
-          {mine
-            ? <div tabIndex={0} aria-label="Code" className="min-h-0 flex-1 overflow-auto border-t bg-background p-6 font-mono text-[12px] leading-[1.65]" dangerouslySetInnerHTML={{ __html: mine.html }} />
-            : <p className="min-h-0 flex-1 border-t bg-background p-6 text-[13px] text-muted-foreground">{failed ? <>The code did not load. It is <a className="underline underline-offset-4" href={`${REPO}/blob/main/registry/fx/${id}.ts`}>on GitHub</a>.</> : null}</p>}
+          <div className="p-6 pt-4"><Install id={e.id} /></div>
+          <Code id={e.id} lines={lines} className="min-h-0 flex-1" />
         </div>
       </div>
     </dialog>

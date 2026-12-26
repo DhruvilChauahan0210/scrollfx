@@ -20,5 +20,12 @@
     "motion": "Read down: the rail inks, each stamp is drawn.",
     "tall": true
   },
+  "docs": "import { ChangelogPlotted } from '@/components/changelog-plotted'. Preview and code: https://scrollfx-ui.vercel.app/blocks/changelog-plotted",
+  "categories": [
+    "landing-page",
+    "changelog",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:block"
 }

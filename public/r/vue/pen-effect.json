@@ -4,6 +4,12 @@
   "type": "registry:component",
   "title": "Pen effect",
   "description": "Plays a pen-drawn effect as a loop, or turned by the scroll. No background, the text colour for its ink, one accent pen.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art"
+  ],
+  "docs": "The player for the pen drawings, fx-koi and the rest. All of them: https://scrollfx-ui.vercel.app/effects",
   "dependencies": [
     "svg-scroll-draw@^2.29.0"
   ],

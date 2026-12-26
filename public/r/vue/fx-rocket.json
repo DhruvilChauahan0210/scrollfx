@@ -3,7 +3,14 @@
   "name": "fx-rocket",
   "type": "registry:component",
   "title": "Rocket",
-  "description": "Mostly smoke, if we are honest. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A rocket climbing to the right with a flame and a trail of round smoke behind it. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "sky"
+  ],
+  "docs": "import PenEffect from '@/components/scrollfx/PenEffect.vue'; import { rocket } from '@/components/scrollfx/fx/rocket'; then <PenEffect :effect=\"rocket\" />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/rocket",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/vue/pen-effect.json"
   ],

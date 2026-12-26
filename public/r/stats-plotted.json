@@ -21,5 +21,12 @@
     "motion": "Scroll to it: the gauges are plotted and the figures count up.",
     "tall": false
   },
+  "docs": "import { StatsPlotted } from '@/components/stats-plotted'. Preview and code: https://scrollfx-ui.vercel.app/blocks/stats-plotted",
+  "categories": [
+    "landing-page",
+    "stats",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:block"
 }

@@ -3,7 +3,14 @@
   "name": "fx-butterfly",
   "type": "registry:component",
   "title": "Butterfly",
-  "description": "A few quick beats, then a glide. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A butterfly with patterned wings that beats them a few times, then glides with them open. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "nature"
+  ],
+  "docs": "import PenEffect from '@/components/scrollfx/PenEffect.vue'; import { butterfly } from '@/components/scrollfx/fx/butterfly'; then <PenEffect :effect=\"butterfly\" />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/butterfly",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/vue/pen-effect.json"
   ],

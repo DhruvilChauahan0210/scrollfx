@@ -19,5 +19,11 @@
       "target": "components/scrollfx/ink-annotation.tsx"
     }
   ],
+  "docs": "import { InkAnnotation } from '@/components/scrollfx/ink-annotation'. Props and examples: https://scrollfx-ui.vercel.app/components/ink-annotation",
+  "categories": [
+    "ink",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:ui"
 }

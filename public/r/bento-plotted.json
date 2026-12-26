@@ -20,5 +20,12 @@
     "motion": "Scroll down: each card's drawing is plotted as it arrives.",
     "tall": true
   },
+  "docs": "import { BentoPlotted } from '@/components/bento-plotted'. Preview and code: https://scrollfx-ui.vercel.app/blocks/bento-plotted",
+  "categories": [
+    "landing-page",
+    "bento",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:block"
 }

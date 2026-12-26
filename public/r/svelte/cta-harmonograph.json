@@ -4,6 +4,13 @@
   "type": "registry:block",
   "title": "Harmonograph call to action",
   "description": "The closing call to action beside a harmonograph: one unbroken line, the trace of two pendulums, drawn as the section arrives.",
+  "categories": [
+    "landing-page",
+    "cta",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import CtaHarmonograph from '$lib/components/scrollfx/CtaHarmonograph.svelte'. Preview and code: https://scrollfx-ui.vercel.app/blocks/cta-harmonograph",
   "dependencies": [
     "svg-scroll-draw@^2.29.0"
   ],

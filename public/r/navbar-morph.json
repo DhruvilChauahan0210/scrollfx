@@ -22,5 +22,11 @@
     "motion": "Open the menu, the dropdown or the theme: each icon morphs into the next.",
     "tall": false
   },
+  "docs": "import { NavbarMorph } from '@/components/navbar-morph'. Preview and code: https://scrollfx-ui.vercel.app/blocks/navbar-morph",
+  "categories": [
+    "landing-page",
+    "navbar",
+    "animated-svg"
+  ],
   "type": "registry:block"
 }

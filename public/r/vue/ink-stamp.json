@@ -4,6 +4,12 @@
   "type": "registry:ui",
   "title": "Ink stamp",
   "description": "A short word or two inside a plotted stamp: a circle with text round its rim, a rectangle ruled twice, or a scalloped seal, set a little askew.",
+  "categories": [
+    "ink",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import InkStamp from '@/components/scrollfx/InkStamp.vue'. Props and examples: https://scrollfx-ui.vercel.app/components/ink-stamp",
   "dependencies": [
     "svg-scroll-draw@^2.29.0"
   ],

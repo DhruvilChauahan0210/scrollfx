@@ -21,5 +21,12 @@
     "motion": "Scroll through it: the hatching and the curve plot left to right.",
     "tall": true
   },
+  "docs": "import { PlottedChart } from '@/components/plotted-chart'. Preview and code: https://scrollfx-ui.vercel.app/blocks/plotted-chart",
+  "categories": [
+    "landing-page",
+    "charts",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:block"
 }

@@ -3,7 +3,14 @@
   "name": "fx-waves",
   "type": "registry:component",
   "title": "Open sea",
-  "description": "A small boat rides the third swell. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A small sailing boat pitching on a sea of single lines, with a low sun on the horizon. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "water"
+  ],
+  "docs": "import PenEffect from '@/components/scrollfx/PenEffect.vue'; import { waves } from '@/components/scrollfx/fx/waves'; then <PenEffect :effect=\"waves\" />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/waves",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/vue/pen-effect.json"
   ],

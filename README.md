@@ -37,13 +37,44 @@ npx shadcn-vue@latest add https://scrollfx-ui.vercel.app/r/vue/hero-flow-field.j
 npx shadcn-svelte@latest add https://scrollfx-ui.vercel.app/r/svelte/hero-flow-field.json
 ```
 
+### By name, and with an agent
+
+Tell the CLI once where scrollfx is, in your project's `components.json`:
+
+```json
+"registries": {
+  "@scrollfx": "https://scrollfx-ui.vercel.app/r/{name}.json"
+}
+```
+
+For Vue the address is `https://scrollfx-ui.vercel.app/r/vue/{name}.json`. Then everything has a short name, and can be searched:
+
+```bash
+npx shadcn@latest add "@scrollfx/pricing-plotted"
+npx shadcn@latest search "@scrollfx" -q chart
+npx shadcn-vue@latest add "@scrollfx/pricing-plotted"
+```
+
+(Keep the quotes: PowerShell drops a bare `@scrollfx`.)
+
+shadcn's MCP server reads the same entry, so a coding agent can search scrollfx and add from it:
+
+```bash
+npx shadcn@latest mcp init --client claude        # or cursor, vscode, codex, opencode
+npx shadcn-vue@latest mcp init --client claude    # in a Vue project
+```
+
+Restart the agent, then ask: "add the pricing section from @scrollfx". shadcn-svelte has neither names nor an MCP
+server, so in Svelte use the full address, and give your agent [llms.txt](https://scrollfx-ui.vercel.app/llms.txt).
+
 ## Effects
 
 <a href="https://scrollfx-ui.vercel.app/effects"><img src="docs/effects.webp" width="100%" alt="Five moving pen drawings: a steam train crossing a viaduct, two koi circling, an owl looking about, three gears turning and a jellyfish swimming." /></a>
 
 49 small drawings that move, made of nothing but lines: a whale, a gear train, a candle in a draught.
-[See them all](https://scrollfx-ui.vercel.app/effects). Each is one file of 20 to 120 lines, drawn on a canvas: no video, no
-background, sharp at any size, in your page's own text colour and one accent.
+[See them all](https://scrollfx-ui.vercel.app/effects); each has [a page of its own](https://scrollfx-ui.vercel.app/effects/koi).
+Each is one file of 20 to 120 lines, drawn on a canvas: no video, no background, sharp at any size, in your page's own
+text colour and one accent.
 
 ```bash
 npx shadcn@latest add https://scrollfx-ui.vercel.app/r/fx-koi.json
@@ -296,20 +327,24 @@ npm install
 npm run dev     # http://localhost:4400
 npm run build   # the shadcn registry (public/r) and the site
 npm run build:static  # the same site as plain files in out/, for the backup copy on Cloudflare Pages
-npm run check   # every block and every component sheet, scrolled in Chromium
+npm run check   # every block and every component sheet, scrolled in Chromium, and every drawing's page
 npm run check:effects # every pen-drawn effect round its loop, and its player in the three frameworks
 npm run check:vue     # every Vue block and component (each variant), compiled and scrolled in Chromium
 npm run check:svelte  # every Svelte block and component, the same way
+npm run effects:images  # the picture each drawing's page shares, public/og/<id>.png, for the drawings that changed
 npm run readme:images  # the README's screenshots and GIF, from the live site (needs ffmpeg)
 ```
 
 An effect is one file, `registry/fx/<id>.ts`, named in `registry/fx/index.ts` in the order the drawings hang on
-`/effects`. `npm run registry` writes the rest: its `fx-<id>` item in `registry.json`, the three frameworks' install files,
+`/effects`, and described in `lib/effects-about.ts`: what it shows, where it fits and three drawings near it, for its
+own page, `/effects/<id>`, and for anybody searching the registry. `npm run effects:images` draws the picture that page
+shares. `npm run registry` writes the rest: its `fx-<id>` item in `registry.json`, the three frameworks' install files,
 and the copies of `lib/pen.ts` and four drawings in `skills/pen-draw/`. The skill is how to draw one.
 
-A block is a file in `registry/blocks/`, an entry in `registry.json`, and a line in `registry/previews.ts`; its Vue and
-Svelte versions are `registry/vue/<name>.vue` and `registry/svelte/<name>.svelte`, published to `public/r/vue/` and
-`public/r/svelte/` by `npm run registry`.
+A block is a file in `registry/blocks/`, an entry in `registry.json`, a line in `registry/previews.ts`, and the part of
+a page it is in `scripts/describe.mjs`, which gives every item its `categories` and the `docs` line the CLI prints; its
+Vue and Svelte versions are `registry/vue/<name>.vue` and `registry/svelte/<name>.svelte`, published to `public/r/vue/`
+and `public/r/svelte/` by `npm run registry`.
 Generators live in `lib/plotter.ts`, published as the `plotter` registry item that every block depends on.
 
 A component is a file in `registry/ui/` (a `registry:ui` item in `registry.json`, installed to

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "fx-slinky",
   "title": "Slinky",
-  "description": "Still going down. There is no bottom. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A slinky spring walking down a staircase, coil by coil. An animated line drawing that loops, or turns with the scroll.",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/pen-effect.json"
   ],
@@ -13,6 +13,13 @@
       "type": "registry:component",
       "target": "components/scrollfx/fx/slinky.ts"
     }
+  ],
+  "docs": "import { PenEffect } from '@/components/scrollfx/pen-effect'; import { slinky } from '@/components/scrollfx/fx/slinky'; then <PenEffect effect={slinky} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/slinky",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "things"
   ],
   "type": "registry:component"
 }

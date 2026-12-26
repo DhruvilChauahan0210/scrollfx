@@ -4,6 +4,12 @@
   "type": "registry:ui",
   "title": "Ink frame",
   "description": "A border a pen draws round any children: rect or rounded (twice round, ink then accent), double, or crop marks at the corners.",
+  "categories": [
+    "ink",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import InkFrame from '@/components/scrollfx/InkFrame.vue'. Props and examples: https://scrollfx-ui.vercel.app/components/ink-frame",
   "dependencies": [
     "svg-scroll-draw@^2.29.0"
   ],

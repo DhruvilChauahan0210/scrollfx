@@ -20,5 +20,12 @@
     "motion": "Scroll to it: one line spirals in as the swing dies away.",
     "tall": false
   },
+  "docs": "import { CtaHarmonograph } from '@/components/cta-harmonograph'. Preview and code: https://scrollfx-ui.vercel.app/blocks/cta-harmonograph",
+  "categories": [
+    "landing-page",
+    "cta",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:block"
 }

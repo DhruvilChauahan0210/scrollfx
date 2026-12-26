@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "fx-whale",
   "title": "Whale",
-  "description": "Twelve small fish hope it is going their way. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A whale swimming just under the surface with a dozen small fish keeping up below it. An animated line drawing that loops, or turns with the scroll.",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/pen-effect.json"
   ],
@@ -13,6 +13,13 @@
       "type": "registry:component",
       "target": "components/scrollfx/fx/whale.ts"
     }
+  ],
+  "docs": "import { PenEffect } from '@/components/scrollfx/pen-effect'; import { whale } from '@/components/scrollfx/fx/whale'; then <PenEffect effect={whale} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/whale",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "water"
   ],
   "type": "registry:component"
 }

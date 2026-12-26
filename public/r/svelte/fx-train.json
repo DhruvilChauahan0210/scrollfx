@@ -3,7 +3,14 @@
   "name": "fx-train",
   "type": "registry:component",
   "title": "Night train",
-  "description": "The wheels turn exactly as far as the bridge goes by. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A steam train crossing a stone viaduct, its lamp lit and its smoke thinning out behind. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "machines"
+  ],
+  "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { train } from '$lib/components/scrollfx/fx/train'; then <PenEffect effect={train} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/train",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
   ],

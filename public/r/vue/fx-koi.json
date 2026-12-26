@@ -3,7 +3,14 @@
   "name": "fx-koi",
   "type": "registry:component",
   "title": "Koi",
-  "description": "Two fish circle a pond, tails a beat behind. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "Two koi fish circling a pond, seen from above. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "water"
+  ],
+  "docs": "import PenEffect from '@/components/scrollfx/PenEffect.vue'; import { koi } from '@/components/scrollfx/fx/koi'; then <PenEffect :effect=\"koi\" />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/koi",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/vue/pen-effect.json"
   ],

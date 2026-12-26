@@ -4,6 +4,13 @@
   "type": "registry:block",
   "title": "Feature plates",
   "description": "Features beside plates a pen draws as you reach them: a topographic map, a wireframe globe, a tunnel of turning squares.",
+  "categories": [
+    "landing-page",
+    "features",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import FeaturePlates from '@/components/scrollfx/FeaturePlates.vue'. Preview and code: https://scrollfx-ui.vercel.app/blocks/feature-plates",
   "dependencies": [
     "svg-scroll-draw@^2.29.0"
   ],

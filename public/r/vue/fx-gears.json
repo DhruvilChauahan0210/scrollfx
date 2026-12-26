@@ -3,7 +3,14 @@
   "name": "fx-gears",
   "type": "registry:component",
   "title": "Gear train",
-  "description": "24, 12 and 16 teeth, meshing as they should. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "Three gears of 24, 12 and 16 teeth turning together. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "machines"
+  ],
+  "docs": "import PenEffect from '@/components/scrollfx/PenEffect.vue'; import { gears } from '@/components/scrollfx/fx/gears'; then <PenEffect :effect=\"gears\" />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/gears",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/vue/pen-effect.json"
   ],

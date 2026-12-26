@@ -4,6 +4,12 @@
   "type": "registry:ui",
   "title": "Radar chart",
   "description": "A radar chart: rings and spokes, then each series' shape hatched in and outlined, the first in the accent.",
+  "categories": [
+    "charts",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import ChartRadar from '$lib/components/scrollfx/ChartRadar.svelte'. Props and examples: https://scrollfx-ui.vercel.app/components/chart-radar",
   "dependencies": [
     "svg-scroll-draw@^2.29.0"
   ],

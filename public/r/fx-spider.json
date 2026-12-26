@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "fx-spider",
   "title": "Spider",
-  "description": "Lets itself down, thinks again, climbs back. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A spider letting itself down on a thread beside a web in the corner. An animated line drawing that loops, or turns with the scroll.",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/pen-effect.json"
   ],
@@ -13,6 +13,13 @@
       "type": "registry:component",
       "target": "components/scrollfx/fx/spider.ts"
     }
+  ],
+  "docs": "import { PenEffect } from '@/components/scrollfx/pen-effect'; import { spider } from '@/components/scrollfx/fx/spider'; then <PenEffect effect={spider} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/spider",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "nature"
   ],
   "type": "registry:component"
 }

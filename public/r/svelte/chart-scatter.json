@@ -4,6 +4,12 @@
   "type": "registry:ui",
   "title": "Scatter chart",
   "description": "Points plotted left to right as small marks, one shape per series, with an optional fitted trend line drawn last.",
+  "categories": [
+    "charts",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import ChartScatter from '$lib/components/scrollfx/ChartScatter.svelte'. Props and examples: https://scrollfx-ui.vercel.app/components/chart-scatter",
   "dependencies": [
     "svg-scroll-draw@^2.29.0"
   ],

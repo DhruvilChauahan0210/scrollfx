@@ -3,7 +3,14 @@
   "name": "fx-bicycle",
   "type": "registry:component",
   "title": "Bicycle",
-  "description": "He has earned this bit. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A man in a cap riding a bicycle over a hill, scarf flying. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "machines"
+  ],
+  "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { bicycle } from '$lib/components/scrollfx/fx/bicycle'; then <PenEffect effect={bicycle} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/bicycle",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
   ],

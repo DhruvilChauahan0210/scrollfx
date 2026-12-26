@@ -4,6 +4,13 @@
   "type": "registry:block",
   "title": "Plotted pricing",
   "description": "Plans headed by marks that grow denser with the plan, the recommended one framed by a pen that goes round it twice, and prices that count.",
+  "categories": [
+    "landing-page",
+    "pricing",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import PricingPlotted from '$lib/components/scrollfx/PricingPlotted.svelte'. Preview and code: https://scrollfx-ui.vercel.app/blocks/pricing-plotted",
   "dependencies": [
     "svg-scroll-draw@^2.29.0"
   ],
