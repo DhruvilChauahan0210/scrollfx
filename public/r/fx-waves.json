@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "fx-waves",
   "title": "Open sea",
-  "description": "A small boat rides the third swell. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A small sailing boat pitching on a sea of single lines, with a low sun on the horizon. An animated line drawing that loops, or turns with the scroll.",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/pen-effect.json"
   ],
@@ -13,6 +13,13 @@
       "type": "registry:component",
       "target": "components/scrollfx/fx/waves.ts"
     }
+  ],
+  "docs": "import { PenEffect } from '@/components/scrollfx/pen-effect'; import { waves } from '@/components/scrollfx/fx/waves'; then <PenEffect effect={waves} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/waves",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "water"
   ],
   "type": "registry:component"
 }

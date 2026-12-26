@@ -3,7 +3,14 @@
   "name": "fx-turtle",
   "type": "registry:component",
   "title": "Sea turtle",
-  "description": "Two strokes, then a long think. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A sea turtle swimming, seen from above. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "water"
+  ],
+  "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { turtle } from '$lib/components/scrollfx/fx/turtle'; then <PenEffect effect={turtle} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/turtle",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
   ],

@@ -3,7 +3,14 @@
   "name": "fx-slinky",
   "type": "registry:component",
   "title": "Slinky",
-  "description": "Still going down. There is no bottom. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A slinky spring walking down a staircase, coil by coil. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "things"
+  ],
+  "docs": "import PenEffect from '@/components/scrollfx/PenEffect.vue'; import { slinky } from '@/components/scrollfx/fx/slinky'; then <PenEffect :effect=\"slinky\" />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/slinky",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/vue/pen-effect.json"
   ],

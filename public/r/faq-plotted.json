@@ -20,5 +20,12 @@
     "motion": "Scroll to it: the knot is traced, four times over.",
     "tall": false
   },
+  "docs": "import { FaqPlotted } from '@/components/faq-plotted'. Preview and code: https://scrollfx-ui.vercel.app/blocks/faq-plotted",
+  "categories": [
+    "landing-page",
+    "faq",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:block"
 }

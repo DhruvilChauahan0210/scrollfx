@@ -4,6 +4,12 @@
   "type": "registry:ui",
   "title": "Sparkline",
   "description": "A tiny inline line for tables and stat cards, drawn as it reaches the middle of the screen, with an optional hatched area and an end dot.",
+  "categories": [
+    "charts",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import Sparkline from '$lib/components/scrollfx/Sparkline.svelte'. Props and examples: https://scrollfx-ui.vercel.app/components/sparkline",
   "dependencies": [
     "svg-scroll-draw@^2.29.0"
   ],

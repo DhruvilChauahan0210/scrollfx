@@ -4,6 +4,13 @@
   "type": "registry:block",
   "title": "Plotted logo cloud",
   "description": "A logo cloud between two rules a pen draws across the page, each name beside a simple mark it plots line by line: rings, a hatched disc, triangles, waves, a ruled square, a burst.",
+  "categories": [
+    "landing-page",
+    "logo-cloud",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import LogosPlotted from '@/components/scrollfx/LogosPlotted.vue'. Preview and code: https://scrollfx-ui.vercel.app/blocks/logos-plotted",
   "dependencies": [
     "svg-scroll-draw@^2.29.0"
   ],

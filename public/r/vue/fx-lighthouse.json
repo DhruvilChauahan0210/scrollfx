@@ -3,7 +3,14 @@
   "name": "fx-lighthouse",
   "type": "registry:component",
   "title": "Lighthouse",
-  "description": "The beam goes round behind the tower and out again. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A striped lighthouse on a rock in the sea, its beam sweeping round. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "places"
+  ],
+  "docs": "import PenEffect from '@/components/scrollfx/PenEffect.vue'; import { lighthouse } from '@/components/scrollfx/fx/lighthouse'; then <PenEffect :effect=\"lighthouse\" />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/lighthouse",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/vue/pen-effect.json"
   ],

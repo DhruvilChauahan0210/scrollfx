@@ -3,7 +3,14 @@
   "name": "fx-seasons",
   "type": "registry:component",
   "title": "Four seasons",
-  "description": "A year in sixteen seconds. It feels like that. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "One tree through a whole year: bare, in blossom, in full leaf, then turning, dropping its leaves and standing in snow. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "nature"
+  ],
+  "docs": "import PenEffect from '@/components/scrollfx/PenEffect.vue'; import { seasons } from '@/components/scrollfx/fx/seasons'; then <PenEffect :effect=\"seasons\" />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/seasons",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/vue/pen-effect.json"
   ],

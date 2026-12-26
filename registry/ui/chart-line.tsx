@@ -2,8 +2,9 @@
 
 /**
  * chart-line — a line chart a pen plots as you scroll: the gridlines first,
- * then each series left to right (the first in the accent colour), then a
- * marker on every point. One series or several; smooth, straight or stepped.
+ * then each series left to right (the first in the accent colour). One
+ * series or several; smooth, straight or stepped; with or without a marker on
+ * every point.
  *
  * Built on svg-scroll-draw (MIT): https://github.com/DhruvilChauahan0210/scrollfx
  * Needs: react, svg-scroll-draw, lib/chart and lib/plotter (installed with it).
@@ -31,7 +32,7 @@ export interface ChartLineProps {
   config?: ChartConfig;
   /** How the pen joins the points. */
   curve?: Curve;
-  /** A marker on every point: circles for the first series, then squares, triangles, diamonds, crosses. */
+  /** A marker on every point: circles for the first series, then squares, triangles, diamonds, crosses. Default: on for several series, off for one and for steps. */
   markers?: boolean;
   /** The plot's height in pixels; it takes the full width. */
   height?: number;

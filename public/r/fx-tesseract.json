@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "fx-tesseract",
   "title": "Tesseract",
-  "description": "The small cube and the big one are the same size. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A tesseract, the four-dimensional cube, turning through its fourth direction. An animated line drawing that loops, or turns with the scroll.",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/pen-effect.json"
   ],
@@ -13,6 +13,13 @@
       "type": "registry:component",
       "target": "components/scrollfx/fx/tesseract.ts"
     }
+  ],
+  "docs": "import { PenEffect } from '@/components/scrollfx/pen-effect'; import { tesseract } from '@/components/scrollfx/fx/tesseract'; then <PenEffect effect={tesseract} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/tesseract",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "shapes"
   ],
   "type": "registry:component"
 }

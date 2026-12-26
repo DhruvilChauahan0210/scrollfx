@@ -18,5 +18,11 @@
       "target": "components/scrollfx/chart-pie.tsx"
     }
   ],
+  "docs": "import { ChartPie } from '@/components/scrollfx/chart-pie'. Props and examples: https://scrollfx-ui.vercel.app/components/chart-pie",
+  "categories": [
+    "charts",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:ui"
 }

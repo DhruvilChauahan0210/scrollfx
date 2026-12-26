@@ -4,6 +4,13 @@
   "type": "registry:block",
   "title": "Plotted changelog",
   "description": "Releases down a rail that inks itself as you read, each stamped with a rosette drawn from its version number.",
+  "categories": [
+    "landing-page",
+    "changelog",
+    "animated-svg",
+    "scroll-animation"
+  ],
+  "docs": "import ChangelogPlotted from '$lib/components/scrollfx/ChangelogPlotted.svelte'. Preview and code: https://scrollfx-ui.vercel.app/blocks/changelog-plotted",
   "dependencies": [
     "svg-scroll-draw@^2.29.0"
   ],

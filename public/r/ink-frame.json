@@ -18,5 +18,11 @@
       "target": "components/scrollfx/ink-frame.tsx"
     }
   ],
+  "docs": "import { InkFrame } from '@/components/scrollfx/ink-frame'. Props and examples: https://scrollfx-ui.vercel.app/components/ink-frame",
+  "categories": [
+    "ink",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:ui"
 }

@@ -3,7 +3,14 @@
   "name": "fx-knot",
   "type": "registry:component",
   "title": "Trefoil",
-  "description": "One tube, three crossings, no ends. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A trefoil knot, one closed tube that crosses itself three times, turning in space. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "shapes"
+  ],
+  "docs": "import PenEffect from '@/components/scrollfx/PenEffect.vue'; import { knot } from '@/components/scrollfx/fx/knot'; then <PenEffect :effect=\"knot\" />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/knot",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/vue/pen-effect.json"
   ],

@@ -18,5 +18,11 @@
       "target": "components/scrollfx/ink-stamp.tsx"
     }
   ],
+  "docs": "import { InkStamp } from '@/components/scrollfx/ink-stamp'. Props and examples: https://scrollfx-ui.vercel.app/components/ink-stamp",
+  "categories": [
+    "ink",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:ui"
 }

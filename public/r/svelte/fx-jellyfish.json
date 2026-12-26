@@ -3,7 +3,14 @@
   "name": "fx-jellyfish",
   "type": "registry:component",
   "title": "Jellyfish",
-  "description": "The bell squeezes, the arms follow late. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A jellyfish swimming in slow pulses. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "water"
+  ],
+  "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { jellyfish } from '$lib/components/scrollfx/fx/jellyfish'; then <PenEffect effect={jellyfish} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/jellyfish",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
   ],

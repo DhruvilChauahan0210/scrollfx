@@ -20,5 +20,12 @@
     "motion": "Scroll down: each plate is drawn as it arrives.",
     "tall": true
   },
+  "docs": "import { FeaturePlates } from '@/components/feature-plates'. Preview and code: https://scrollfx-ui.vercel.app/blocks/feature-plates",
+  "categories": [
+    "landing-page",
+    "features",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:block"
 }

@@ -3,7 +3,14 @@
   "name": "fx-sprout",
   "type": "registry:component",
   "title": "Flower",
-  "description": "From nothing to a flower, then back into the soil. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A flower that grows in a pot: a shoot, leaves, a bud, then petals that open in the second pen. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "nature"
+  ],
+  "docs": "import PenEffect from '$lib/components/scrollfx/PenEffect.svelte'; import { sprout } from '$lib/components/scrollfx/fx/sprout'; then <PenEffect effect={sprout} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/sprout",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
   ],

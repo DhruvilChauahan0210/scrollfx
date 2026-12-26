@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "fx-seasons",
   "title": "Four seasons",
-  "description": "A year in sixteen seconds. It feels like that. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "One tree through a whole year: bare, in blossom, in full leaf, then turning, dropping its leaves and standing in snow. An animated line drawing that loops, or turns with the scroll.",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/pen-effect.json"
   ],
@@ -13,6 +13,13 @@
       "type": "registry:component",
       "target": "components/scrollfx/fx/seasons.ts"
     }
+  ],
+  "docs": "import { PenEffect } from '@/components/scrollfx/pen-effect'; import { seasons } from '@/components/scrollfx/fx/seasons'; then <PenEffect effect={seasons} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/seasons",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "nature"
   ],
   "type": "registry:component"
 }

@@ -18,5 +18,11 @@
       "target": "components/scrollfx/chart-radar.tsx"
     }
   ],
+  "docs": "import { ChartRadar } from '@/components/scrollfx/chart-radar'. Props and examples: https://scrollfx-ui.vercel.app/components/chart-radar",
+  "categories": [
+    "charts",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:ui"
 }

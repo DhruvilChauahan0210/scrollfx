@@ -21,5 +21,12 @@
     "motion": "Scroll to it: the rules are drawn across and each mark is plotted.",
     "tall": false
   },
+  "docs": "import { LogosPlotted } from '@/components/logos-plotted'. Preview and code: https://scrollfx-ui.vercel.app/blocks/logos-plotted",
+  "categories": [
+    "landing-page",
+    "logo-cloud",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:block"
 }

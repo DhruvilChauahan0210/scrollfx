@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "fx-octopus",
   "title": "Octopus",
-  "description": "Eight arms, and no two of them agree. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "An octopus hanging in the water with its eight arms curling, each to its own rhythm. An animated line drawing that loops, or turns with the scroll.",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/pen-effect.json"
   ],
@@ -13,6 +13,13 @@
       "type": "registry:component",
       "target": "components/scrollfx/fx/octopus.ts"
     }
+  ],
+  "docs": "import { PenEffect } from '@/components/scrollfx/pen-effect'; import { octopus } from '@/components/scrollfx/fx/octopus'; then <PenEffect effect={octopus} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/octopus",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "water"
   ],
   "type": "registry:component"
 }

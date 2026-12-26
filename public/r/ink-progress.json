@@ -18,5 +18,11 @@
       "target": "components/scrollfx/ink-progress.tsx"
     }
   ],
+  "docs": "import { InkProgress } from '@/components/scrollfx/ink-progress'. Props and examples: https://scrollfx-ui.vercel.app/components/ink-progress",
+  "categories": [
+    "ink",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:ui"
 }

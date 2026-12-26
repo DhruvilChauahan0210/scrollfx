@@ -6,8 +6,8 @@ import { Gallery } from '@/components/effects/gallery';
 import { EFFECTS } from '@/registry/fx';
 
 export const metadata: Metadata = {
-  title: 'Effects',
-  description: 'Pen-drawn animations made of nothing but lines: a sea, two koi, rain on an umbrella, a gear train. Each is one small file of code that loops, or turns with the scroll.',
+  title: `${EFFECTS.length} animated line drawings for React, Vue and Svelte`,
+  description: 'Pen-drawn animations made of nothing but lines: a sea, two koi, rain on an umbrella, a gear train. Each is one small file of code that loops, or turns with the scroll. Added with the shadcn CLI, or copied for an AI chat.',
 };
 
 export default function EffectsPage() {

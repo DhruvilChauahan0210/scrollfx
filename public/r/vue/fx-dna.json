@@ -3,7 +3,14 @@
   "name": "fx-dna",
   "type": "registry:component",
   "title": "Double helix",
-  "description": "Two strands and the rungs between them. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A DNA double helix turning about its long axis. An animated line drawing that loops, or turns with the scroll.",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "shapes"
+  ],
+  "docs": "import PenEffect from '@/components/scrollfx/PenEffect.vue'; import { dna } from '@/components/scrollfx/fx/dna'; then <PenEffect :effect=\"dna\" />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/dna",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/vue/pen-effect.json"
   ],

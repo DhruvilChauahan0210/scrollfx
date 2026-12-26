@@ -18,5 +18,11 @@
       "target": "components/scrollfx/chart-bar.tsx"
     }
   ],
+  "docs": "import { ChartBar } from '@/components/scrollfx/chart-bar'. Props and examples: https://scrollfx-ui.vercel.app/components/chart-bar",
+  "categories": [
+    "charts",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:ui"
 }

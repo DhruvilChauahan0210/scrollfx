@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "fx-sprout",
   "title": "Flower",
-  "description": "From nothing to a flower, then back into the soil. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
+  "description": "A flower that grows in a pot: a shoot, leaves, a bud, then petals that open in the second pen. An animated line drawing that loops, or turns with the scroll.",
   "registryDependencies": [
     "https://scrollfx-ui.vercel.app/r/pen-effect.json"
   ],
@@ -13,6 +13,13 @@
       "type": "registry:component",
       "target": "components/scrollfx/fx/sprout.ts"
     }
+  ],
+  "docs": "import { PenEffect } from '@/components/scrollfx/pen-effect'; import { sprout } from '@/components/scrollfx/fx/sprout'; then <PenEffect effect={sprout} />. Add trigger=\"scroll\" to let the scroll turn it. https://scrollfx-ui.vercel.app/effects/sprout",
+  "categories": [
+    "effects",
+    "animation",
+    "line-art",
+    "nature"
   ],
   "type": "registry:component"
 }

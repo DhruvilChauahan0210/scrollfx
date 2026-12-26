@@ -8,6 +8,7 @@
    blocks use only these tokens, so in a shadcn project they take on that
    project's theme instead. `card` is the brighter sheet a print sits on. */
 :root {
+  color-scheme: light; /* scrollbars and form controls follow the theme, not the system */
   --radius: 0.625rem;
   --background: #efebe3;
   --foreground: #1a1813;
@@ -31,6 +32,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --background: #0d0d0c;
   --foreground: #ece8df;
   --card: #151513;

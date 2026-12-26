@@ -20,5 +20,12 @@
     "motion": "Scroll to it: the marked phrases are hatched in.",
     "tall": false
   },
+  "docs": "import { HatchHighlight } from '@/components/hatch-highlight'. Preview and code: https://scrollfx-ui.vercel.app/blocks/hatch-highlight",
+  "categories": [
+    "landing-page",
+    "text",
+    "animated-svg",
+    "scroll-animation"
+  ],
   "type": "registry:block"
 }

@@ -5,7 +5,8 @@ const arrow = '[data-example] svg[data-ink]';
 export const sheet: SheetSpec = {
   shape: 'box',
   scale: 2,
-  view: 'w-fit',
+  // A phone's sheet is narrower than a note, an arrow and a button.
+  view: 'w-fit max-sm:[zoom:.55]',
   details: [
     {
       example: 'default',

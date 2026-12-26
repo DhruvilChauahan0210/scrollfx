@@ -10,8 +10,9 @@
  * What is published, and in what order, follows registry.json: every
  * registry:block and registry:ui item that has a Vue (or Svelte) file, and
  * every registry:lib item that has files for that framework, and the effects
- * (registry:component: their player, and each drawing). Titles and
- * descriptions come from there too, so every version is described once.
+ * (registry:component: their player, and each drawing). Titles,
+ * descriptions and categories come from there too, so every version is
+ * described once; the usage line is the framework's own (describe.mjs).
  *
  * A shared library `<lib>` is, for each framework:
  *   - its framework-free core, the same file React uses: lib/plotter.ts for
@@ -39,6 +40,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { docsOf } from './describe.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SITE = 'https://scrollfx-ui.vercel.app';
@@ -100,7 +102,7 @@ for (const fw of FRAMEWORKS) {
   const libDeps = (item) => (item.registryDependencies ?? []).map(depName).filter((d) => libs.has(d) || hasFile(d)).map((d) => `${SITE}/r/${fw.dir}/${d}.json`);
   const items = [];
   for (const item of registry.items) {
-    const base = { $schema: `${fw.schema}/schema/registry-item.json`, name: item.name, type: item.type, title: item.title, description: item.description };
+    const base = { $schema: `${fw.schema}/schema/registry-item.json`, name: item.name, type: item.type, title: item.title, description: item.description, categories: item.categories, docs: docsOf(item, fw.dir, ROOT) };
     if (item.type === 'registry:lib') {
       if (!libs.has(item.name)) continue;
       const registryDependencies = libDeps(item);
