@@ -335,7 +335,7 @@ for its install line, usage, source and parts list.
 ## From the same maker
 
 - [svg-scroll-draw](https://svg-scroll-draw.vercel.app): the scroll animation library that draws every plate here.
-- [Human Ink](https://human-ink.pages.dev): hand-drawn circles, arrows and notes for any page, with a skill for coding agents.
+- [Human Ink](https://human-ink-ui.vercel.app): hand-drawn circles, arrows and notes for any page, with a skill for coding agents.
 
 ## License
 
