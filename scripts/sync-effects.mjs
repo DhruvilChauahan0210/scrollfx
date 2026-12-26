@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const SITE = 'https://scrollfx.pages.dev';
+const SITE = 'https://scrollfx-ui.vercel.app';
 
 const { outputFiles } = await build({ entryPoints: [join(ROOT, 'registry/fx/index.ts')], bundle: true, format: 'esm', write: false, alias: { '@/lib/pen': join(ROOT, 'lib/pen.ts') } });
 const { EFFECTS } = await import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].contents).toString('base64')}`);

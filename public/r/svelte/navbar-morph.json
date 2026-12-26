@@ -9,8 +9,8 @@
     "svg-scroll-draw-icons@^0.2.0"
   ],
   "registryDependencies": [
-    "https://scrollfx.pages.dev/r/svelte/plotter.json",
-    "https://scrollfx.pages.dev/r/svelte/ink-divider.json"
+    "https://scrollfx-ui.vercel.app/r/svelte/plotter.json",
+    "https://scrollfx-ui.vercel.app/r/svelte/ink-divider.json"
   ],
   "files": [
     {

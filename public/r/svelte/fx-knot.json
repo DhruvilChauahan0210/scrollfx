@@ -5,7 +5,7 @@
   "title": "Trefoil",
   "description": "One tube, three crossings, no ends. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
   "registryDependencies": [
-    "https://scrollfx.pages.dev/r/svelte/pen-effect.json"
+    "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
   ],
   "files": [
     {

@@ -4,7 +4,7 @@
   "title": "Globe",
   "description": "One finger would stop it. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
   "registryDependencies": [
-    "https://scrollfx.pages.dev/r/pen-effect.json"
+    "https://scrollfx-ui.vercel.app/r/pen-effect.json"
   ],
   "files": [
     {

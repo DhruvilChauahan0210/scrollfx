@@ -7,8 +7,8 @@
     "svg-scroll-draw@^2.31.0"
   ],
   "registryDependencies": [
-    "https://scrollfx.pages.dev/r/plotter.json",
-    "https://scrollfx.pages.dev/r/ink.json"
+    "https://scrollfx-ui.vercel.app/r/plotter.json",
+    "https://scrollfx-ui.vercel.app/r/ink.json"
   ],
   "files": [
     {

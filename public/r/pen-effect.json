@@ -7,8 +7,8 @@
     "svg-scroll-draw@^2.29.0"
   ],
   "registryDependencies": [
-    "https://scrollfx.pages.dev/r/pen.json",
-    "https://scrollfx.pages.dev/r/pen-play.json"
+    "https://scrollfx-ui.vercel.app/r/pen.json",
+    "https://scrollfx-ui.vercel.app/r/pen-play.json"
   ],
   "files": [
     {

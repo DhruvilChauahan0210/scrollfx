@@ -5,7 +5,7 @@
   "title": "Open sea",
   "description": "A small boat rides the third swell. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
   "registryDependencies": [
-    "https://scrollfx.pages.dev/r/svelte/pen-effect.json"
+    "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
   ],
   "files": [
     {

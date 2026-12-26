@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "scrollfx",
-  "homepage": "https://scrollfx.pages.dev",
+  "homepage": "https://scrollfx-ui.vercel.app",
   "items": [
     {
       "name": "plotter",
@@ -24,7 +24,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json"
       ],
       "files": [
         {
@@ -46,7 +46,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json"
       ],
       "files": [
         {
@@ -68,8 +68,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json",
-        "https://scrollfx.pages.dev/r/ink-divider.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/ink-divider.json"
       ],
       "files": [
         {
@@ -91,7 +91,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/ink-highlight.json"
+        "https://scrollfx-ui.vercel.app/r/ink-highlight.json"
       ],
       "files": [
         {
@@ -113,8 +113,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json",
-        "https://scrollfx.pages.dev/r/chart-area.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/chart-area.json"
       ],
       "files": [
         {
@@ -136,7 +136,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json"
       ],
       "files": [
         {
@@ -158,7 +158,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json"
       ],
       "files": [
         {
@@ -180,7 +180,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json"
       ],
       "files": [
         {
@@ -202,8 +202,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json",
-        "https://scrollfx.pages.dev/r/ink-progress.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/ink-progress.json"
       ],
       "files": [
         {
@@ -225,7 +225,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json"
       ],
       "files": [
         {
@@ -247,8 +247,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json",
-        "https://scrollfx.pages.dev/r/ink-frame.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/ink-frame.json"
       ],
       "files": [
         {
@@ -270,7 +270,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json"
       ],
       "files": [
         {
@@ -292,7 +292,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json"
       ],
       "files": [
         {
@@ -314,7 +314,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json"
       ],
       "files": [
         {
@@ -336,7 +336,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json"
       ],
       "files": [
         {
@@ -358,7 +358,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json"
       ],
       "files": [
         {
@@ -380,7 +380,7 @@
         "svg-scroll-draw@^2.34.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json"
       ],
       "files": [
         {
@@ -403,8 +403,8 @@
         "svg-scroll-draw-icons@^0.2.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json",
-        "https://scrollfx.pages.dev/r/ink-divider.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/ink-divider.json"
       ],
       "files": [
         {
@@ -426,7 +426,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json"
       ],
       "files": [
         {
@@ -448,8 +448,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json",
-        "https://scrollfx.pages.dev/r/chart.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/chart.json"
       ],
       "files": [
         {
@@ -468,8 +468,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json",
-        "https://scrollfx.pages.dev/r/chart.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/chart.json"
       ],
       "files": [
         {
@@ -488,8 +488,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json",
-        "https://scrollfx.pages.dev/r/chart.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/chart.json"
       ],
       "files": [
         {
@@ -508,8 +508,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json",
-        "https://scrollfx.pages.dev/r/chart.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/chart.json"
       ],
       "files": [
         {
@@ -528,8 +528,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json",
-        "https://scrollfx.pages.dev/r/chart.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/chart.json"
       ],
       "files": [
         {
@@ -548,8 +548,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json",
-        "https://scrollfx.pages.dev/r/chart.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/chart.json"
       ],
       "files": [
         {
@@ -568,8 +568,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json",
-        "https://scrollfx.pages.dev/r/chart.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/chart.json"
       ],
       "files": [
         {
@@ -588,7 +588,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json"
       ],
       "files": [
         {
@@ -610,8 +610,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json",
-        "https://scrollfx.pages.dev/r/ink.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/ink.json"
       ],
       "files": [
         {
@@ -630,8 +630,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json",
-        "https://scrollfx.pages.dev/r/ink.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/ink.json"
       ],
       "files": [
         {
@@ -650,8 +650,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json",
-        "https://scrollfx.pages.dev/r/ink.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/ink.json"
       ],
       "files": [
         {
@@ -670,8 +670,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json",
-        "https://scrollfx.pages.dev/r/ink.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/ink.json"
       ],
       "files": [
         {
@@ -690,8 +690,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json",
-        "https://scrollfx.pages.dev/r/ink.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/ink.json"
       ],
       "files": [
         {
@@ -710,8 +710,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json",
-        "https://scrollfx.pages.dev/r/ink.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/ink.json"
       ],
       "files": [
         {
@@ -730,8 +730,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json",
-        "https://scrollfx.pages.dev/r/ink.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/ink.json"
       ],
       "files": [
         {
@@ -750,8 +750,8 @@
         "svg-scroll-draw@^2.31.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json",
-        "https://scrollfx.pages.dev/r/ink.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/ink.json"
       ],
       "files": [
         {
@@ -769,9 +769,9 @@
         "svg-scroll-draw@^2.31.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json",
-        "https://scrollfx.pages.dev/r/ink.json",
-        "https://scrollfx.pages.dev/r/annotation.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/ink.json",
+        "https://scrollfx-ui.vercel.app/r/annotation.json"
       ],
       "files": [
         {
@@ -790,7 +790,7 @@
         "svg-scroll-draw@^2.32.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json"
       ],
       "files": [
         {
@@ -811,8 +811,8 @@
         "svg-scroll-draw@^2.32.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json",
-        "https://scrollfx.pages.dev/r/route.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/route.json"
       ],
       "files": [
         {
@@ -843,8 +843,8 @@
         "svg-scroll-draw@^2.32.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json",
-        "https://scrollfx.pages.dev/r/icon-paths.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/icon-paths.json"
       ],
       "files": [
         {
@@ -865,9 +865,9 @@
         "svg-scroll-draw@^2.32.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/plotter.json",
-        "https://scrollfx.pages.dev/r/icon-paths.json",
-        "https://scrollfx.pages.dev/r/morph.json"
+        "https://scrollfx-ui.vercel.app/r/plotter.json",
+        "https://scrollfx-ui.vercel.app/r/icon-paths.json",
+        "https://scrollfx-ui.vercel.app/r/morph.json"
       ],
       "files": [
         {
@@ -898,7 +898,7 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen.json"
+        "https://scrollfx-ui.vercel.app/r/pen.json"
       ],
       "files": [
         {
@@ -916,8 +916,8 @@
         "svg-scroll-draw@^2.29.0"
       ],
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen.json",
-        "https://scrollfx.pages.dev/r/pen-play.json"
+        "https://scrollfx-ui.vercel.app/r/pen.json",
+        "https://scrollfx-ui.vercel.app/r/pen-play.json"
       ],
       "files": [
         {
@@ -933,7 +933,7 @@
       "title": "Open sea",
       "description": "A small boat rides the third swell. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -949,7 +949,7 @@
       "title": "Koi",
       "description": "Two fish circle a pond, tails a beat behind. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -965,7 +965,7 @@
       "title": "Rain",
       "description": "Drops land on the umbrella and in the puddles, never on the cat. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -981,7 +981,7 @@
       "title": "Cat",
       "description": "The front half is watching the moth. The tail is somewhere else. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -997,7 +997,7 @@
       "title": "Torus",
       "description": "Rolls through itself and never gets anywhere. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1013,7 +1013,7 @@
       "title": "Owl",
       "description": "Looks left, looks right, was not asleep. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1029,7 +1029,7 @@
       "title": "Eye",
       "description": "It has noticed the pointer. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1045,7 +1045,7 @@
       "title": "Octopus",
       "description": "Eight arms, and no two of them agree. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1061,7 +1061,7 @@
       "title": "Night train",
       "description": "The wheels turn exactly as far as the bridge goes by. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1077,7 +1077,7 @@
       "title": "Hourglass",
       "description": "Runs out, turns over, starts again. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1093,7 +1093,7 @@
       "title": "Butterfly",
       "description": "A few quick beats, then a glide. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1109,7 +1109,7 @@
       "title": "Gear train",
       "description": "24, 12 and 16 teeth, meshing as they should. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1125,7 +1125,7 @@
       "title": "Slinky",
       "description": "Still going down. There is no bottom. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1141,7 +1141,7 @@
       "title": "Whale",
       "description": "Twelve small fish hope it is going their way. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1157,7 +1157,7 @@
       "title": "Globe",
       "description": "One finger would stop it. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1173,7 +1173,7 @@
       "title": "Campfire",
       "description": "Three flames and the odd spark. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1189,7 +1189,7 @@
       "title": "Four-stroke",
       "description": "Suck, squeeze, bang, blow. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1205,7 +1205,7 @@
       "title": "Total eclipse",
       "description": "Lunchtime, with a short night in the middle. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1221,7 +1221,7 @@
       "title": "Jellyfish",
       "description": "The bell squeezes, the arms follow late. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1237,7 +1237,7 @@
       "title": "Saturn",
       "description": "The moon goes behind, and comes back in front. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1253,7 +1253,7 @@
       "title": "Night flight",
       "description": "Up the valley for ever, one row of hills at a time. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1269,7 +1269,7 @@
       "title": "Tornado",
       "description": "It has already taken one house and a fence. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1285,7 +1285,7 @@
       "title": "Candle",
       "description": "Somebody has just opened a door. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1301,7 +1301,7 @@
       "title": "Trefoil",
       "description": "One tube, three crossings, no ends. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1317,7 +1317,7 @@
       "title": "Ferris wheel",
       "description": "The best view is always one cabin further up. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1333,7 +1333,7 @@
       "title": "Double helix",
       "description": "Two strands and the rungs between them. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1349,7 +1349,7 @@
       "title": "Dandelion",
       "description": "One gust, and it is all over the garden. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1365,7 +1365,7 @@
       "title": "Record player",
       "description": "The light stays put while the grooves go round. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1381,7 +1381,7 @@
       "title": "Four seasons",
       "description": "A year in sixteen seconds. It feels like that. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1397,7 +1397,7 @@
       "title": "Hot-air balloon",
       "description": "Turns slowly, and coughs now and then. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1413,7 +1413,7 @@
       "title": "Lighthouse",
       "description": "The beam goes round behind the tower and out again. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1429,7 +1429,7 @@
       "title": "Spider",
       "description": "Lets itself down, thinks again, climbs back. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1445,7 +1445,7 @@
       "title": "Tesseract",
       "description": "The small cube and the big one are the same size. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1461,7 +1461,7 @@
       "title": "Starlings",
       "description": "Six hundred birds and no leader. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1477,7 +1477,7 @@
       "title": "Fresh coffee",
       "description": "Steam that folds over itself. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1493,7 +1493,7 @@
       "title": "Windmill",
       "description": "The barley leans the way the wind goes. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1509,7 +1509,7 @@
       "title": "Sea turtle",
       "description": "Two strokes, then a long think. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1525,7 +1525,7 @@
       "title": "Flower",
       "description": "From nothing to a flower, then back into the soil. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1541,7 +1541,7 @@
       "title": "Orrery",
       "description": "Six years, four, three and one, all on brass arms. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1557,7 +1557,7 @@
       "title": "Bulb and moth",
       "description": "One of them is having a wonderful evening. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1573,7 +1573,7 @@
       "title": "Volcano",
       "description": "Sea views on all sides. Priced to go. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1589,7 +1589,7 @@
       "title": "Snow globe",
       "description": "Shaken once a round, so it never settles. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1605,7 +1605,7 @@
       "title": "Newton’s cradle",
       "description": "The hit goes straight through the middle. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1621,7 +1621,7 @@
       "title": "Paper cranes",
       "description": "A thousand is the custom. This is a start. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1637,7 +1637,7 @@
       "title": "Rocket",
       "description": "Mostly smoke, if we are honest. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1653,7 +1653,7 @@
       "title": "Escapement",
       "description": "This is what the tick is, and the other one is the tock. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1669,7 +1669,7 @@
       "title": "Thunderstorm",
       "description": "Count the seconds until the next one. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1685,7 +1685,7 @@
       "title": "Möbius strip",
       "description": "Five ants, two sides, and no edge to cross. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {
@@ -1701,7 +1701,7 @@
       "title": "Bicycle",
       "description": "He has earned this bit. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
       "registryDependencies": [
-        "https://scrollfx.pages.dev/r/pen-effect.json"
+        "https://scrollfx-ui.vercel.app/r/pen-effect.json"
       ],
       "files": [
         {

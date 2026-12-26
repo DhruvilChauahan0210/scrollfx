@@ -4,7 +4,7 @@
   "title": "Gear train",
   "description": "24, 12 and 16 teeth, meshing as they should. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
   "registryDependencies": [
-    "https://scrollfx.pages.dev/r/pen-effect.json"
+    "https://scrollfx-ui.vercel.app/r/pen-effect.json"
   ],
   "files": [
     {

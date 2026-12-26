@@ -5,7 +5,7 @@
   "title": "Four seasons",
   "description": "A year in sixteen seconds. It feels like that. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
   "registryDependencies": [
-    "https://scrollfx.pages.dev/r/svelte/pen-effect.json"
+    "https://scrollfx-ui.vercel.app/r/svelte/pen-effect.json"
   ],
   "files": [
     {
