@@ -8,8 +8,8 @@
     "svg-scroll-draw@^2.32.0"
   ],
   "registryDependencies": [
-    "https://scrollfx.pages.dev/r/vue/plotter.json",
-    "https://scrollfx.pages.dev/r/vue/route.json"
+    "https://scrollfx-ui.vercel.app/r/vue/plotter.json",
+    "https://scrollfx-ui.vercel.app/r/vue/route.json"
   ],
   "files": [
     {

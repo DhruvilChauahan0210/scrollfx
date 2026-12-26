@@ -4,7 +4,7 @@
   "title": "Volcano",
   "description": "Sea views on all sides. Priced to go. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
   "registryDependencies": [
-    "https://scrollfx.pages.dev/r/pen-effect.json"
+    "https://scrollfx-ui.vercel.app/r/pen-effect.json"
   ],
   "files": [
     {

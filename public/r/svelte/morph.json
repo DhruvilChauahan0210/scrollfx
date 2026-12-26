@@ -8,8 +8,8 @@
     "svg-scroll-draw@^2.32.0"
   ],
   "registryDependencies": [
-    "https://scrollfx.pages.dev/r/svelte/plotter.json",
-    "https://scrollfx.pages.dev/r/svelte/icon-paths.json"
+    "https://scrollfx-ui.vercel.app/r/svelte/plotter.json",
+    "https://scrollfx-ui.vercel.app/r/svelte/icon-paths.json"
   ],
   "files": [
     {

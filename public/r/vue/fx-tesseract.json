@@ -5,7 +5,7 @@
   "title": "Tesseract",
   "description": "The small cube and the big one are the same size. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
   "registryDependencies": [
-    "https://scrollfx.pages.dev/r/vue/pen-effect.json"
+    "https://scrollfx-ui.vercel.app/r/vue/pen-effect.json"
   ],
   "files": [
     {

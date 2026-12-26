@@ -4,7 +4,7 @@
   "title": "Dandelion",
   "description": "One gust, and it is all over the garden. A pen drawing that loops or turns with the scroll, for <PenEffect>.",
   "registryDependencies": [
-    "https://scrollfx.pages.dev/r/pen-effect.json"
+    "https://scrollfx-ui.vercel.app/r/pen-effect.json"
   ],
   "files": [
     {

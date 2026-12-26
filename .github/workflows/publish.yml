@@ -1,6 +1,6 @@
 name: Publish
 
-# Every push to main builds the static site and deploys it to Cloudflare Pages
+# Every push to main builds the static site and deploys the backup copy to Cloudflare Pages
 # (scrollfx.pages.dev), registry included. Needs the secret CLOUDFLARE_API_TOKEN
 # (permission: Account > Cloudflare Pages > Edit) and the variable
 # CLOUDFLARE_ACCOUNT_ID. By hand, signed in to wrangler:

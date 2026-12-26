@@ -11,7 +11,7 @@
  * capture catches a plate half drawn. The GIF records the real plot and needs
  * ffmpeg on the PATH.
  *
- *   npm run readme:images                 # from https://scrollfx.pages.dev
+ *   npm run readme:images                 # from https://scrollfx-ui.vercel.app
  *   BASE=http://localhost:4400 npm run readme:images
  */
 import { execFileSync } from 'node:child_process';
@@ -20,7 +20,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
 
-const BASE = process.env.BASE ?? 'https://scrollfx.pages.dev';
+const BASE = process.env.BASE ?? 'https://scrollfx-ui.vercel.app';
 const OUT = new URL('../docs/', import.meta.url).pathname;
 mkdirSync(join(OUT, 'plates'), { recursive: true });
 const slugs = JSON.parse(readFileSync(new URL('../registry.json', import.meta.url)))

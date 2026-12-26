@@ -101,7 +101,7 @@ Say what it is in a line and show the sheet picture. Then, whichever fits:
 - **It uses Tailwind and shadcn/ui**: offer to add the player, and run this once they agree. Vue: `shadcn-vue` and `/r/vue/`. Svelte: `shadcn-svelte` and `/r/svelte/`.
 
   ```sh
-  npx shadcn@latest add https://scrollfx.pages.dev/r/pen-effect.json
+  npx shadcn@latest add https://scrollfx-ui.vercel.app/r/pen-effect.json
   ```
 - **Anything else**: `pen-draw-out/<id>.html` is the whole thing in one file.
 
