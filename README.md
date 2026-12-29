@@ -72,7 +72,8 @@ server, so in Svelte use the full address, and give your agent [llms.txt](https:
 <a href="https://scrollfx-ui.vercel.app/effects"><img src="docs/effects.webp" width="100%" alt="Five moving pen drawings: a steam train crossing a viaduct, two koi circling, an owl looking about, three gears turning and a jellyfish swimming." /></a>
 
 49 small drawings that move, made of nothing but lines: a whale, a gear train, a candle in a draught.
-[See them all](https://scrollfx-ui.vercel.app/effects); each has [a page of its own](https://scrollfx-ui.vercel.app/effects/koi).
+[See them all](https://scrollfx-ui.vercel.app/effects); each has [a page of its own](https://scrollfx-ui.vercel.app/effects/koi), where you can
+also save it as a GIF, a video or a picture. Ten explain how the thing works as you scroll, [the four-stroke engine](https://scrollfx-ui.vercel.app/effects/piston) among them.
 Each is one file of 20 to 120 lines, drawn on a canvas: no video, no background, sharp at any size, in your page's own
 text colour and one accent.
 
@@ -337,7 +338,8 @@ npm run readme:images  # the README's screenshots and GIF, from the live site (n
 
 An effect is one file, `registry/fx/<id>.ts`, named in `registry/fx/index.ts` in the order the drawings hang on
 `/effects`, and described in `lib/effects-about.ts`: what it shows, where it fits and three drawings near it, for its
-own page, `/effects/<id>`, and for anybody searching the registry. `npm run effects:images` draws the picture that page
+own page, `/effects/<id>`, and for anybody searching the registry. The drawings people look up by name also have a
+longer page, written in `lib/effects-more.ts`: how the real thing works, step by step, and the questions about it. `npm run effects:images` draws the picture that page
 shares. `npm run registry` writes the rest: its `fx-<id>` item in `registry.json`, the three frameworks' install files,
 and the copies of `lib/pen.ts` and four drawings in `skills/pen-draw/`. The skill is how to draw one.
 

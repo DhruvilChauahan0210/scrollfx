@@ -24,7 +24,9 @@
  * finish, and so must the re-plot when a detail is clicked.
  *
  * Every drawing's page, /effects/<id>, must load clean on a phone, fit its
- * width, and name its own share picture, which must be there. (The drawings
+ * width, and name its own share picture, which must be there. It must save a
+ * real GIF, and where the page explains how the thing works, scrolling through
+ * the steps must show each one in turn and turn the drawing. (The drawings
  * themselves are check-effects.mjs's.)
  *
  *   npm run build && npm run check
@@ -342,18 +344,36 @@ for (const path of ['/', ...slugs.map((s) => `/blocks/${s}`)]) {
   if (errors.length) failures.push(path);
 }
 
-for (const id of drawings) {
+async function drawingPage(id) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const problems = watch(page);
   await page.goto(`${base}/effects/${id}`, { waitUntil: 'networkidle' });
   const { over, picture } = await page.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, picture: document.querySelector('meta[property="og:image"]')?.content ?? '' }));
   if (over > 0) problems.push(`scrolls sideways by ${over}px`);
   if (!picture.endsWith(`/og/${id}.png`) || !(await fetch(base + new URL(picture).pathname)).ok) problems.push(`share picture: ${picture || 'none'}`);
+  const steps = page.locator('#how ~ div ol > li');
+  for (let i = 0, seen = '', n = await steps.count(); i < n; i++) {
+    await steps.nth(i).locator('p').evaluate((el) => el.scrollIntoView({ block: 'end' }));
+    await page.evaluate(() => scrollBy(0, 160));
+    await page.waitForTimeout(150);
+    const { now, picture } = await page.evaluate(() => ({ now: [...document.querySelectorAll('#how ~ div ol > li')].findIndex((li) => li.ariaCurrent === 'step'), picture: document.querySelector('#how ~ div canvas').toDataURL() }));
+    if (now !== i) problems.push(`step ${i + 1} is read while step ${now + 1} is shown`);
+    if (picture === seen) problems.push(`the drawing did not turn for step ${i + 1}`);
+    seen = picture;
+  }
+  const saved = page.waitForEvent('download', { timeout: 30000 }).then(async (d) => readFileSync(await d.path()), () => null);
+  await page.getByRole('button', { name: 'Save GIF' }).click();
+  const gif = await saved;
+  if (gif?.subarray(0, 6).toString() !== 'GIF89a' || gif.length < 20000) problems.push(`the GIF: ${gif ? `${gif.length} bytes` : 'not saved'}`);
   await page.close();
   console.log(`${problems.length ? '✗' : '✓'} /effects/${id}`);
   problems.forEach((p) => console.log(`    ${p}`));
   if (problems.length) failures.push(`/effects/${id}`);
 }
+
+// Three at a time: they are 49, and each saves a GIF.
+const queue = [...drawings];
+await Promise.all([1, 2, 3].map(async () => { while (queue.length) await drawingPage(queue.shift()); }));
 
 await browser.close();
 if (server) try { process.kill(-server.pid); } catch {}
