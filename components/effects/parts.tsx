@@ -1,12 +1,13 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import { Check, Copy } from 'lucide-react';
 import { setFramework, useFramework } from '@/components/office/framework';
 import { NewProject } from '@/components/site/new-project';
 import { FRAMEWORKS, FRAMEWORK_LABEL, type Framework } from '@/lib/frameworks';
 import type { Effect } from '@/lib/pen';
 import { installCommands, REPO } from '@/lib/site';
+import { onPaper, type Paper } from '@/components/effects/save-it';
 import { PenEffect } from '@/registry/ui/pen-effect';
 
 /** What an open drawing is made of, in the gallery's plate and on the drawing's own page. */
@@ -26,7 +27,7 @@ export function PenPicker({ accent, setAccent, className = '' }: { accent: strin
   return (
     <fieldset className={`flex flex-wrap items-center sm:gap-1 ${className}`}>
       <legend className="sr-only">Colour of the second pen</legend>
-      <span aria-hidden className="mr-3 whitespace-nowrap text-[13px] text-muted-foreground max-[359px]:w-full">Second pen</span>
+      <span aria-hidden className="mr-1 w-[4.6rem] sm:mr-3 whitespace-nowrap text-[13px] text-muted-foreground max-[359px]:w-full">Second pen</span>
       {PENS.map(([name, hex]) => (
         <label key={hex} title={name} className="grid size-9 cursor-pointer place-items-center rounded-full has-[:checked]:ring-1 has-[:checked]:ring-foreground has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring">
           <input type="radio" name="pen" value={hex} checked={accent === hex} onChange={() => setAccent(hex)} className="sr-only" aria-label={name} />
@@ -51,19 +52,22 @@ export function Command({ text, label }: { text: string; label: string }) {
 }
 
 /** The drawing, playing, and a slider that holds any moment of it. Key it by the drawing. */
-export function Player({ effect: e, accent, label, className = '', max }: { effect: Effect; accent: string; label?: string; className?: string; /** The drawing's widest, as a CSS length. */ max?: string }) {
+export function Player({ effect: e, accent, label, className = '', max, paper, now }: { effect: Effect; accent: string; label?: string; className?: string; /** The drawing's widest, as a CSS length. */ max?: string; /** Shown on this instead of the page. */ paper?: Paper; /** Kept at the moment on screen. */ now?: RefObject<number> }) {
   const [at, setAt] = useState<number | undefined>();
   const slider = useRef<HTMLInputElement>(null);
   const clock = useRef<HTMLSpanElement>(null);
   // Sixty times a second, so past React.
   const show = (t: number) => {
+    if (now) now.current = t;
     if (slider.current) slider.current.value = String(t);
     if (clock.current) clock.current.textContent = `${(t * e.seconds).toFixed(1)} s`;
   };
+  // While it plays the next moment is in the new ink; one that is held has to be drawn again.
+  const held = at !== undefined || (typeof window !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches);
   return (
     <div className={`flex min-w-0 flex-col ${className}`}>
-      <div className="mx-auto flex w-full items-center justify-center lg:min-h-0 lg:flex-1" style={{ maxWidth: max }}>
-        <PenEffect effect={e} at={at} accent={accent} label={label} onTime={show} className="max-h-full" />
+      <div className="mx-auto flex w-full items-center justify-center lg:min-h-0 lg:flex-1" style={{ maxWidth: max, ...(paper && onPaper(paper)) }}>
+        <PenEffect key={held ? paper?.name : undefined} effect={e} at={at} accent={accent} label={label} onTime={show} className="max-h-full" />
       </div>
       <label className="mt-4 flex items-center gap-4 text-[13px] text-muted-foreground">
         <button type="button" onClick={() => setAt(at === undefined ? Number(slider.current?.value ?? e.still) : undefined)} className="-ml-3 h-9 w-16 rounded-full text-foreground outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring">{at === undefined ? 'Hold' : 'Play'}</button>
