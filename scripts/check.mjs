@@ -344,7 +344,7 @@ for (const path of ['/', ...slugs.map((s) => `/blocks/${s}`)]) {
   if (errors.length) failures.push(path);
 }
 
-for (const id of drawings) {
+async function drawingPage(id) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const problems = watch(page);
   await page.goto(`${base}/effects/${id}`, { waitUntil: 'networkidle' });
@@ -370,6 +370,10 @@ for (const id of drawings) {
   problems.forEach((p) => console.log(`    ${p}`));
   if (problems.length) failures.push(`/effects/${id}`);
 }
+
+// Three at a time: they are 49, and each saves a GIF.
+const queue = [...drawings];
+await Promise.all([1, 2, 3].map(async () => { while (queue.length) await drawingPage(queue.shift()); }));
 
 await browser.close();
 if (server) try { process.kill(-server.pid); } catch {}
